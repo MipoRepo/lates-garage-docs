@@ -102,6 +102,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;border
   header .tag{font-size:11px;letter-spacing:.1em}
   header p{font-size:14px;margin:0 0 12px}
   header .header-desc{display:none}
+  footer{font-size:12px}
   header .badge{font-size:11px;padding:3px 8px;margin:2px 2px 2px 0}
 
   /* Main: ei kiinteän headerin vaatimaa suurta yläpaddingia */
