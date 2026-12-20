@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Data ja työnkulku</title><link rel="stylesheet" href="styles.css?v=3"/><script src="menu.js?v=3" defer></script></head>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Data ja työnkulku</title><link rel="stylesheet" href="styles.css?v=6"/><script src="menu.js?v=3" defer></script></head>
 <body class="subpage">
 <header>
 <a class="logo-link" href="index.html" aria-label="Late's Garage – etusivu"><img src="logo3.png" alt="Late's Garage -logo"/></a>
@@ -15,7 +15,8 @@
 <nav class="tabs" id="main-nav" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html" class="active">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
 <main>
 <section>
-<h2>10.1 Varaosatietueen rakenne (korjattu)</h2>
+<h2>10.1 Varaosatietueen rakenne</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <div class="info"><strong>ID-sääntö (MA-05):</strong> id muodostuu etuliitteestä <code>BMW-PART-</code> ja kuusinumeroisesta juoksevasta numerosta (BMW-PART-000001…); uudet tietueet saavat seuraavan vapaan numeron. Kuvatiedoston nimi: <code>&lt;id&gt;.jpg</code> lähdekansion mukaan.</div>
 <div class="info"><strong>Kuvapolku (KO-01):</strong> <code>local_path</code> osoittaa julkaistun sivuston sisäiseen suhteelliseen polkuun (esim. <code>images/parts/BMW-PART-000001.jpg</code>) siten, että polku toimii GitHub Pages -base path -asetuksella.</div>
 <pre>{
@@ -65,7 +66,8 @@
   "last_verified": null
 }</pre>
 <p>Kentän <code>ai_generated</code> on oltava aina <code>false</code>, ja <code>local_path</code> osoittaa rakennusaikana internetistä ladattuun kuvaan (<code>photo</code> tai <code>drawing</code>). Tyhjä tai <code>null</code> OEM-numero on parempi kuin arvattu numero. Skeemaan DATA_SCHEMA.md: image_type ∈ {photo, drawing}, source_type ∈ {official, catalog, retailer, technical}, image_status ∈ {has_image, missing}.</p>
-<h2>10.2 Tietokokonaisuudet (korjattu KE-02)</h2>
+<h2>10.2 Tietokokonaisuudet</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <ul>
 <li><code>vehicles/</code>: merkit, mallisarjat, mallit, variantit, valmistusajankohdat ja VIN-rajoitukset.</li>
 <li><code>ista/</code>: oppaat, toiminnot, diagnostiikkaproseduurit, ohjainlaitteet ja version mukainen ajoneuvotuki.</li>
@@ -78,6 +80,7 @@
 <li><code>content-index/</code>: hakuindeksi.</li>
 </ul>
 <h2>10.3 Varaosanumeron ja kuvan keräysprosessi</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <ol>
 <li>Parts Researcher etsii verkosta osan tiedot, ehdokasnumeron, lähteet sekä aidon valokuvan tai piirretyn luonnoksen.</li>
 <li>Kuvat ja raakalähdemateriaalit ladataan paikallisesti sources/-kansioon (gitignored). AI-kuvia ei saa tuottaa.</li>

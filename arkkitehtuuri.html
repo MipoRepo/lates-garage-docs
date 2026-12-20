@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Tekninen arkkitehtuuri</title><link rel="stylesheet" href="styles.css?v=3"/><script src="menu.js?v=3" defer></script></head>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Tekninen arkkitehtuuri</title><link rel="stylesheet" href="styles.css?v=6"/><script src="menu.js?v=3" defer></script></head>
 <body class="subpage">
 <header>
 <a class="logo-link" href="index.html" aria-label="Late's Garage – etusivu"><img src="logo3.png" alt="Late's Garage -logo"/></a>
@@ -16,6 +16,7 @@
 <main>
 <section>
 <h2>4.1 Arkkitehtuurin yleiskuvaus</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Late's Garage on <strong>staattinen GitHub Pages -frontend</strong>, jossa julkinen sisältö tuotetaan JSON-tietomalleista ja selaimessa toimivasta hakukäyttöliittymästä. Sovelluksella ei ole omaa palvelinta, palvelinpuolen tekoälyä eikä suoria kutsuja Claude Codeen julkaistussa versiossa. Käyttäjien tunnistautuminen ja yksityiset tiedot hoidetaan Firebase Authenticationilla ja Cloud Firestorella.</p>
 <div class="callout"><strong>Ehdoton ohjelmistorajaus:</strong> kaikki diagnostiikkaohjeet koskevat yksinomaan BMW ISTA+ -ohjelmiston versiota <strong>4.57.30</strong>. ISTA/P ei kuulu projektiin. AI-kuvagenerointi on kielletty (ks. <code>downloaded-images-only.md</code>).</div>
 <h3>4.1.1 Rakennusvaihe vs. ajoitusaika</h3>
@@ -30,6 +31,7 @@
 
 <section>
 <h2>4.2 Teknologiavalinta</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <ul>
 <li><strong>Julkaisualusta:</strong> GitHub Pages (staattinen sivusto, osoitteessa <code>https://<käyttäjä>.github.io/<repo>/</code>)</li>
 <li><strong>Eturakenne:</strong> HTML5, CSS3, moderni JavaScript (ES6+), responsiivinen toteutus</li>
@@ -44,6 +46,7 @@
 
 <section>
 <h2>4.3 Komponenttien ja kerrosten jako</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <h3>4.3.1 Julkinen kerros (static frontend)</h3>
 <ul>
 <li><strong>Sivupohjat:</strong> index.html, tavoite.html, arkkitehtuuri.html, claude-code.html, data.html, todo.html, turvallisuus.html, teema.html, firebase.html</li>
@@ -69,6 +72,7 @@
 
 <section>
 <h2>4.4 Datavirrat ja liikenne</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <h3>4.4.1 Julkinen sisältölataus (READ-only, staattinen)</h3>
 <ol>
 <li>Käyttäjä avaa sivun GitHub Pagesista.</li>
@@ -94,6 +98,7 @@
 
 <section>
 <h2>4.5 Polut ja base path</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>GitHub Pages -projektisivusto palvelee osoitteesta <code>https://<käyttäjä>.github.io/<repo>/</code>. Kaikki julkaistavat polut on tulkittava tästä base path -asetuksesta riippuen:</p>
 <ul>
 <li><strong>HTML-sivut:</strong> <code>/arkkitehtuuri.html</code> → palveluna <code>https://&lt;käyttäjä&gt;.github.io/&lt;repo&gt;/arkkitehtuuri.html</code></li>
@@ -101,12 +106,13 @@
 <li><strong>JSON-data:</strong> <code>data/parts/BMW-PART-000001.json</code> tai valmis indeksi <code>data/content-index/index.json</code></li>
 <li><strong>CSS:</strong> <code>styles.css</code> samassa hakemistossa HTML-tiedostojen kanssa</li>
 </ul>
-<div class="callout"><strong>Korjattu (KO-01):</strong> Juuri-absoluuttiset polut (esim. <code>/images/parts/...</code>) rikkoutuvat projektisivuston alipolussa. Kaikki resurssipolut on määriteltävä suhteellisiksi tai base-tietoisiksi.</div>
+<div class="callout"><strong>Suhteelliset polut (KO-01):</strong> Juuri-absoluuttiset polut (esim. <code>/images/parts/...</code>) rikkoutuvat projektisivuston alipolussa. Kaikki resurssipolut on määriteltävä suhteellisiksi tai base-tietoisiksi.</div>
 </section>
 
 <section>
 <h2>4.6 Julkaisuputki ja build-prosessi</h2>
-<h3>4.6.1 Vaiheet (LC-019, korjattu KO-02)</h3>
+<div class="m-stripe" aria-hidden="true"></div>
+<h3>4.6.1 Vaiheet (LC-019)</h3>
 <ol>
 <li><strong>Sisällöntuotanto:</strong> JSON-tietueet tuotetaan Claude Coden agenttien ja skillien avulla.</li>
 <li><strong>JSON-validointi:</strong> JSON Schema -tarkistus, OEM-numeron lähdevarmistus, kuvapolkujen tarkistus (hook-tarkistukset).</li>
@@ -126,6 +132,7 @@
 
 <section>
 <h2>4.7 Turvallisuusarkkitehtuuri</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <h3>4.7.1 Julkinen sivusto</h3>
 <ul>
 <li>Ei tekoälytoimintoja, salasanoja, palvelutilien yksityisiä avaimia tai muita salaisuuksia julkaistussa sivustossa.</li>
@@ -146,6 +153,7 @@
 
 <section>
 <h2>4.8 Suorituskyky ja välimuistitus</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <ul>
 <li><strong>Staattinen lataus:</strong> JSON-tiedostot ja kuvat ladataan suoraan GitHub Pagesista; ei palvelinpäällisiä kyselyjä julkiselle sisällölle.</li>
 <li><strong>Paikallinen suodatus:</strong> haku ja suodatus tapahtuvat selaimessa valmiista JSON-indeksistä, mikä vähentää palvelinkutsuja.</li>
@@ -156,6 +164,7 @@
 
 <section>
 <h2>4.9 Virheenkäsittely ja kestävyys</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <ul>
 <li><strong>Kuva puuttuu:</strong> <code>image_status: missing</code> -tila; hakutulos pysyy käyttökelpoisena kaavionumeron ja osan sijainnin varassa.</li>
 <li><strong>Vahvistamaton tieto:</strong> <code>verification_status: unverified</code> -merkintä; tieto näytetään varoituksella, ei tosiasiana.</li>
@@ -166,6 +175,7 @@
 
 <section>
 <h2>4.10 Kansiorakenne (tekninen toteutus)</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <pre>lates-garage-docs/
 ├── index.html                      # Etusivu ja yleishaku
 ├── styles.css                      # Jaettu tyylitiedosto (BMW M Motorsport Dark 2.0)
@@ -212,6 +222,7 @@
 
 <section>
 <h2>4.12 pyproject.toml -konfiguraatiotiedosto</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>pyproject.toml on TOML-muotoinen (PEP 518) konfiguraatiotiedosto, jota käytetään projektin rakennusaikaisiin asetuksiin. Se kertoo projektin nimen, version, kuvauksen ja teknologia-pinon.</p>
 <h3>Mikä on pyproject.toml?</h3>
 <p>pyproject-tiedosto on Python-projektin konfiguraatiotiedosto, joka korvaa vanhat <code>setup.py</code> ja <code>setup.cfg</code> -tiedostot. Se on TOML-muotoinen ja voidaan käyttää esimerkiksi riippuvuuksien hallintaan (Poetry, Pipenv) ja rakennusjärjestelmän konfigurointiin (setuptools).</p>
@@ -234,6 +245,7 @@
 
 <section>
 <h2>4.11 Rajaukset ja oletukset</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <ul>
 <li><strong>Ei omaa backendiä:</strong> kaikki julkinen sisältö on staattista; Firebase vastaa vain käyttäjätiedoista.</li>
 <li><strong>Ei palvelinpuolen tekoälyä:</strong> julkaistussa sivustolla ei ole tekoälytoimintoja.</li>

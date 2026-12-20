@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Late's Garage – Projektiohje</title>
-<link rel="stylesheet" href="styles.css?v=3"/><script src="menu.js?v=3" defer></script>
+<link rel="stylesheet" href="styles.css?v=6"/><script src="menu.js?v=3" defer></script>
 </head>
 <body class="home">
 <header>
@@ -26,6 +26,7 @@
 <figure class="hero" aria-hidden="true"><img src="hero.jpg" alt="Late's Garage -etusivun hero-kuva"/></figure>
 <section>
 <h2>Tervetuloa projektiohjeeseen</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Projektin tavoitteena on toteuttaa selaimessa toimiva BMW-tekniseen dokumentaatioon keskittyvä palvelu, joka kokoaa BMW-diagnostiikan, varaosatiedot ja korjausohjeet yhteen kokonaisuuteen.</p>
 <p>Projektin pääpaino on BMW ISTA+ 4.57.30 -ohjelmiston käytön dokumentoinnissa sekä BMW F11 535i Touring -mallin teknisissä tiedoissa, diagnostiikassa ja huollossa.</p>
 <h3>Projektin tavoitteet ja sisältö</h3>
@@ -40,23 +41,17 @@
 <hr/>
 <h3>Tekninen toteutus</h3>
 <ul>
-<li>ulkaisualusta: GitHub Pages.</li>
+<li>Julkaisualusta: GitHub Pages.</li>
 <li>Repositorio: github.com/MipoRepo/lates-garage-docs.git</li>
 <li>Käyttäjähallinta: Firebase Authentication ja Cloud Firestore (maksuttomat palvelutasot).</li>
 <li>Ohjelmistorajaus: Kaikki diagnostiikkaohjeet koskevat yksinomaan BMW ISTA+ -ohjelmistoa, erityisesti versiota 4.57.30. Vanhempi ISTA/P-ohjelmisto ei kuulu projektiin.</li>
 </ul>
 <div class="m-stripe" aria-hidden="true"></div>
-<ul>
-<li><strong>Julkaisualusta:</strong> GitHub Pages (staattinen frontend).</li>
-<li><strong>Repositorio:</strong> <a href="https://github.com/MipoRepo/lates-garage-docs.git" rel="noopener" target="_blank">github.com/MipoRepo/lates-garage-docs.git</a></li>
-<li><strong>Ohjelmistorajaus:</strong> kaikki diagnostiikkaohjeet koskevat yksinomaan BMW ISTA+ -versiota 4.57.30. ISTA/P ei kuulu projektiin.</li>
-<li><strong>Tekoälyrajaus:</strong> julkaistulla sivustolla ei ole tekoälytoimintoja; varaosien kuvia ei generoida tekoälyllä.</li>
-<li><strong>Käyttäjähallinta:</strong> Firebase Authentication + Cloud Firestore, maksuttomat palvelutasot.</li>
-</ul>
 <p>Ohjeen rakenne pohjautuu projektisuunnitelmaan (versio 3.0). Avaa aihe valitsemalla välilehti yläreunasta.</p>
 </section>
 <section>
 <h2>Päävälilehdet</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <div class="cards">
 <a class="card" href="tavoite.html"><h3>Tavoite ja rajaus</h3><p>Projektin tavoite, ohjelmistorajaus, varaosahaku ja sivuston rakenne.</p></a>
 <a class="card" href="arkkitehtuuri.html"><h3>Arkkitehtuuri</h3><p>Staattinen GitHub Pages -arkkitehtuuri, julkaisuputki ja base path.</p></a>

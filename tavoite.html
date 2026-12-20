@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Tavoite ja rajaus</title><link rel="stylesheet" href="styles.css?v=3"/><script src="menu.js?v=3" defer></script></head>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Tavoite ja rajaus</title><link rel="stylesheet" href="styles.css?v=6"/><script src="menu.js?v=3" defer></script></head>
 <body class="subpage">
-<!-- Login overlay HTML would be injected by the user or this file needs the overlay too -->
 <header>
 <a class="logo-link" href="index.html" aria-label="Late's Garage – etusivu"><img src="logo3.png" alt="Late's Garage -logo"/></a>
 <div class="header-text">
@@ -17,6 +16,8 @@
 <main>
 <section>
 <h2>1.1 ISTA+ 4.57.30 -ohjeiden lähde- ja versiotarkistus</h2>
+<div class="m-stripe" aria-hidden="true"></div>
+<div class="module-box">
 <ul>
 <li>Kirjaa jokaiseen ISTA+ -ohjeeseen kohdeversio 4.57.30 sekä käytetyn lähteen nimi, linkki ja tarkistuspäivä.</li>
 <li>Varmista käyttöliittymän nimikkeet, valikkopolut ja kuvakaappaukset versiosta 4.57.30. Älä käytä toisen version kuvia ilman selkeää huomautusta.</li>
@@ -24,123 +25,154 @@
 <li>Älä oleta koodauksen, ohjelmoinnin, huoltotoimintojen tai ajoneuvomallien tukea pelkän versionumeron perusteella.</li>
 <li>Jos versiotarkkaa tietoa ei löydy, merkitse: <strong>Ei vahvistettu ISTA+ 4.57.30 -versiossa</strong>.</li>
 </ul>
+</div>
 <div class="callout"><strong>Ehdoton ohjelmistorajaus:</strong> kaikki diagnostiikkaohjeet koskevat yksinomaan BMW ISTA+ -ohjelmiston versiota <strong>4.57.30</strong>. Älä kirjoita yleisiä ISTA-ohjeita tai muiden versioiden käyttöohjeita. ISTA/P ei kuulu projektiin.</div>
 </section>
 <section>
-<h2>2. PÄÄTOIMINTO: BMW-varaosahaku</h2>
+<h2>2. Päätoiminto: BMW-varaosahaku</h2>
+<div class="m-stripe" aria-hidden="true"></div>
+<div class="module-box">
 <h3>2.1 Hakutavat</h3>
-<ul>
-<li><strong>Nimihaku:</strong> suomenkielinen nimi, englanninkielinen nimi, BMW:n käyttämä nimitys, synonyymit ja osanumeron osat.</li>
-<li><strong>Aihealueittainen selaus:</strong> moottori, jäähdytys, polttoaine, sytytys, voimansiirto, vaihteisto, alusta, jarrut, ohjaus, sähkö, kori, sisusta, ilmastointi ja varusteet.</li>
-<li><strong>Ajoneuvohaku:</strong> merkki, mallisarja, korimalli, malli, moottori, valmistusajankohta ja tarvittaessa VIN-tunniste.</li>
-<li><strong>Osanumerohaku:</strong> alkuperäisellä BMW-numerolla, vanhalla numerolla tai korvaavalla numerolla.</li>
-<li><strong>Ristiinhaku:</strong> hakutulos näyttää osaan liittyvät korjausohjeet, vikakoodit, kaaviot ja järjestelmät.</li>
-</ul>
-<h3>2.2 Varaosan kuva (korjattu)</h3>
-<div class="callout"><strong>Kuvasäännöt:</strong> varaosahakutulos sisältää kuvan (alkuperäinen valokuva tai piirretty luonnos) silloin, kun laillisesti käytettävä kuva on löydettävissä ja ladattavissa internetistä rakennusaikana. Jokaisella julkaistulla kuvalla on oltava vahvistettu käyttöoikeus ja lähde. Jos kuvaa ei voida ladata käyttöoikeuksin, tulos julkaistaan ilman kuvaa ja merkitään kuvatilaan <code>image_status: missing</code>. Kuvia ei saa koskaan luoda tai generoida millään tekoälyominaisuudella (AI image generation).</div>
+<table><tr><th>Hakutapa</th><th>Sisältö</th></tr>
+<tr><td>Nimihaku</td><td>suomenkielinen nimi, englanninkielinen nimi, BMW:n käyttämä nimitys, synonyymit ja osanumeron osat.</td></tr>
+<tr><td>Aihealueittainen selaus</td><td>moottori, jäähdytys, polttoaine, sytytys, voimansiirto, vaihteisto, alusta, jarrut, ohjaus, sähkö, kori, sisusta, ilmastointi ja varusteet.</td></tr>
+<tr><td>Ajoneuvohaku</td><td>merkki, mallisarja, korimalli, malli, moottori, valmistusajankohta ja tarvittaessa VIN-tunniste.</td></tr>
+<tr><td>Osanumerohaku</td><td>alkuperäisellä BMW-numerolla, vanhalla numerolla tai korvaavalla numerolla.</td></tr>
+<tr><td>Ristiinhaku</td><td>hakutulos näyttää osaan liittyvät korjausohjeet, vikakoodit, kaaviot ja järjestelmät.</td></tr>
+</table>
+</div>
+<div class="module-box">
+<h3>2.2 Varaosan kuva</h3>
+<table><tr><th>Asia</th><th>Sisältö</th></tr>
+<tr><td>Kuvasäännöt</td><td>varaosahakutulos sisältää kuvan (alkuperäinen valokuva tai piirretty luonnos) silloin, kun laillisesti käytettävä kuva on löydettävissä ja ladattavissa internetistä rakennusaikana. Jokaisella julkaistulla kuvalla on oltava vahvistettu käyttöoikeus ja lähde. Jos kuvaa ei voida ladata käyttöoikeuksin, tulos julkaistaan ilman kuvaa ja merkitään kuvatilaan <code>image_status: missing</code>. Kuvia ei saa koskaan luoda tai generoida millään tekoälyominaisuudella (AI image generation).</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.3 Claude Coden tehtävä varaosahaun rakentamisessa</h3>
-<ol>
-<li>Claude Code tutkii verkosta käsiteltävää osaa ja etsii luotettavia lähteitä.</li>
-<li>Se tunnistaa mahdollisen BMW OEM -osanumeron ja tarkistaa, että numero liittyy juuri kyseiseen osaan.</li>
-<li>Se tarkistaa soveltuvuuden kyseiseen malliin, moottoriin, tuotantoajankohtaan ja varusteluun.</li>
-<li>Se etsii mahdolliset korvaavat osanumerot ja dokumentoi numeron vaihtumisen vain lähteen niin osoittaessa.</li>
-<li>Se hakee ja lataa internetistä osaan kuuluvan alkuperäisen valokuvan tai piirretyn luonnoksen (ilman tekoäilygenerointia).</li>
-<li>Se tallentaa alkuperäisen lähdemateriaalin ja kuvan lähdetiedot <code>.gitignore</code>-tiedostossa olevaan <code>sources/</code>-kansioon sekä julkisen optimoidun kopion sivuston <code>public/images/</code>-kansioon.</li>
-<li>Se kirjaa JSON-tietueeseen lähteen, URL-osoitteen, haun päivämäärän ja varmistustilan.</li>
-</ol>
+<table><tr><th>Vaihe</th><th>Tehtävä</th></tr>
+<tr><td>1</td><td>Claude Code tutkii verkosta käsiteltävää osaa ja etsii luotettavia lähteitä.</td></tr>
+<tr><td>2</td><td>Se tunnistaa mahdollisen BMW OEM -osanumeron ja tarkistaa, että numero liittyy juuri kyseiseen osaan.</td></tr>
+<tr><td>3</td><td>Se tarkistaa soveltuvuuden kyseiseen malliin, moottoriin, tuotantoajankohtaan ja varusteluun.</td></tr>
+<tr><td>4</td><td>Se etsii mahdolliset korvaavat osanumerot ja dokumentoi numeron vaihtumisen vain lähteen niin osoittaessa.</td></tr>
+<tr><td>5</td><td>Se hakee ja lataa internetistä osaan kuuluvan alkuperäisen valokuvan tai piirretyn luonnoksen (ilman tekoäilygenerointia).</td></tr>
+<tr><td>6</td><td>Se tallentaa alkuperäisen lähdemateriaalin ja kuvan lähdetiedot <code>.gitignore</code>-tiedostossa olevaan <code>sources/</code>-kansioon sekä julkisen optimoidun kopion sivuston <code>public/images/</code>-kansioon.</td></tr>
+<tr><td>7</td><td>Se kirjaa JSON-tietueeseen lähteen, URL-osoitteen, haun päivämäärän ja varmistustilan.</td></tr>
+</table>
 <div class="info"><strong>Älä keksi osanumeroita äläkä generoi kuvia tekoälyllä.</strong> Jos luotettavaa vahvistusta ei löydy, merkitse "osanumeroa ei voitu vahvistaa" ja kerro, mitä lisätietoa tarvitaan.</div>
+</div>
+<div class="module-box">
 <h3>2.4 Lähteiden ja käyttöoikeuksien periaate</h3>
-<p>Suosi BMW:n virallisia varaosaluetteloita ja muita laillisesti käytettäviä, luotettavia lähteitä. Kolmannen osapuolen varaosakaupan numero voi olla ristiviite, ei automaattisesti alkuperäinen BMW-numero. Älä kierrä kirjautumista, maksumuureja, käyttörajoituksia tai automaattisen haun estoja. Tallenna lähdemateriaalit paikallisesti erilliseen <code>.gitignore</code>-kansioon ja julkaise sivustolla vain käyttöehtojen sallimat tiedot ja kuvat.</p>
+<table><tr><th>Asia</th><th>Sisältö</th></tr>
+<tr><td>Lähteet ja käyttöoikeudet</td><td>Suosi BMW:n virallisia varaosaluetteloita ja muita laillisesti käytettäviä, luotettavia lähteitä. Kolmannen osapuolen varaosakaupan numero voi olla ristiviite, ei automaattisesti alkuperäinen BMW-numero. Älä kierrä kirjautumista, maksumuureja, käyttörajoituksia tai automaattisen haun estoja. Tallenna lähdemateriaalit paikallisesti erilliseen <code>.gitignore</code>-kansioon ja julkaise sivustolla vain käyttöehtojen sallimat tiedot ja kuvat.</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.5 Varaosahakutoiminnon näkymät</h3>
-<ul>
-<li>Varaosahaun etusivu: hakukenttä ja aihealuekortit.</li>
-<li>Aihealueen selaus: alajärjestelmät ja osaryhmät.</li>
-<li>Hakutulokset: osakortit kuvan (valokuva/luonnos), soveltuvuuden ja OEM-numeron kera.</li>
-<li>Osan yksityiskohtainen sivu: kuva, numerot, ajoneuvosopivuus, lähteet ja liittyvät ohjeet.</li>
-</ul>
+<table><tr><th>Näkymä</th><th>Sisältö</th></tr>
+<tr><td>Varaosahaun etusivu</td><td>hakukenttä ja aihealuekortit.</td></tr>
+<tr><td>Aihealueen selaus</td><td>alajärjestelmät ja osaryhmät.</td></tr>
+<tr><td>Hakutulokset</td><td>osakortit kuvan (valokuva/luonnos), soveltuvuuden ja OEM-numeron kera.</td></tr>
+<tr><td>Osan yksityiskohtainen sivu</td><td>kuva, numerot, ajoneuvosopivuus, lähteet ja liittyvät ohjeet.</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.6 BMW-spesifinen tietokantamalli ja sopivuuslogiikka</h3>
-<ul>
-<li><strong>11-numeroisen OEM-numeron normalisointi ja parsinta:</strong> haku ja vertailu, joka käsittelee välilyönnit, viivat ja pisteet samanaikaisesti (esim. <code>11517632426</code> = <code>11 51 7 632 426</code>), sekä erottaa tarvittaessa numeron perheet.</li>
-<li><strong>Supersession-ketju (korvaavuuspuu):</strong> ei vain litteää listaa aiemmista ja uusista numeroista, vaan suunta, voimaantulopäivä, syy (päivitys, pakkausmuutos, korvaus toisella numerolla) ja tieto siitä, onko osa <code>superseded</code>, <code>active</code> vai <code>discontinued / NLA</code> (No Longer Available).</li>
-<li><strong>ETK-tyylinen pää- ja alaryhmärakenne:</strong> aihealueiden rinnalle BMW:n luettelologiikka (esim. 2-numeroiset pääryhmät ja alakaaviot/kuvanumerot), jotta käyttäjä löytää osan myös räjäytyskuvan "positio-numerolla" (esim. <em>Pos. 01</em>).</li>
-<li><strong>Tuotantoikkunat ja LCI/pre-LCI-rajaukset:</strong> <code>production_from</code> / <code>production_to</code> (vuosi/kuukausi), ohjauskätisyys (<code>RHD</code>/<code>LHD</code>), markkina-alue (<code>ECE</code>/<code>US</code>) sekä <code>SA</code>-varustekoodien <code>AND</code>/<code>OR</code>-ehdot ja poissulkevat koodit (esim. ilman M Sport -pakettia).</li>
-<li><strong>VIN-rajauksen tarkkuustasot:</strong> selkeä erottelu koko mallisarjan, tuotantokuukauden, viimeisen 7 merkin VIN-välin ja vahvistamattoman sopivuuden välillä (yhteensopivana nykyisen "tarkista VIN-/valmistusajankohtakohtainen sopivuus" -säännön kanssa).</li>
-<li><strong>Väri- ja varianttikoodit:</strong> korin, sisustan ja puskurin värikoodit (palko-/poltokoodi) sekä vasen/oikea-puolikoodaus, jotta pari-osat (esim. kuljettajan puolen ja matkustajan puolen osat) erotetaan toisistaan.</li>
-</ul>
+<table><tr><th>Ominaisuus</th><th>Kuvaus</th></tr>
+<tr><td>11-numeroisen OEM-numeron normalisointi ja parsinta</td><td>haku ja vertailu, joka käsittelee välilyönnit, viivat ja pisteet samanaikaisesti (esim. <code>11517632426</code> = <code>11 51 7 632 426</code>), sekä erottaa tarvittaessa numeron perheet.</td></tr>
+<tr><td>Supersession-ketju (korvaavuuspuu)</td><td>ei vain litteää listaa aiemmista ja uusista numeroista, vaan suunta, voimaantulopäivä, syy (päivitys, pakkausmuutos, korvaus toisella numerolla) ja tieto siitä, onko osa <code>superseded</code>, <code>active</code> vai <code>discontinued / NLA</code> (No Longer Available).</td></tr>
+<tr><td>ETK-tyylinen pää- ja alaryhmärakenne</td><td>aihealueiden rinnalle BMW:n luettelologiikka (esim. 2-numeroiset pääryhmät ja alakaaviot/kuvanumerot), jotta käyttäjä löytää osan myös räjäytyskuvan "positio-numerolla" (esim. <em>Pos. 01</em>).</td></tr>
+<tr><td>Tuotantoikkunat ja LCI/pre-LCI-rajaukset</td><td><code>production_from</code> / <code>production_to</code> (vuosi/kuukausi), ohjauskätisyys (<code>RHD</code>/<code>LHD</code>), markkina-alue (<code>ECE</code>/<code>US</code>) sekä <code>SA</code>-varustekoodien <code>AND</code>/<code>OR</code>-ehdot ja poissulkevat koodit (esim. ilman M Sport -pakettia).</td></tr>
+<tr><td>VIN-rajauksen tarkkuustasot</td><td>selkeä erottelu koko mallisarjan, tuotantokuukauden, viimeisen 7 merkin VIN-välin ja vahvistamattoman sopivuuden välillä (yhteensopivana nykyisen "tarkista VIN-/valmistusajankohtakohtainen sopivuus" -säännön kanssa).</td></tr>
+<tr><td>Väri- ja varianttikoodit</td><td>korin, sisustan ja puskurin värikoodit (palko-/poltokoodi) sekä vasen/oikea-puolikoodaus, jotta pari-osat (esim. kuljettajan puolen ja matkustajan puolen osat) erotetaan toisistaan.</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.7 Yleiset varaosahakujärjestelmän ominaisuudet</h3>
-<ul>
-<li><strong>Ristiinviittaukset (OEM ↔ aftermarket):</strong> erillinen rakenne OE/OEM-numerolle ja kolmannen osapuolen viitteille (valmistaja, tuotenumero, <em>exact match</em> vs. <em>superseded</em> vs. <em>reference only</em>), jotta ristiviitteet eivät sekoitu alkuperäiseen BMW-numeroon.</li>
-<li><strong>Kertakäyttö- ja liitännäisosat (pack/accessory relations):</strong> tieto siitä, tarvitaanko asennuksessa mukana tulevia tai erikseen hankittavia osia (esim. tiivisteet, pultit, O-renkaat, kertakäyttömutterit) sekä pakkauskoko (<code>qty_per_vehicle</code>, <code>minimum_order_qty</code>).</li>
-<li><strong>Tekniset attribuutit ja mitat:</strong> avain-arvo-ominaisuudet (kierteet, halkaisijat, liitinnastojen määrä, jännite, materiaali, paino) hakusuodattimina ja vertailussa.</li>
-<li><strong>Vaihtokelpoisuus ja pantti (core/exchange):</strong> tieto tehdaskunnostetusta/vaihto-osasta ja panttikäytännöstä, jos lähde sen vahvistaa.</li>
-</ul>
+<table><tr><th>Ominaisuus</th><th>Kuvaus</th></tr>
+<tr><td>Ristiinviittaukset (OEM ↔ aftermarket)</td><td>erillinen rakenne OE/OEM-numerolle ja kolmannen osapuolen viitteille (valmistaja, tuotenumero, <em>exact match</em> vs. <em>superseded</em> vs. <em>reference only</em>), jotta ristiviitteet eivät sekoitu alkuperäiseen BMW-numeroon.</td></tr>
+<tr><td>Kertakäyttö- ja liitännäisosat (pack/accessory relations)</td><td>tieto siitä, tarvitaanko asennuksessa mukana tulevia tai erikseen hankittavia osia (esim. tiivisteet, pultit, O-renkaat, kertakäyttömutterit) sekä pakkauskoko (<code>qty_per_vehicle</code>, <code>minimum_order_qty</code>).</td></tr>
+<tr><td>Tekniset attribuutit ja mitat</td><td>avain-arvo-ominaisuudet (kierteet, halkaisijat, liitinnastojen määrä, jännite, materiaali, paino) hakusuodattimina ja vertailussa.</td></tr>
+<tr><td>Vaihtokelpoisuus ja pantti (core/exchange)</td><td>tieto tehdaskunnostetusta/vaihto-osasta ja panttikäytännöstä, jos lähde sen vahvistaa.</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.8 Hakukokemus ja suodatus (UX)</h3>
-<ul>
-<li><strong>Fasettisuodatus (faceted search):</strong> tulosten rajaaminen samanaikaisesti aihealueen, korimallin, moottorikoodin, tuotantovuoden, vahvistustason (<code>verified</code> / <code>unverified</code>) ja kuvatilan (<code>has_photo</code> / <code>drawing</code> / <code>image_status: missing</code>) mukaan.</li>
-<li><strong>Sumea haku ja synonyymisanasto:</strong> tuki yleisille puhekielen ja korjaamotermien vastineille (esim. <em>vesipumppu</em>, <em>hihnakiristin</em>, <em>DISA</em>, <em>VANOS</em>, <em>valvetronic</em>, <em>CCV</em>).</li>
-<li><strong>Historia ja "oma auto" -profiili (staattisesti <code>localStorage</code>ssa):</strong> tallennettu aktiivinen ajoneuvo (esim. F11 535i), viimeisimmät haut ja vertailulista/ostoslista (OEM-numeroiden kopiointi CSV/tekstimuodossa) ilman palvelin- tai AI-riippuvuuksia.</li>
-<li><strong>Selkeä <code>image_status: missing</code> -käsittely:</strong> suodatin/merkintä puuttuville kuville sekä näkymä kaavionumeron ja osan sijainnin varassa, jotta hakutulos pysyy käyttökelpoisena myös ilman kuvaa.</li>
-<li><strong>Oire-/vikakoodilähtöinen sisääntulo:</strong> haku voi käynnistyä oireesta tai vikakoodista (esim. "vesipumppu vuotaa", DTC), ei vain osan nimestä tai numerosta.</li>
-<li><strong>Relevanssijärjestys:</strong> tulokset laitetaan järjestykseen osuman tarkkuuden mukaan (osan nimi, kategoria, kuvaus, tuoreus), jotta paras tulos nousee ensin näkyviin.</li>
-<li><strong>Osaan painettu numero:</strong> tarkistetaan, että numero voidaan lukea suoraan osasta, ei vain luettelosta.</li>
-</ul>
+<table><tr><th>Ominaisuus</th><th>Kuvaus</th></tr>
+<tr><td>Fasettisuodatus (faceted search)</td><td>tulosten rajaaminen samanaikaisesti aihealueen, korimallin, moottorikoodin, tuotantovuoden, vahvistustason (<code>verified</code> / <code>unverified</code>) ja kuvatilan (<code>has_photo</code> / <code>drawing</code> / <code>image_status: missing</code>) mukaan.</td></tr>
+<tr><td>Sumea haku ja synonyymisanasto</td><td>tuki yleisille puhekielen ja korjaamotermien vastineille (esim. <em>vesipumppu</em>, <em>hihnakiristin</em>, <em>DISA</em>, <em>VANOS</em>, <em>valvetronic</em>, <em>CCV</em>).</td></tr>
+<tr><td>Historia ja "oma auto" -profiili (staattisesti <code>localStorage</code>ssa)</td><td>tallennettu aktiivinen ajoneuvo (esim. F11 535i), viimeisimmät haut ja vertailulista/ostoslista (OEM-numeroiden kopiointi CSV/tekstimuodossa) ilman palvelin- tai AI-riippuvuuksia.</td></tr>
+<tr><td>Selkeä <code>image_status: missing</code> -käsittely</td><td>suodatin/merkintä puuttuville kuville sekä näkymä kaavionumeron ja osan sijainnin varassa, jotta hakutulos pysyy käyttökelpoisena myös ilman kuvaa.</td></tr>
+<tr><td>Oire-/vikakoodilähtöinen sisääntulo</td><td>haku voi käynnistyä oireesta tai vikakoodista (esim. "vesipumppu vuotaa", DTC), ei vain osan nimestä tai numerosta.</td></tr>
+<tr><td>Relevanssijärjestys</td><td>tulokset laitetaan järjestykseen osuman tarkkuuden mukaan (osan nimi, kategoria, kuvaus, tuoreus), jotta paras tulos nousee ensin näkyviin.</td></tr>
+<tr><td>Osaan painettu numero</td><td>tarkistetaan, että numero voidaan lukea suoraan osasta, ei vain luettelosta.</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.9 Datamalli, laatu ja rakennusaikainen validointi</h3>
-<ul>
-<li><strong>Tiedon tila- ja luotettavuusmetatiedot:</strong> <code>verification_status</code>, <code>source_tier</code>, <code>checked_at</code>, <code>conflicts_detected</code> (jos lähteet ovat ristiriidassa) sekä <code>image_license</code> / <code>attribution_required</code>.</li>
-<li><strong>Rakennusaikaiset CI/hook-tarkistukset:</strong> automaattiset säännöt, jotka estävät julkaisun, jos <code>ai_generated: true</code>, jos <code>image_status: missing</code> -tietueella on virheellinen kuvapolku, jos OEM-numero on <code>verified</code>-tilassa ilman lähdettä tai jos <code>sources/</code>/<code>planning/</code>-kansioiden tiedostoja vuotaa git-seurantaan.</li>
-<li><strong>Muutoshistoria ja diff-näkymä:</strong> tietuekohtainen loki siitä, milloin OEM-numero, korvaava numero tai kuva on päivittynyt.</li>
-</ul>
+<table><tr><th>Ominaisuus</th><th>Kuvaus</th></tr>
+<tr><td>Tiedon tila- ja luotettavuusmetatiedot</td><td><code>verification_status</code>, <code>source_tier</code>, <code>checked_at</code>, <code>conflicts_detected</code> (jos lähteet ovat ristiriidassa) sekä <code>image_license</code> / <code>attribution_required</code>.</td></tr>
+<tr><td>Rakennusaikaiset CI/hook-tarkistukset</td><td>automaattiset säännöt, jotka estävät julkaisun, jos <code>ai_generated: true</code>, jos <code>image_status: missing</code> -tietueella on virheellinen kuvapolku, jos OEM-numero on <code>verified</code>-tilassa ilman lähdettä tai jos <code>sources/</code>/<code>planning/</code>-kansioiden tiedostoja vuotaa git-seurantaan.</td></tr>
+<tr><td>Muutoshistoria ja diff-näkymä</td><td>tietuekohtainen loki siitä, milloin OEM-numero, korvaava numero tai kuva on päivittynyt.</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.10 Diagnostiikka-työkalujen käyttö ja vikakoodien tulkinta</h3>
 <h4>1. Esitiedot ja ajoneuvon tunnistus</h4>
-<ul>
-<li>Ajoneuvon ja varustelun kartoitus: VIN-tunniste, korimalli, moottorikoodi, tuotantokuukausi/vuosi, LCI-vaihe ja SA-varustekoodit.</li>
-<li>Oireen ja olosuhteiden kirjaaminen: milloin vika ilmenee (kylmä/lämmin käynnistys, kuormitus, nopeus, sää), äänet, hajut, merkkivalot ja aiemmat huollot.</li>
-<li>Esitarkastukset: akun jännite/lataus, sulakkeet, liittimet, nesteet ja näkyvät mekaaniset vauriot ennen syvällisempiä testejä.</li>
-</ul>
+<table><tr><th>Asia</th><th>Sisältö</th></tr>
+<tr><td>Ajoneuvon ja varustelun kartoitus</td><td>VIN-tunniste, korimalli, moottorikoodi, tuotantokuukausi/vuosi, LCI-vaihe ja SA-varustekoodit.</td></tr>
+<tr><td>Oireen ja olosuhteiden kirjaaminen</td><td>milloin vika ilmenee (kylmä/lämmin käynnistys, kuormitus, nopeus, sää), äänet, hajut, merkkivalot ja aiemmat huollot.</td></tr>
+<tr><td>Esitarkastukset</td><td>akun jännite/lataus, sulakkeet, liittimet, nesteet ja näkyvät mekaaniset vauriot ennen syvällisempiä testejä.</td></tr>
+</table>
 <h4>2. Väylä- ja vikakoodiluku (Quick Test / puu)</h4>
-<ul>
-<li>Koko auton kartoitus: ohjainlaitteiden tavoitettavuus, väylävirheet (PT-CAN, K-CAN, FlexRay, LIN, Ethernet) ja aktiiviset vs. tallennetut vikakoodit.</li>
-<li>Ympäristödata (freeze frame / infos): kilometrit, jännite, lämpötilat, kierrokset ja esiintymislaskurit.</li>
-<li>Koodien priorisointi: erotetaan varsinaiset juurisyyt niistä koodeista, jotka syntyvät seurauksena (esim. alijännite tai väylän katkos).</li>
-</ul>
+<table><tr><th>Asia</th><th>Sisältö</th></tr>
+<tr><td>Koko auton kartoitus</td><td>ohjainlaitteiden tavoitettavuus, väylävirheet (PT-CAN, K-CAN, FlexRay, LIN, Ethernet) ja aktiiviset vs. tallennetut vikakoodit.</td></tr>
+<tr><td>Ympäristödata (freeze frame / infos)</td><td>kilometrit, jännite, lämpötilat, kierrokset ja esiintymislaskurit.</td></tr>
+<tr><td>Koodien priorisointi</td><td>erotetaan varsinaiset juurisyyt niistä koodeista, jotka syntyvät seurauksena (esim. alijännite tai väylän katkos).</td></tr>
+</table>
 <h4>3. Ohjatut testit ja live-data</h4>
-<ul>
-<li>Testisuunnitelma (ISTA ABL): valmistajan testipolut, referenssiarvot ja toleranssit.</li>
-<li>Live-parametrit ja aktuaattoritestit: anturikäyrät, paineet, adaptaatiot, suuttimien/venttiilien ohjaus sekä tarvittaessa oskilloskooppi- tai savutesti.</li>
-<li>Ristiintarkistus fyysiseen puoleen: varmistetaan, ettei sähköinen tai ohjelmallinen poikkeama peitä mekaanista vikaa (esim. ajoitus, vuodot, kuluminen).</li>
-</ul>
+<table><tr><th>Asia</th><th>Sisältö</th></tr>
+<tr><td>Testisuunnitelma (ISTA ABL)</td><td>valmistajan testipolut, referenssiarvot ja toleranssit.</td></tr>
+<tr><td>Live-parametrit ja aktuaattoritestit</td><td>anturikäyrät, paineet, adaptaatiot, suuttimien/venttiilien ohjaus sekä tarvittaessa oskilloskooppi- tai savutesti.</td></tr>
+<tr><td>Ristiintarkistus fyysiseen puoleen</td><td>varmistetaan, ettei sähköinen tai ohjelmallinen poikkeama peitä mekaanista vikaa (esim. ajoitus, vuodot, kuluminen).</td></tr>
+</table>
 <h4>4. Juurisyyn analyysi ja varaosamääritys</h4>
-<ul>
-<li>Kaavio- ja järjestelmäyhteydet: kytkentäkaaviot, maadoituspisteet, ohjainlaitteen syötteet ja riippuvuudet.</li>
-<li>Varaosan ja sopivuuden varmistus: OEM-numero, korvaavuudet (supersessions), tuotantoikkuna ja SA-rajaukset ennen tilausta.</li>
-<li>Päätös korjaustavasta: mekaaninen vaihto, tiiviste-/kertakäyttöosat, adaptaatioiden nollaus tai tarvittava ohjelmallinen toimenpide (ilman ISTA/P-rajauksen rikkomista).</li>
-</ul>
+<table><tr><th>Asia</th><th>Sisältö</th></tr>
+<tr><td>Kaavio- ja järjestelmäyhteydet</td><td>kytkentäkaaviot, maadoituspisteet, ohjainlaitteen syötteet ja riippuvuudet.</td></tr>
+<tr><td>Varaosan ja sopivuuden varmistus</td><td>OEM-numero, korvaavuudet (supersessions), tuotantoikkuna ja SA-rajaukset ennen tilausta.</td></tr>
+<tr><td>Päätös korjaustavasta</td><td>mekaaninen vaihto, tiiviste-/kertakäyttöosat, adaptaatioiden nollaus tai tarvittava ohjelmallinen toimenpide (ilman ISTA/P-rajauksen rikkomista).</td></tr>
+</table>
 <h4>5. Korjaus, alustus ja jälkitarkastus</h4>
-<ul>
-<li>Asennus ja momentit: valmistajan ohjeiden mukainen työjärjestys ja kertakäyttöosien uusinta.</li>
-<li>Opetus- ja sopeutusajot: nollaukset, opettelut ja tarvittava koeajo todellisissa kuormitustiloissa.</li>
-<li>Vikamuistin tyhjennys ja uusi testi: varmistetaan, ettei koodi palaa, ja dokumentoidaan lopputulos (sekä linkitys osaan, vikakoodiin ja ohjeeseen).</li>
-</ul>
+<table><tr><th>Asia</th><th>Sisältö</th></tr>
+<tr><td>Asennus ja momentit</td><td>valmistajan ohjeiden mukainen työjärjestys ja kertakäyttöosien uusinta.</td></tr>
+<tr><td>Opetus- ja sopeutusajot</td><td>nollaukset, opettelut ja tarvittava koeajo todellisissa kuormitustiloissa.</td></tr>
+<tr><td>Vikamuistin tyhjennys ja uusi testi</td><td>varmistetaan, ettei koodi palaa, ja dokumentoidaan lopputulos (sekä linkitys osaan, vikakoodiin ja ohjeeseen).</td></tr>
+</table>
+</div>
+<div class="module-box">
 <h3>2.11 Korjaussuunnitelman laadinta diagnoosin pohjalta</h3>
-<ul>
-<li><strong>Diagnoosista varaosahakuun:</strong> vikakoodista tai oireesta voi siirtyä suoraan varaosahakuun, joka ehdottaa osia, joita kyseinen vikakoodi yleensä edellyttää. Ehdotukset on merkitty vahvistustilalla (<code>verified</code> / <code>unverified</code>), jotta suunnittelija tietää, mitkä osat on vahvistettu ja mitkä ovat ehdollisia.</li>
-<li><strong>Osaluettelo korjaussuunnitelmaan:</strong> kullekin vikakoodille tai oireelle voidaan koota luettelo tarvittavista osista, joissa on OEM-numero, kuvatila, ajoneuvosopivuus ja lähdeviittaus. Lista toimii pohjana varaosien tilaukselle tai varaston tarkistukselle.</li>
-<li><strong>Kertakäyttö- ja liitännäisosat mukana suunnitelmassa:</strong> korjaussuunnitelmaan sisällytetään asennuksessa tarvittavat tiivisteet, pultit, O-renkaat ja muut kertakäyttöosat, jotta suunnitelma on täydellinen eikä osia jää puuttumaan korjauksen aikana.</li>
-<li><strong>Korjausvaiheet ja turvallisuus:</strong> suunnitelmaan liitetään viittaus korjausohjeeseen, jossa huomioidaan sähkö-, polttoaine-, nosto-, paine- ja jarrujärjestelmien turvallisuus. Kaikki vaiheet on merkitty tekijälle toteutettaviksi toimenpiteiksi, ei automaattisiksi suosituksiksi.</li>
-<li><strong>Ei hintoja eikä saatavuutta:</strong> tämä on tietoopas, ei myyntijärjestelmä. Korjaussuunnitelmassa ei näytetä hintoja, varastotilanteita eikä toimitusaikoja, vaan vain tekniset tiedot, joiden pohjalta varaosat voidaan etsiä ja tilata erikseen.</li>
-</ul>
+<table><tr><th>Ominaisuus</th><th>Kuvaus</th></tr>
+<tr><td>Diagnoosista varaosahakuun</td><td>vikakoodista tai oireesta voi siirtyä suoraan varaosahakuun, joka ehdottaa osia, joita kyseinen vikakoodi yleensä edellyttää. Ehdotukset on merkitty vahvistustilalla (<code>verified</code> / <code>unverified</code>), jotta suunnittelija tietää, mitkä osat on vahvistettu ja mitkä ovat ehdollisia.</td></tr>
+<tr><td>Osaluettelo korjaussuunnitelmaan</td><td>kullekin vikakoodille tai oireelle voidaan koota luettelo tarvittavista osista, joissa on OEM-numero, kuvatila, ajoneuvosopivuus ja lähdeviittaus. Lista toimii pohjana varaosien tilaukselle tai varaston tarkistukselle.</td></tr>
+<tr><td>Kertakäyttö- ja liitännäisosat mukana suunnitelmassa</td><td>korjaussuunnitelmaan sisällytetään asennuksessa tarvittavat tiivisteet, pultit, O-renkaat ja muut kertakäyttöosat, jotta suunnitelma on täydellinen eikä osia jää puuttumaan korjauksen aikana.</td></tr>
+<tr><td>Korjausvaiheet ja turvallisuus</td><td>suunnitelmaan liitetään viittaus korjausohjeeseen, jossa huomioidaan sähkö-, polttoaine-, nosto-, paine- ja jarrujärjestelmien turvallisuus. Kaikki vaiheet on merkitty tekijälle toteutettaviksi toimenpiteiksi, ei automaattisiksi suosituksiksi.</td></tr>
+<tr><td>Ei hintoja eikä saatavuutta</td><td>tämä on tietoopas, ei myyntijärjestelmä. Korjaussuunnitelmassa ei näytetä hintoja, varastotilanteita eikä toimitusaikoja, vaan vain tekniset tiedot, joiden pohjalta varaosat voidaan etsiä ja tilata erikseen.</td></tr>
+</table>
+</div>
 </section>
 <section>
-<h2>3. Sivuston rakenne</h2>
+<h2>3. Late's Garage websivun hakemisto</h2>
+<div class="m-stripe" aria-hidden="true"></div>
+<div class="module-box">
 <table><tr><th>Pääosio</th><th>Sisältö</th></tr>
-<tr><td>Etusivu</td><td>Yleishaku, pikalinkit, uusimmat lisäykset ja tietokannan kattavuus.</td></tr>
-<tr><td>ISTA+ 4.57.30 -opas</td><td>Käyttöönotto, ajoneuvon tunnistus, Vehicle Test, vikamuisti, testisuunnitelmat, mittausarvot, huoltotoiminnot, kaaviot ja versiotuki.</td></tr>
-<tr><td>BMW-vikakoodit</td><td>Haku, suodatus, koodin tyyppi, ohjainlaite, selitys, diagnoosi ja korjauslinkit.</td></tr>
-<tr><td>Varaosahaku</td><td>Nimihaku, aihealueittainen selaus, ladatut osakuvat/luonnokset, OEM-numerot, soveltuvuus ja korvaavat numerot.</td></tr>
-<tr><td>Järjestelmät ja ohjainlaitteet</td><td>Järjestelmien rakenne, ohjainlaitteet, anturit ja toimilaitteet.</td></tr>
-<tr><td>BMW F11 535i Touring</td><td>VIN-varmistettu tekniikka, N55 jos vahvistuu, yleiset viat, diagnostiikka ja korjausohjeet.</td></tr>
-<tr><td>Kaaviot ja osat</td><td>Osien sijainnit, internetistä ladatut valokuvat ja piirretyt luonnokset sekä linkit.</td></tr>
+<tr><td><strong>Etusivu</strong></td><td>Yleishaku, pikalinkit, uusimmat lisäykset ja tietokannan kattavuus.</td></tr>
+<tr><td><strong>ISTA+ 4.57.30 -opas</strong></td><td>Käyttöönotto, ajoneuvon tunnistus, Vehicle Test, vikamuisti, testisuunnitelmat, mittausarvot, huoltotoiminnot, kaaviot ja versiotuki.</td></tr>
+<tr><td><strong>BMW-vikakoodit</strong></td><td>Haku, suodatus, koodin tyyppi, ohjainlaite, selitys, diagnoosi ja korjauslinkit.</td></tr>
+<tr><td><strong>Varaosahaku</strong></td><td>Nimihaku, aihealueittainen selaus, ladatut osakuvat/luonnokset, OEM-numerot, soveltuvuus ja korvaavat numerot.</td></tr>
+<tr><td><strong>Järjestelmät ja ohjainlaitteet</strong></td><td>Järjestelmien rakenne, ohjainlaitteet, anturit ja toimilaitteet.</td></tr>
+<tr><td><strong>BMW F11 535i Touring</strong></td><td>VIN-varmistettu tekniikka, N55 jos vahvistuu, yleiset viat, diagnostiikka ja korjausohjeet.</td></tr>
+<tr><td><strong>Kaaviot ja osat</strong></td><td>Osien sijainnit, internetistä ladatut valokuvat ja piirretyt luonnokset sekä linkit.</td></tr>
 </table>
+</div>
 </section>
 </main>
 <div class="scroll-buttons">

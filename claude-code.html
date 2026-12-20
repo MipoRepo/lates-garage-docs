@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Claude Code -rakenne</title><link rel="stylesheet" href="styles.css?v=3"/><script src="menu.js?v=3" defer></script></head>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Claude Code -rakenne</title><link rel="stylesheet" href="styles.css?v=6"/><script src="menu.js?v=3" defer></script></head>
 <body class="subpage">
 <header>
 <a class="logo-link" href="index.html" aria-label="Late's Garage – etusivu"><img src="logo3.png" alt="Late's Garage -logo"/></a>
@@ -16,12 +16,14 @@
 <main>
 <section>
 <h2>5.1 Projekti ja repositorion nimi</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Projektin repositorion nimi on <code>lates-garage-docs</code> (ilman heittomerkkiä), mutta brändi ja dokumentaatiotekstit käyttävät nimeä <strong>Late's Garage</strong> (vaatimus 1). Repositorio on luotu <a href="https://github.com/MipoRepo/lates-garage-docs.git">github.com/MipoRepo/lates-garage-docs.git</a>. GitHub Pages -julkaisun base path muodostuu repositorion nimestä.</p>
 <div class="info"><strong>Huom:</strong> Heittomerkki ei ole sallittu GitHub-repositoryn nimessä (MA-03). Käytä repoa <code>lates-garage-docs</code> ja brändiä <code>Late's Garage</code> sisäisessä dokumentaatiotilassa.</div>
 </section>
 
 <section>
 <h2>5.2 Nykyinen projektin tila (olemassa olevat tiedostot)</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Seuraavat tiedostot ovat tällä hetkellä projektin juuressa. Kaikki HTML-tiedostot ja <code>styles.css</code> on suljettu pois versionhallinnasta <code>.gitignore</code>-tiedostossa — ne ovat paikallista dokumentaatiota, eivät julkaistavaa sivustoa.</p>
 <pre>lates-garage-docs/                     # Projekti, lokaleilla tiedostoilla
 ├── .gitignore                     # Sulkee pois HTML-tiedostot, planning/, sources/ ja .claude/settings.local.json
@@ -43,6 +45,7 @@
 
 <section>
 <h2>5.3 Suunniteltu kansiorakenne (toteutusvaiheessa luotava)</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Seuraava rakenne luodaan projektin edetessä. Kansiot <code>planning/</code>, <code>sources/</code> ja <code>.claude/settings.local.json</code> on merkitty <code>.gitignore</code>-tiedostoon.</p>
 <pre>lates-garage-docs/
 ├── CLAUDE.md                      # Claude Coden rakennusaikaiset toimintaohjeet (LUOTAVA)
@@ -136,11 +139,12 @@
     ├── diagrams/
     └── assets/
 </pre>
-<div class="callout"><strong>Hooks-konfiguraatio (KE-03 korjattu):</strong> Hookit määritellään <code>.claude/settings.json</code>-tiedoston <code>hooks</code>-avaimella viittaamalla skripteihin <code>scripts/</code>-kansiossa. Käynnistystapa: esim. <code>PreToolUse/PostToolUse</code>. <code>.claude/memory/</code> on projektin oma kuratoitu muistipankki, joka ladataan <code>CLAUDE.md</code>:n tai skillien kautta — ei automaattinen Claude Code -muisti (agent-memory sijaitsee muualla).</div>
+<div class="callout"><strong>Hooks-konfiguraatio (KE-03):</strong> Hookit määritellään <code>.claude/settings.json</code>-tiedoston <code>hooks</code>-avaimella viittaamalla skripteihin <code>scripts/</code>-kansiossa. Käynnistystapa: esim. <code>PreToolUse/PostToolUse</code>. <code>.claude/memory/</code> on projektin oma kuratoitu muistipankki, joka ladataan <code>CLAUDE.md</code>:n tai skillien kautta — ei automaattinen Claude Code -muisti (agent-memory sijaitsee muualla).</div>
 </section>
 
 <section>
 <h2>5.4 Agents – roolit rakennusaikana</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Seuraavat agenttimäärittelyt luodaan <code>.claude/agents/</code>-kansioon toteutusvaiheessa. Ne eivät ole vielä olemassa tiedostoina.</p>
 <table>
 <tr><th>Agentti</th><th>Vastuu ja odotettu tuotos rakennusaikana</th></tr>
@@ -158,6 +162,7 @@
 
 <section>
 <h2>5.5 Skills – Claude Coden toistettavat työohjeet</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Seuraavat skill-määrittelyt luodaan <code>.claude/skills/</code>-kansioon toteutusvaiheessa. Ne eivät ole vielä olemassa tiedostoina.</p>
 <table>
 <tr><th>Skill</th><th>Kuvaus</th></tr>
@@ -176,6 +181,7 @@
 
 <section>
 <h2>5.6 Memory – mitä muistissa säilytetään?</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <div class="info"><strong>Muistirakenteen erottelu (KE-03):</strong> <code>CLAUDE.md</code> sisältää pysyvät rakennusaikaiset toimintaohjeet. Claude Coden oma auto memory (jos käytössä) on Claude Code -ominaisuus. Tämän projektin <code>.claude/memory/</code> on kuratoitu projektin tietopankki, joka ladataan <code>CLAUDE.md</code>:n tai skillien kautta. Auto memory ja agent-memory sijaitsevat käyttäjäkohtaisissa kansioissa eivätkä projektikansiossa.</div>
 <p>Seuraavat muistipankin tiedostot luodaan <code>.claude/memory/</code>-kansioon toteutusvaiheessa:</p>
 <table>
@@ -194,6 +200,7 @@
 
 <section>
 <h2>5.7 Toimintatoimet toteutusvaiheessa</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p>Ennen varsinaista sisällöntuotantoa on luotava seuraavat tiedostot ja kansiot:</p>
 <ol>
 <li><strong>CLAUDE.md</strong> — rakennusaikaiset toimintaohjeet, jotka viittaavat osioihin 5.3–5.6.</li>

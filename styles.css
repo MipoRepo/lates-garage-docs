@@ -35,7 +35,12 @@ main{max-width:1180px;margin:auto;padding:340px clamp(16px,3vw,42px) 60px}
 
 /* SECTIONS, PANELS */
 section,.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.5vw,32px);box-shadow:0 5px 20px #0002;margin:0 0 24px}
-h2{font-size:24px;line-height:1.3;letter-spacing:-.025em;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.module-box{background:#262D36;border:1px solid #3A4350;border-radius:8px;padding:18px 20px;margin:0 0 20px}
+.module-box h3{margin-top:0}
+.module-box table{margin:0}
+.module-box th{background:#343C46}
+.module-box > :last-child{margin-bottom:0}
+h2{font-size:24px;line-height:1.3;letter-spacing:-.025em;margin:0 0 0}
 h2:before{content:'';display:inline-block;width:5px;height:23px;background:var(--blue);margin-right:12px;vertical-align:-4px;transform:skew(-12deg)}
 h3{font-size:19px;margin:26px 0 10px;line-height:1.35}
 h4{font-size:16px;margin:18px 0 8px}
@@ -100,7 +105,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;border
   header .badge{font-size:11px;padding:3px 8px;margin:2px 2px 2px 0}
 
   /* Main: ei kiinteän headerin vaatimaa suurta yläpaddingia */
-  main{padding:18px 16px 48px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
+  main{padding:18px 16px 48px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));overflow-wrap:break-word;font-size:14px}
 
   /* Hero-kuva näkyviin ja responsiiviseksi */
   .hero{margin:0 0 18px}
@@ -128,6 +133,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;border
 
   /* Perus-mobiilipedot */
   section,.panel{padding:18px}
+  .module-box{padding:12px}
   table{font-size:12px}
   th,td{padding:9px}
   pre{font-size:11px}

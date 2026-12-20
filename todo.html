@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – TODO-järjestelmä</title><link rel="stylesheet" href="styles.css?v=3"/><script src="menu.js?v=3" defer></script>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – TODO-järjestelmä</title><link rel="stylesheet" href="styles.css?v=6"/><script src="menu.js?v=3" defer></script>
 <style>
 .lc-item { margin-bottom: 4px; }
 .lc-item summary { cursor: pointer; font-weight: bold; padding: 6px 0; }
@@ -28,6 +28,7 @@
 <main>
 <section>
 <h2>11.1 Varaosanumeron ja kuvan keräysprosessi</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <ol>
 <li>Parts Researcher etsii verkosta osan tiedot, ehdokasnumeron, lähteet sekä aidon valokuvan tai piirretyn luonnoksen.</li>
 <li>Kuvat ja raakalähdemateriaalit ladataan paikallisesti sources/-kansioon (gitignored). AI-kuvia ei saa tuottaa.</li>
@@ -39,6 +40,7 @@
 </ol>
 <div class="info"><strong>Toteutuksen vaiheet:</strong> arkkitehtuuri → tietomallit → sivuston runko → ISTA+ 4.57.30 -opas → vikakoodit → varaosat → F11 535i → käyttäjähallinta (Firebase) → julkaisu. Näkyy yksityiskohtaisesti välilehdellä "Turvallisuus ja vaiheet".</div>
 <h2>11.2 TODO-tehtävän rakenne (planning/todo.json)</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <pre>{
   "id": "LC-099",
   "title": "BMW OEM -varaosahaku ja kuvien lataus",
@@ -60,6 +62,7 @@
 <h3>Tilat</h3>
 <p>Jokaisella tehtävällä on tila: <code>not_started</code>, <code>in_progress</code>, <code>review</code>, <code>completed</code> tai <code>blocked</code>. Claude päivittää planning/TODO.md:n ja planning/todo.json:n rakennustyön edetessä.</p>
 <h2>11.3 Alustava teht&auml;v&auml;lista</h2>
+<div class="m-stripe" aria-hidden="true"></div>
 <p><strong>Huom:</strong> Klikkaa teht&auml;v&auml;n ID:t&auml; (esim. <code>LC-001</code>) tai sen kuvausta avataksesi tarkemman erittelyn tehdyst&auml; toimenpiteest&auml;.</p>
 <div class="todo-list">
 <details class="lc-item">
