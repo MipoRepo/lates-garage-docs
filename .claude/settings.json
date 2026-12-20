@@ -1,0 +1,38 @@
+{
+  "project": "Late's Carage",
+  "version": "3.0",
+  "description": "Claude Coden projektikohtainen konfiguraatio. Hookit viittaavat skripteihin .claude/hooks/.",
+  "language": "fi",
+  "ista_version": "4.57.30",
+  "ai_image_generation": false,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "description": "Validoi JSON-tiedostot kirjoituksen tai muokkauksen yhteydessä",
+        "command": "bash .claude/hooks/validate-json.sh"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "description": "Tarkista sisäiset linkit HTML-dokumenteissa tallennuksen jälkeen",
+        "command": "bash .claude/hooks/check-content-links.sh"
+      }
+    ]
+  },
+  "settings": {
+    "rules_directory": ".claude/rules",
+    "agents_directory": ".claude/agents",
+    "skills_directory": ".claude/skills",
+    "hooks_directory": ".claude/hooks",
+    "memory_directory": ".claude/memory",
+    "local_settings": ".claude/settings.local.json",
+    "gitignored": [
+      "planning/",
+      "sources/",
+      "sisalto-lahteet/",
+      ".claude/settings.local.json"
+    ]
+  }
+}

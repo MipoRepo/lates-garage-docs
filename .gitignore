@@ -1,0 +1,36 @@
+# ============================================================
+# Late's Carage – .gitignore
+# Repositorio: https://github.com/MipoRepo/Late-s-carage.git
+# ============================================================
+
+# --- Paikallinen projektiohje (web-opas) – VAIN paikalliseen käyttöön ---
+# Ohje ei julkaista GitHubiin eikä kuulu julkaistavan sivuston pakettiin.
+/index.html
+/styles.css
+/korjaa.html
+/tavoite.html
+/arkkitehtuuri.html
+/claude-code.html
+/data.html
+/todo.html
+/turvallisuus.html
+/teema.html
+/firebase.html
+/sisalto-lahteet.html
+
+# --- Suunnittelutiedostot (ei versionhallintaan) ---
+/planning/
+
+# --- Internetistä ladatut lähdemateriaalit ja raakakuvat ---
+/sources/
+
+# --- Sisältölähteet (ei versionhallintaan) ---
+/sisalto-lahteet/
+
+# --- Claude Code: paikalliset asetukset ---
+.claude/settings.local.json
+
+# --- Yleiset jätteet ---
+.DS_Store
+Thumbs.db
+node_modules/
