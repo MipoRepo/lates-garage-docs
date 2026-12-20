@@ -17,7 +17,14 @@
     setOpen(false);
 
     button.addEventListener('click', function () {
-      setOpen(button.getAttribute('aria-expanded') !== 'true');
+      var open = button.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (open) {
+        requestAnimationFrame(function () {
+          var top = nav.getBoundingClientRect().top + window.pageYOffset;
+          window.scrollTo(0, top);
+        });
+      }
     });
 
     nav.addEventListener('click', function (event) {
