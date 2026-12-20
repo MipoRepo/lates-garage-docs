@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – TODO-järjestelmä</title><link rel="stylesheet" href="styles.css"/>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – TODO-järjestelmä</title><link rel="stylesheet" href="styles.css?v=2"/><script src="menu.js?v=2" defer></script>
 <style>
 .lc-item { margin-bottom: 4px; }
 .lc-item summary { cursor: pointer; font-weight: bold; padding: 6px 0; }
@@ -13,23 +13,26 @@
 .status.removed { color: #9ca3af; font-weight: bold; }
 </style>
 </head>
-<body>
+<body class="subpage">
 <!-- Kirjautumistarkistus MVP-taso -->
 <script>
-if (!localStorage.getItem('loggedIn')) {
-  document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
-} else {
-  document.querySelector('.tabs').style.display='block';
-}
+document.addEventListener('DOMContentLoaded', function () {
+  if (!localStorage.getItem('loggedIn')) {
+    document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+  }
+});
 </script>
 <header>
-<img src="logo3.png" alt="Late\'s Garage -logo"/>
-<div>
+<a class="logo-link" href="index.html" aria-label="Late's Garage – etusivu"><img src="logo3.png" alt="Late's Garage -logo"/></a>
+<div class="header-text">
 <div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
 <h1>11. Työnkulku ja TODO-järjestelmä</h1>
 </div>
+<button class="menu-btn" id="menu-btn" type="button" aria-label="Avaa valikko" aria-expanded="false" aria-controls="main-nav">
+<span></span><span></span><span></span>
+</button>
 </header>
-<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html" class="active">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<nav class="tabs" id="main-nav" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html" class="active">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
 <main>
 <section>
 <h2>11.1 Varaosanumeron ja kuvan keräysprosessi</h2>
@@ -395,6 +398,7 @@ if (!localStorage.getItem('loggedIn')) {
 <li>Ei vielä aloitettu.</li>
 </ul>
 </div>
+</details>
 <details class="lc-item">
 <summary>LC-025 &mdash; Sisältölähteet: ISTA+ 4.57.30 -opas</summary>
 <div class="lc-detail">
@@ -564,6 +568,25 @@ if (!localStorage.getItem('loggedIn')) {
 <li>Tallenna tekstit/f11-n55-osat.txt ja linkit/f11-n55-osalähteet.json sisalto-lahteet/-kansioon.</li>
 <li>Listaa OEM-numerot, jälkimarkkinoiden numerot ja soveltuvuusvarmistus.</li>
 <li>Lähteitä haetaan ilman versiorajoitusta (käyttöoikeuden vahvistaminen pakollinen).</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-034 &mdash; Mobiilityylit, saavutettava hampurilaisvalikko ja responsiivinen korjaus</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> &mdash;</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Korjattu <code>styles.css</code>: mobiilissa (enintään 640 px) header <code>position:relative</code> eli vierittyy sisällön mukana, logo keskitettynä (50 %, enintään 110 px) ja headerin teksti/badget vain etusivulla (<code>body.home</code>); scroll-buttons piilotettu, hero-kuva responsiivinen eikä vaakavieritystä.</li>
+<li>Lisätty saavutettava <code>.menu-btn</code> (<code>&lt;button&gt;</code>, aria-label, aria-expanded, aria-controls, 44×44 px kosketusalue, tumma tausta ja valkoiset viivat) kaikille 10 HTML-sivulle; valikko avautuu ja sulkeutuu näppäimistöllä (Enter/Space/Esc) sekä sulkeutuu linkkiä valittaessa.</li>
+<li>Lisätty riippuvuudeton <code>menu.js</code> ja <code>#main-nav</code>-välilehtinavigaatio; poistettu vanha <code>.tabs a:not(:first-child){display:none}</code> -sääntö, jotta kaikki 10 välilehteä näkyvät valikon avauduttua.</li>
+<li>Palautettu desktop-säännöt ja korjattu CSS-syntaksi: <code>.teema-*</code>-värit, <code>.swatch</code>-tausta, <code>#login-overlay</code> (px-yksiköt) ja <code>prefers-reduced-motion</code>; mitoitettu mobiilin main-padding, scroll-padding-top ja <code>env(safe-area-inset-*)</code> sekä estetty overflow-x.</li>
+<li>Korjattu inline-kirjautumisskriptit: DOMContentLoaded ja null-tarkistukset, poistettu <code>.tabs.style.display</code>-kutsut; logo kääritty suhteelliseksi <code>index.html</code>-linkiksi ja alt-teksti varmistettu.</li>
+<li>Lisätty välimuistiversiot <code>styles.css?v=2</code> ja <code>menu.js?v=2</code> kaikille sivuille.</li>
+<li>Tarkistettu headless-Chromella 320/360/390/430 px kaikki 10 sivua: ei vaakavieritystä eikä konsolivirheitä, hero-kuva näkyy etusivulla, header-teksti/badget vain etusivulla ja valikko avaa 10 linkkiä.</li>
+<li>Tarkistettu 1280 px: headerin, logon, tabs-rivin, main-paddingin, heron ja scroll-buttonsien geometria identtinen HEAD-baseline-version kanssa kaikilla 10 sivulla; ei konsolivirheitä.</li>
 </ul>
 </div>
 </details>

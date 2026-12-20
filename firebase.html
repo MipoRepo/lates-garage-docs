@@ -1,23 +1,26 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – GitHub Pages ja Firebase</title><link rel="stylesheet" href="styles.css"/></head>
-<body>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – GitHub Pages ja Firebase</title><link rel="stylesheet" href="styles.css?v=2"/><script src="menu.js?v=2" defer></script></head>
+<body class="subpage">
 <!-- Kirjautumistarkistus MVP-taso -->
 <script>
-if (!localStorage.getItem('loggedIn')) {
-  document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
-} else {
-  document.querySelector('.tabs').style.display='block';
-}
+document.addEventListener('DOMContentLoaded', function () {
+  if (!localStorage.getItem('loggedIn')) {
+    document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+  }
+});
 </script>
 <header>
-<img src="logo3.png" alt="Late\'s Garage -logo"/>
-<div>
+<a class="logo-link" href="index.html" aria-label="Late's Garage – etusivu"><img src="logo3.png" alt="Late's Garage -logo"/></a>
+<div class="header-text">
 <div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
 <h1>16. GitHub Pages ja Firebase Authentication + Cloud Firestore</h1>
 </div>
+<button class="menu-btn" id="menu-btn" type="button" aria-label="Avaa valikko" aria-expanded="false" aria-controls="main-nav">
+<span></span><span></span><span></span>
+</button>
 </header>
-<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html" class="active">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<nav class="tabs" id="main-nav" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html" class="active">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
 <main>
 <section>
 <h2><strong>16.1 Päätös</strong></h2>

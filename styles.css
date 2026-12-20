@@ -7,18 +7,33 @@ body:before{content:'';position:fixed;top:0;left:0;right:0;height:5px;background
 a{color:var(--blue);text-decoration:none}
 a:hover{text-decoration:underline}
 a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-header{padding:44px clamp(20px,5vw,72px) 28px;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line)}
-.tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+
+/* HEADER (desktop: kiinteä yläpalkki) */
+header{display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px}
+header .logo-link{display:block;flex-shrink:0;line-height:0}
+header img{max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px}
+header .logo-link img{display:block}
+header .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
 header h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 12px;font-weight:800}
 header p{max-width:930px;color:var(--muted);margin:0 0 14px}
-.badge{display:inline-block;background:#262D36;border:1px solid #343C46;color:#D9E2EA;border-radius:6px;padding:4px 10px;margin:3px 5px 3px 0;font-size:12px;font-weight:600}
+header .badge{display:inline-block;background:#262D36;border:1px solid #343C46;color:#D9E2EA;border-radius:6px;padding:4px 10px;margin:3px 5px 3px 0;font-size:12px;font-weight:600}
+/* Hampurilaisvalikko on näkyvissä vain mobiilissa */
+.menu-btn{display:none}
+
+/* TABS (desktop: kiinnitetty) */
 .tabs{position:fixed;top:272px;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;gap:4px;background:rgba(11,13,16,.96);border-bottom:1px solid var(--line);padding:8px clamp(16px,3vw,42px);backdrop-filter:blur(4px)}
 .tabs a{display:inline-block;padding:8px 14px;border-radius:6px 6px 0 0;color:var(--muted);font-size:14px;font-weight:600;border:1px solid transparent;border-bottom:none}
 .tabs a:hover{background:var(--raised);color:var(--blue);text-decoration:none}
 .tabs a.active{background:var(--panel);color:var(--blue);border-color:var(--line);box-shadow:inset 0 3px 0 var(--blue)}
+
+/* HERO */
 .hero{width:100%;margin:0 0 24px}
 .hero img{display:block;width:100%;height:auto;max-width:100%;border-radius:6px}
+
+/* MAIN */
 main{max-width:1180px;margin:auto;padding:340px clamp(16px,3vw,42px) 60px}
+
+/* SECTIONS, PANELS */
 section,.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,2.5vw,32px);box-shadow:0 5px 20px #0002;margin:0 0 24px}
 h2{font-size:24px;line-height:1.3;letter-spacing:-.025em;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 h2:before{content:'';display:inline-block;width:5px;height:23px;background:var(--blue);margin-right:12px;vertical-align:-4px;transform:skew(-12deg)}
@@ -47,65 +62,11 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;border
 .card p{margin:0;font-size:14px;color:var(--muted)}
 .status{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:2px 8px}
 .status.not_started{background:#262D36;color:#A9B3BF;border:1px solid var(--line)}
-@media(max-width:640px){header{padding:28px 18px 18px}main{padding:16px}section,.panel{padding:18px}table{font-size:12px}th,td{padding:9px}pre{font-size:11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 .swatches{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .swatch{min-width:130px;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--raised);font-size:12px}
 .swatch i{display:block;height:32px;border-radius:3px;margin-bottom:8px}
 
-.scroll-buttons{position:fixed;right:18px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:6px}
-.scroll-buttons button{background:var(--deepblue);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer}
-.scroll-buttons button:hover{background:var(--blue)}
-
-/* Mobiilihampurilaisvalikko — näytetään alle 640px leveydessä */
-@media(max-width:640px){
-  .menu-btn{position:absolute;right:20px;top:30px;width:40px;height:40px;background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:padding:8px;z-index:51}
-  .menu-btn:hover{background:var(--raised)}
-  .menu-btn span{display:block;width:25px;height:3px;background:var(--blue);margin:5px auto;transition:0.3s}
-  .menu-btn.active span:nth-child(2){opacity:0;transform:rotate(45deg) translate(5px,5px)}
-  .menu-btn.active span:nth-child(3){opacity:0}
-  .menu-btn.active span:nth-child(1){transform:rotate(-45deg) translate(7px,-7px)}
-
-  .tabs{position:fixed;top:0;left:0;right:0;z-index:49;background:var(--nav);border-bottom:none;transform:translateY(-100%);transition:transform 0.3s ease;overflow-y:auto}
-  .tabs.active{transform:translateY(0)}
-  .tabs a{display:block;padding:16px 20px;border-bottom:1px solid var(--line);color:var(--text);font-size:18px}
-  .tabs a:hover{background:var(--panel);color:var(--blue)}
-
-  /* Piilotetaan oletusnavigointi */
-  .tabs a:not(:first-child){display:none}
-}
-
-/* Kirjautumisoverlay — näkyvä vain ei-kirjautuneina */
-#login-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);color:var(--text);z-index:100;padding:20px;flex-direction:column;align-items:center;justify-content:center}
-#login-overlay .login-box{background:var(--panel);padding:28px 32px;border-radius:12px;max-width:400px;width:90%;box-shadow:0 10px 30px #0003}
-#login-overlay h3{margin-top:0;color:var(--blue);font-size:20px}
-#login-overlay p{color:var(--muted);margin:12px 0;font-size:14px}
-#login-overlay input{width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:6;box-sizing:border-box;font:14px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
-#login-overlay input[type="password"]{border-radius:6}
-#login-overlay .login-actions{display:flex;gap:12px;width:100%;margin-top:16px}
-#login-overlay .login-actions button{flex:1;padding:12px;background:var(--deepblue);color:var(--text);border:none;border-radius:6;font-weight:600;cursor:pointer}
-#login-overlay .login-actions button:hover{background:var(--blue)}
-#login-overlay .login-actions .cancel{background:var(--raised);border:1px solid var(--line)}
-#login-overlay .login-text{margin-top:16;color:var(--muted);font-size:12}
-
-/* Header-tyylit — korvattu CSS-säännöillä */
-header{display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px}
-header img{max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px}
-header .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
-header h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 12px;font-weight:800}
-header p{max-width:930px;color:var(--muted);margin:0 0 14px}
-header .badge{display:inline-block;background:#262D36;border:1px solid #343C46;color:#D9E2EA;border-radius:6px;padding:4px 10px;margin:3px 5px 3px 0;font-size:12px;font-weight:600}
-
-/* Yleiset sisäkkäissäilyt — lisäys inline-tyylien siirtämiseen */
-.main-content{padding:20px;text-align:center;color:var(--muted)}
-.header-wrapper{display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px}
-.header-wrapper img{max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px}
-.header-wrapper .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
-.header-wrapper h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 12px;font-weight:800}
-.header-wrapper p{max-width:930px;color:var(--muted);margin:0 0 14px}
-.header-wrapper .badge{display:inline-block;background:#262D36;border:1px solid #343C46;color:#D9E2EA;border-radius:6px;padding:4px 10px;margin:3px 5px 3px 0;font-size:12px;font-weight:600}
-
-/* TeemaHTML-tiedostojen taustavärit (esim. teema.html) */
+/* Teema-sivun värikortit */
 .teema-section{background:#0B0D10}
 .teema-panel{background:#14171C}
 .teema-elem{background:#1C2128}
@@ -113,3 +74,80 @@ header .badge{display:inline-block;background:#262D36;border:1px solid #343C46;c
 .teema-link{background:#6CC4E8}
 .teema-primary{background:#165AA7}
 .teema-danger{background:#E32636}
+
+/* SCROLL BUTTONS (desktop) */
+.scroll-buttons{position:fixed;right:18px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:6px}
+.scroll-buttons button{background:var(--deepblue);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.scroll-buttons button:hover{background:var(--blue)}
+
+/* KIRJAUTUMISOVERLAY (piilotettu oletuksena) */
+#login-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);color:var(--text);z-index:100;padding:20px;flex-direction:column;align-items:center;justify-content:center}
+#login-overlay .login-box{background:var(--panel);padding:28px 32px;border-radius:12px;max-width:400px;width:90%;box-shadow:0 10px 30px #0003}
+#login-overlay h3{margin-top:0;color:var(--blue);font-size:20px}
+#login-overlay p{color:var(--muted);margin:12px 0;font-size:14px}
+#login-overlay input{width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:6px;box-sizing:border-box;font:14px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+#login-overlay .login-actions{display:flex;gap:12px;width:100%;margin-top:16px}
+#login-overlay .login-actions button{flex:1;padding:12px;background:var(--deepblue);color:var(--text);border:none;border-radius:6px;font-weight:600;cursor:pointer}
+#login-overlay .login-actions button:hover{background:var(--blue)}
+#login-overlay .login-actions .cancel{background:var(--raised);border:1px solid var(--line)}
+#login-overlay .login-text{margin-top:16px;color:var(--muted);font-size:12px}
+.login-message{max-width:560px;margin:48px auto;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:6px;text-align:center}
+.login-message h3{margin-top:0;color:var(--blue)}
+
+/* MOBIILI (max-leveys 640 px) */
+@media(max-width:640px){
+  /* Estä sivun vaakavieritys */
+  html,body{overflow-x:hidden}
+  html{scroll-padding-top:12px}
+
+  /* Header: staattinen, vierittyy sisällön mukana. Logo keskitettynä, tekstit sen alla. */
+  header{position:relative;z-index:45;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:20px 18px 18px;padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+  header .logo-link{width:50%;max-width:110px;margin:0 auto;display:block}
+  header img{width:100%;max-width:100%;height:auto;margin:0;object-fit:contain;border-radius:12px}
+  header .logo-link img{display:block}
+  header .header-text{width:100%}
+  /* Headerin tekstikokonaisuus (tag, otsikko, kuvaus, badget) näkyy mobiilissa vain etusivulla (body.home) */
+  body:not(.home) header .header-text{display:none}
+  header h1{font-size:clamp(24px,7vw,32px);margin:8px 0 10px}
+  header .tag{font-size:11px;letter-spacing:.1em}
+  header p{font-size:14px;margin:0 0 12px}
+  header .badge{font-size:11px;padding:3px 8px;margin:2px 2px 2px 0}
+
+  /* Main: ei kiinteän headerin vaatimaa suurta yläpaddingia */
+  main{padding:18px 16px 48px;padding-bottom:calc(48px + env(safe-area-inset-bottom,0px));overflow-wrap:break-word}
+
+  /* Hero-kuva näkyviin ja responsiiviseksi */
+  .hero{margin:0 0 18px}
+  .hero img{display:block;width:100%;height:auto;max-width:100%}
+
+  /* Ylös/alas-painikkeet piiloon mobiilissa */
+  .scroll-buttons{display:none}
+
+  /* Hampurilaispainike: saavutettava <button>, tumma pohja, valkoiset viivat, >= 40 px kosketusalue */
+  .menu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:absolute;right:14px;top:14px;top:calc(env(safe-area-inset-top,0px) + 14px);width:44px;height:44px;padding:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;cursor:pointer;z-index:51;-webkit-tap-highlight-color:transparent}
+  .menu-btn:hover{background:var(--raised)}
+  .menu-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  .menu-btn span{display:block;width:22px;height:2px;margin:0;background:#FFFFFF;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+  .menu-btn.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn.active span:nth-child(2){opacity:0}
+  .menu-btn.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* Tabs-valikko mobiilissa: piilossa oletuksena, avautuu hampurilaispainikkeesta omana lohkonaan */
+  .tabs{position:static;display:none;transform:none;z-index:auto;background:var(--nav);border-bottom:1px solid var(--line);padding:6px 0;backdrop-filter:none}
+  .tabs.active{display:block}
+  .tabs a{display:block;padding:14px 18px;border:0;border-radius:0;border-bottom:1px solid var(--line);color:var(--text);font-size:16px}
+  .tabs a:last-child{border-bottom:0}
+  .tabs a:hover{background:var(--panel);color:var(--blue);text-decoration:none}
+  .tabs a.active{background:var(--panel);color:var(--blue);border-color:var(--line);box-shadow:inset 3px 0 0 var(--blue)}
+
+  /* Perus-mobiilipedot */
+  section,.panel{padding:18px}
+  table{font-size:12px}
+  th,td{padding:9px}
+  pre{font-size:11px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important;animation:none!important}
+}
