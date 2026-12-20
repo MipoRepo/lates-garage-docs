@@ -7,36 +7,6 @@
 <link rel="stylesheet" href="styles.css?v=2"/><script src="menu.js?v=2" defer></script>
 </head>
 <body class="home">
-<!-- Kirjautumisvalikko MVP-tasoa varten -->
-<div id="login-overlay">
-  <div class="login-box">
-    <h3>Tervetuloa Late's Garageen</h3>
-    <p>Kirjaudu sisään jatkaaksesi.</p>
-    <input type="text" id="login-user" placeholder="Käyttäjätunnus">
-    <input type="password" id="login-pass" placeholder="Salasana">
-    <div class="login-actions">
-      <button onclick="tryLogin()">Kirjaudu sisään</button>
-      <button onclick="hideLogin()" class="cancel">Peruuta</button>
-    </div>
-    <p class="login-text">Tunnukset: <strong>bmw</strong> / <strong>demo</strong></p>
-  </div>
-</div>
-
-<script>
-function tryLogin() {
-  const user = document.getElementById('login-user').value;
-  const pass = document.getElementById('login-pass').value;
-  if (user === 'bmw' && pass === 'demo') {
-    localStorage.setItem('loggedIn', 'true');
-    hideLogin();
-    showMainContent();
-  } else {
-    alert('Väärät tunnukset. Käytä: käyttäjä: <b>bmw</b>, salasana: <b>demo</b>');
-  }
-}
-function hideLogin() { var overlay = document.getElementById('login-overlay'); if (overlay) overlay.style.display = 'none'; }
-function showMainContent() { var main = document.querySelector('main'); if (main) main.style.display = 'block'; }
-</script>
 <header>
 <a class="logo-link" href="index.html" aria-label="Late's Garage – etusivu"><img src="logo3.png" alt="Late's Garage -logo"/></a>
 <div class="header-text">
