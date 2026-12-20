@@ -8,17 +8,17 @@
 </head>
 <body>
 <!-- Kirjautumisvalikko MVP-tasoa varten -->
-<div id="login-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); color:var(--text); z-index:100; padding:20px; flex-direction:column; align-items:center; justify-content:center;">
-  <div style="background:var(--panel); padding:28px 32px; border-radius:12px; max-width:400px; width:90%; box-shadow:0 10px 30px #0003;">
-    <h3 style="margin-top:0; color:var(--blue); font-size:20px;">Tervetuloa Late's Garageen</h3>
-    <p style="color:var(--muted); margin:12px 0; font-size:14px;">Kirjaudu sisään jatkaaksesi.</p>
-    <input type="text" id="login-user" placeholder="Käyttäjätunnus" style="width:100%; padding:12px; margin:8px 0; border:1px solid var(--line); border-radius:6; box-sizing:border-box; font:14px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;">
-    <input type="password" id="login-pass" placeholder="Salasana" style="width:100%; padding:12px; margin:8px 0; border:1px solid var(--line); border-radius:6; box-sizing:border-box; font:14px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;">
-    <div style="display:flex; gap:12px; width:100%; margin-top:16px;">
-      <button onclick="tryLogin()" style="flex:1; padding:12px; background:var(--deepblue); color:var(--text); border:none; border-radius:6; font-weight:600; cursor:pointer;">Kirjaudu sisään</button>
-      <button onclick="hideLogin()" style="flex:1; padding:12px; background:var(--raised); color:var(--text); border:1px solid var(--line); border-radius:6; cursor:pointer;">Peruuta</button>
+<div id="login-overlay">
+  <div class="login-box">
+    <h3>Tervetuloa Late's Garageen</h3>
+    <p>Kirjaudu sisään jatkaaksesi.</p>
+    <input type="text" id="login-user" placeholder="Käyttäjätunnus">
+    <input type="password" id="login-pass" placeholder="Salasana">
+    <div class="login-actions">
+      <button onclick="tryLogin()">Kirjaudu sisään</button>
+      <button onclick="hideLogin()" class="cancel">Peruuta</button>
     </div>
-    <p style="margin-top:16; color:var(--muted); font-size:12;">Tunnukset: <strong>bmw</strong> / <strong>demo</strong></p>
+    <p class="login-text">Tunnukset: <strong>bmw</strong> / <strong>demo</strong></p>
   </div>
 </div>
 
@@ -37,13 +37,14 @@ function tryLogin() {
 function hideLogin() { document.getElementById('login-overlay').style.display='none'; }
 function showMainContent() { document.querySelector('main').style.display='block'; }
 </script>
-<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
-<img src="logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<header>
+<img src="logo3.png" alt="Late's Garage -logo"/>
 <div>
 <div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
 <h1>Late's Garage</h1>
 <p>Staattinen suomenkielinen BMW ISTA+ 4.57.30 -diagnostiikka-, varaosa- ja korjaustietopalvelu. Yleisopas kaikille dokumentoidusti tuetuille ajoneuvoille sekä erillinen BMW F11 535i Touring -käsikirja.</p>
-<span class="badge">ISTA+ 4.57.30 -opas</span> <span class="badge">Varaosahaku &amp; purkukuvat (F11 - N55)</span> <span class="badge">Laajennettu F11 535i touring N55 -opas</span> 
+<span class="badge">ISTA+ 4.57.30 -opas</span> <span class="badge">Varaosahaku &amp; purkukuvat (F11 - N55)</span> <span class="badge">Laajennettu F11 535i touring N55 -opas</span>
+<div class="menu-btn" id="menu-btn"><span></span><span></span><span></span></div>
 </div>
 </header>
 <nav class="tabs" aria-label="Päävälilehdet">

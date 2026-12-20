@@ -17,13 +17,13 @@
 <!-- Kirjautumistarkistus MVP-taso -->
 <script>
 if (!localStorage.getItem('loggedIn')) {
-  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+  document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
 } else {
   document.querySelector('.tabs').style.display='block';
 }
 </script>
-<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
-<img src="logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<header>
+<img src="logo3.png" alt="Late\'s Garage -logo"/>
 <div>
 <div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
 <h1>11. Työnkulku ja TODO-järjestelmä</h1>
@@ -527,6 +527,45 @@ if (!localStorage.getItem('loggedIn')) {
 </ul>
 </div>
 </details>
+<details class="lc-item">
+<summary>LC-032 &mdash; Sisältölähteet: BMW F11 535i N55 -opas — kiristysmomentit</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>tekstit/f11-n55-kiristysmomentit.txt</code> — Moottorin ja osien kiristysmomentit loogisesti järjestettynä</li>
+<li><code>linkit/f11-n55-momentit.json</code> — Kiristysmomenttien linkit ja arvot</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta BMW F11 535i N55:n moottorin ja osien kiristysmomentit loogisesti järjestettynä.</li>
+<li>Tallenna tekstit/f11-n55-kiristysmomentit.txt ja linkit/f11-n55-momentit.json sisalto-lahteet/-kansioon.</li>
+<li>Lista sisältää: moottorin komponentit, alaputki, sylinterikansi, öljypohja, nesteitä, muovia/metallia yhdistävät liitokset.</li>
+<li>Jos virallista ISTA+-materiaalia ei ole saatavilla ilman kirjautumista, merkitse tilalla verification_status: unverified.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-033 &mdash; Sisältölähteet: BMW F11 535i N55 -opas — osien haku ja sisältölähteet</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>tekstit/f11-n55-osat.txt</code> — F11 535i N55:n osien haku ja korvausosien lähteet</li>
+<li><code>linkit/f11-n55-osalähteet.json</code> — Osien hankinnan linkit ja OEM-numerot</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Hae verkosta tiedot F11 535i N55:n osien hankinnasta ja korvausosien lähteistä.</li>
+<li>Tallenna tekstit/f11-n55-osat.txt ja linkit/f11-n55-osalähteet.json sisalto-lahteet/-kansioon.</li>
+<li>Listaa OEM-numerot, jälkimarkkinoiden numerot ja soveltuvuusvarmistus.</li>
+<li>Lähteitä haetaan ilman versiorajoitusta (käyttöoikeuden vahvistaminen pakollinen).</li>
+</ul>
+</div>
 </details>
 </div>
 <p class="small">Alkuper&auml;isess&auml; suunnitelmassa teht&auml;v&auml;lista hypp&auml;si LC-022:sta LC-024:&auml;&auml;n (aukko LC-023). Aukko on merkitty taulukkoon ja esimerkiss&auml; k&auml;ytet&auml;&auml;n vapaata tunnistetta LC-099.</p>

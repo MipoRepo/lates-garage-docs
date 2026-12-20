@@ -5,13 +5,13 @@
 <!-- Kirjautumistarkistus MVP-taso -->
 <script>
 if (!localStorage.getItem('loggedIn')) {
-  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+  document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
 } else {
   document.querySelector('.tabs').style.display='block';
 }
 </script>
-<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
-<img src="logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<header>
+<img src="logo3.png" alt="Late\'s Garage -logo"/>
 <div>
 <div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
 <h1>15. BMW M Motorsport – Web Theme Guidelines</h1>
@@ -27,7 +27,7 @@ if (!localStorage.getItem('loggedIn')) {
 <li>Motorsport-värit ja geometriset yksityiskohdot korostavat otsakkeita, eivät kilpaile sisällön kanssa.</li>
 </ul>
 <h3>15.2 Väripaletti</h3>
-<div class="swatches"><div class="swatch"><i style="background:#0B0D10"></i>Deep Black <code>#0B0D10</code></div><div class="swatch"><i style="background:#14171C"></i>Carbon Black <code>#14171C</code></div><div class="swatch"><i style="background:#1C2128"></i>Graphite <code>#1C2128</code></div><div class="swatch"><i style="background:#262D36"></i>Steel Gray <code>#262D36</code></div><div class="swatch"><i style="background:#6CC4E8"></i>M Light Blue <code>#6CC4E8</code></div><div class="swatch"><i style="background:#165AA7"></i>M Dark Blue <code>#165AA7</code></div><div class="swatch"><i style="background:#E32636"></i>M Red <code>#E32636</code></div></div>
+<div class="swatches"><div class="swatch"><i class="teema-section"></i>Deep Black <code>#0B0D10</code></div><div class="swatch"><i class="teema-panel"></i>Carbon Black <code>#14171C</code></div><div class="swatch"><i class="teema-elem"></i>Graphite <code>#1C2128</code></div><div class="swatch"><i class="teema-highlight"></i>Steel Gray <code>#262D36</code></div><div class="swatch"><i class="teema-link"></i>M Light Blue <code>#6CC4E8</code></div><div class="swatch"><i class="teema-primary"></i>M Dark Blue <code>#165AA7</code></div><div class="swatch"><i class="teema-danger"></i>M Red <code>#E32636</code></div></div>
 <p><strong>Lisävärit:</strong> reunaviiva <code>#343C46</code>, pääteksti <code>#F5F7FA</code>, toissijainen teksti <code>#A9B3BF</code>, himmeä teksti <code>#788390</code>. Tilavärit: onnistuminen <code>#31B77A</code>, varoitus <code>#F3B544</code>, virhe <code>#EF5350</code>, informaatio <code>#6CC4E8</code>.</p>
 <h3>15.3 Sivuston tunnus ja otsake</h3>
 <p><strong>Late's Garage</strong> esitetään vahvalla, hieman tiivistetyllä vaalealla typografialla. Yläpalkki on Carbon Black, 64–72 px korkea työpöydällä, ja sen alareunassa on hienovarainen erotinviiva.</p>

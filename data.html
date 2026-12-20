@@ -5,13 +5,13 @@
 <!-- Kirjautumistarkistus MVP-taso -->
 <script>
 if (!localStorage.getItem('loggedIn')) {
-  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+  document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
 } else {
   document.querySelector('.tabs').style.display='block';
 }
 </script>
-<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
-<img src="logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<header>
+<img src="logo3.png" alt="Late\'s Garage -logo"/>
 <div>
 <div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
 <h1>10. JSON-tietomallit</h1>

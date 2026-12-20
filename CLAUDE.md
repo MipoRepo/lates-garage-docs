@@ -8,6 +8,19 @@ Tämä tiedosto on Claude Coden rakennusaikainen toimintaohje projektille Late's
 
 Ohje koskee vain rakennusaikaa (kehitys ja sisällöntuotanto). Se ei sisällä loppukäyttäjäohjeita julkaistavasta sivustosta.
 
+## 1.1 MVP (Minimal Viable Product) -focus
+
+Ensimmäisessä MVP-vaiheessa keskitytään seuraaviin alueisiin:
+
+- **Täydellinen ISTA+ 4.57.30 -ohje ja täydelliset diagnostiset tiedot** — kaikki diagnostikkaohjeet koskevat yksinomaan tätä versiota, ISTA/P ei kuulu projektiin
+- **Varaosahaku** — OEM-numeroiden etsiminen, normalisointi ja vahvistaminen; luonnolliset kuvat korvataan vain laillisesti ladatuilla kuvilla, joilla on vahvistettu käyttöoikeus
+- **Korjausohjeet** — loogisesti järjestetyt kiristysmomentit, purku-kasauskuvat ja vaihe-ohjeet
+- **BMW F11 535i N55** — muun muassa F11-mallikohtaiset ohjeet, viat ja korjausvideot keskittyvät tähän malliin muissa osioissa
+
+Muissa osioissa keskitytään BMW F11 535i N55 -autoon ja siihen liittyvien järjestelmien, oheislaitteiden ja erikoisuuksien käsittelyyn.
+
+Ohje koskee vain rakennusaikaa (kehitys ja sisällöntuotanto). Se ei sisällä loppukäyttäjäohjeita julkaistavasta sivustosta.
+
 ## 2. Projekti ja repositorio
 
 - Nimi: Late's Garage

@@ -56,3 +56,60 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;border
 .scroll-buttons{position:fixed;right:18px;bottom:20px;z-index:100;display:flex;flex-direction:column;gap:6px}
 .scroll-buttons button{background:var(--deepblue);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer}
 .scroll-buttons button:hover{background:var(--blue)}
+
+/* Mobiilihampurilaisvalikko — näytetään alle 640px leveydessä */
+@media(max-width:640px){
+  .menu-btn{position:absolute;right:20px;top:30px;width:40px;height:40px;background:var(--panel);border:1px solid var(--line);border-radius:6px;cursor:padding:8px;z-index:51}
+  .menu-btn:hover{background:var(--raised)}
+  .menu-btn span{display:block;width:25px;height:3px;background:var(--blue);margin:5px auto;transition:0.3s}
+  .menu-btn.active span:nth-child(2){opacity:0;transform:rotate(45deg) translate(5px,5px)}
+  .menu-btn.active span:nth-child(3){opacity:0}
+  .menu-btn.active span:nth-child(1){transform:rotate(-45deg) translate(7px,-7px)}
+
+  .tabs{position:fixed;top:0;left:0;right:0;z-index:49;background:var(--nav);border-bottom:none;transform:translateY(-100%);transition:transform 0.3s ease;overflow-y:auto}
+  .tabs.active{transform:translateY(0)}
+  .tabs a{display:block;padding:16px 20px;border-bottom:1px solid var(--line);color:var(--text);font-size:18px}
+  .tabs a:hover{background:var(--panel);color:var(--blue)}
+
+  /* Piilotetaan oletusnavigointi */
+  .tabs a:not(:first-child){display:none}
+}
+
+/* Kirjautumisoverlay — näkyvä vain ei-kirjautuneina */
+#login-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);color:var(--text);z-index:100;padding:20px;flex-direction:column;align-items:center;justify-content:center}
+#login-overlay .login-box{background:var(--panel);padding:28px 32px;border-radius:12px;max-width:400px;width:90%;box-shadow:0 10px 30px #0003}
+#login-overlay h3{margin-top:0;color:var(--blue);font-size:20px}
+#login-overlay p{color:var(--muted);margin:12px 0;font-size:14px}
+#login-overlay input{width:100%;padding:12px;margin:8px 0;border:1px solid var(--line);border-radius:6;box-sizing:border-box;font:14px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}
+#login-overlay input[type="password"]{border-radius:6}
+#login-overlay .login-actions{display:flex;gap:12px;width:100%;margin-top:16px}
+#login-overlay .login-actions button{flex:1;padding:12px;background:var(--deepblue);color:var(--text);border:none;border-radius:6;font-weight:600;cursor:pointer}
+#login-overlay .login-actions button:hover{background:var(--blue)}
+#login-overlay .login-actions .cancel{background:var(--raised);border:1px solid var(--line)}
+#login-overlay .login-text{margin-top:16;color:var(--muted);font-size:12}
+
+/* Header-tyylit — korvattu CSS-säännöillä */
+header{display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px}
+header img{max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px}
+header .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+header h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 12px;font-weight:800}
+header p{max-width:930px;color:var(--muted);margin:0 0 14px}
+header .badge{display:inline-block;background:#262D36;border:1px solid #343C46;color:#D9E2EA;border-radius:6px;padding:4px 10px;margin:3px 5px 3px 0;font-size:12px;font-weight:600}
+
+/* Yleiset sisäkkäissäilyt — lisäys inline-tyylien siirtämiseen */
+.main-content{padding:20px;text-align:center;color:var(--muted)}
+.header-wrapper{display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px}
+.header-wrapper img{max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px}
+.header-wrapper .tag{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:700}
+.header-wrapper h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;line-height:1.1;margin:10px 0 12px;font-weight:800}
+.header-wrapper p{max-width:930px;color:var(--muted);margin:0 0 14px}
+.header-wrapper .badge{display:inline-block;background:#262D36;border:1px solid #343C46;color:#D9E2EA;border-radius:6px;padding:4px 10px;margin:3px 5px 3px 0;font-size:12px;font-weight:600}
+
+/* TeemaHTML-tiedostojen taustavärit (esim. teema.html) */
+.teema-section{background:#0B0D10}
+.teema-panel{background:#14171C}
+.teema-elem{background:#1C2128}
+.teema-highlight{background:#262D36}
+.teema-link{background:#6CC4E8}
+.teema-primary{background:#165AA7}
+.teema-danger{background:#E32636}

@@ -5,13 +5,13 @@
 <!-- Kirjautumistarkistus MVP-taso -->
 <script>
 if (!localStorage.getItem('loggedIn')) {
-  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+  document.body.innerHTML = '<div class="login-message"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
 } else {
   document.querySelector('.tabs').style.display='block';
 }
 </script>
-<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
-<img src="logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<header>
+<img src="logo3.png" alt="Late\'s Garage -logo"/>
 <div>
 <div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
 <h1>Sisältölähteet</h1>
@@ -82,6 +82,25 @@ if (!localStorage.getItem('loggedIn')) {
 <li><code>tekstit/testit-kuvaus.txt</code> — Vaihe-ohjeet, kaaviot ja mittausarvot.</li>
 <li><code>linkit/testit.json</code> — Testi- ja korjausohjeiden tietosisältö.</li>
 </ul>
+</section>
+<section>
+<h2>8. BMW F11 535i N55 -kiristysmomentit</h2>
+<p>BMW F11 535i N55:n moottorin ja osien kiristysmomentit loogisesti järjestettynä:</p>
+<ul>
+<li><code>tekstit/f11-n55-kiristysmomentit.txt</code> — Kiristysmomentit moottorin komponenteille (sylinterikansi, öljypohja, moottorin osat).</li>
+<li><code>linkit/f11-n55-momentit.json</code> — Kiristysmomenttien linkit ja arvot.</li>
+</ul>
+<div class="info"><strong>Huom:</strong> Lähteitä haetaan ilman versiorajoitusta (käyttöoikeuden vahvistaminen pakollinen). Jos virallista ISTA+-materiaalia ei ole saatavilla ilman kirjautumista, merkitään: <strong>verification_status: unverified</strong>.</div>
+</section>
+
+<section>
+<h2>9. BMW F11 535i N55 -osien haku ja sisältölähteet</h2>
+<p>F11 535i N55:n osien hankinta ja korvausosien lähteet:</p>
+<ul>
+<li><code>tekstit/f11-n55-osat.txt</code> — Osien haku, OEM-numerot ja soveltuvuusvarmistus.</li>
+<li><code>linkit/f11-n55-osalähteet.json</code> — Osien hankinnan linkit ja tiedot.</li>
+</ul>
+<div class="info"><strong>Huom:</strong> Lähteitä haetaan ilman versiorajoitusta (käyttöoikeuden vahvistaminen pakollinen).</div>
 </section>
 </main>
 <div class="scroll-buttons">
