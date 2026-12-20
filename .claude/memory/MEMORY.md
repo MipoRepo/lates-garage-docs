@@ -11,6 +11,11 @@ Lyhyt hakemisto .claude/memory/-kansion tärkeimmistä tiedostoista. Yksityiskoh
 - [Lähderekisteri](source-register.md) — lähteiden luotettavuus, käyttöehdot ja viittaukset sources/-kansioon.
 - [Avoimet kysymykset](open-questions.md) — avoimet kysymykset, epävarmat tiedot ja puuttuvat osakuvat.
 
+### Web-työhön liittyvät uudet tiedostot
+
+- [Arkkitehtuuripäätökset](architecture-decisions.md) — teknologiastack-ehdotus, OEM-only-päätös ja monikielisyysmalli.
+- [Avoimet kysymykset](open-questions.md) — avoimet kysymykset web-sivuston suunnittelua ja toteutusta varten.
+
 ## Päivityssääntö
 
 Pidä hakemisto tiiviinä; linkitä yksityiskohtaisiin tiedostoihin. Päivitä vaiheen päättyessä.

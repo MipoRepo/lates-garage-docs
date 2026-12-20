@@ -12,6 +12,8 @@ BMW OEM-osanumeroiden etsiminen, normalisointi ja vahvistaminen.
 4. Dokumentoi korvaavuudet (supersession-ketju): suunta, voimaantulopäivä, syy (päivitys, pakkausmuutos, korvaus toisella numerolla) ja tila: `active`, `superseded` tai `discontinued / NLA` (No Longer Available).
 5. Ristiinhakunumerot (aftermarket/OE) pidetään erillään alkuperäisestä BMW-numerosta; ne eivät saa sekoittua OEM-numeroon.
 6. Soveltuvuus tarkistetaan aina mallin, moottorin, tuotantoajankohdan ja varustelun (SA-koodit) perusteella ennen tallennusta.
+7. Jokaisella osanumerolla on oltava varmennustila (`verified` tai `unverified`) ja korvautuneet numerot (supersession) kirjataan suunta, voimaantulopäivä, syy ja tila (`active`, `superseded` tai `discontinued / NLA`).
+8. Päätös: sivustolla luetellaan vain OEM-osat ja OEM-osanumerot (ks. `architecture-decisions.md`, OEM-only). Tarvikeosat haetaan manuaalisesti verkosta OEM-numerolla.
 
 ## Täytäntöönpano
 

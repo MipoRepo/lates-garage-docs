@@ -34,6 +34,17 @@ Ohje koskee vain rakennusaikaa (kehitys ja sisällöntuotanto). Se ei sisällä 
 
 Huomio: Dokumentselosteessa (late's garage -docs) hallitaan Claude Code -toimintaa, kansiorakennetta, agenteja, skilllejä ja muistipankkia. Implementointirepositori on tarkoitettu varsinaiselle projektille ja toteutustiedostoille. Käytä `@agent`-määrityksiä ja -ohjeita dokumentoseselosteessa.
 
+## Web-sivuston suunnittelun ja toteutuksen lähtökohdat
+
+- Sivusto on staattinen: HTML + JSON, ei palvelinpuolta, ei tekoälyominaisuuksia
+- Ainoa tuettu osien tyyppi: BMW OEM-osanumerot (ks. `part-number-verification.md`, architecture-decisions.md OEM-only -päätös)
+- Lähdekieli: suomi, muut kielet käännetään myöhemmin (kielikentät objektissa tai kielikohtaiset tiedostot, architecture-decisions.md:ssä "ehdotus, odottaa vahvistusta")
+- Monikielisyys huomioidaan rakenteessa jo nyt, mutta vahvistettava (architecture-decisions.md)
+- Sisältöä (korjausohje, osanumero, vikakoodi, momentti) lisättäessä tai muutettaessa aja fact-checker ja safety-reviewer; suomenkielinen teksti finnish-editorilla; ennen julkaisua release-checklist.md:n mukaiset agentit eksplisiittisesti nimellä
+- JSON-datan laatu noudatettava `json-data-quality.md`-sääntöä ja validointi hookilla
+
+Huomio: Vahvistetut OEM-numerot vaativat lähdeviitteen (part-number-verification).
+
 ## 3. Kansiorakenne (claude-code.html, osio 5.3)
 
 ```
@@ -60,7 +71,7 @@ lates-garage-docs/
 
 ## 4. Säännöt (.claude/rules/)
 
-Deterministiset säännöt, joita kaikki sisällöntuotanto noudattaa:
+Deterministiset säännöt, joita kaikki sisällöntuotanto noudattaa: @rules/technical-safety.md, @rules/copyright-and-licensing.md, @rules/downloaded-images-only.md, @rules/finnish-content.md, @rules/json-data-quality.md, @rules/part-number-verification.md ja @rules/release-checklist.md.
 
 - `technical-safety.md` — turvallisuus korjaus- ja diagnostiikkaohjeissa
 - `source-validation.md` — lähteiden tarkistus ja tallennus
@@ -69,6 +80,9 @@ Deterministiset säännöt, joita kaikki sisällöntuotanto noudattaa:
 - `part-number-verification.md` — BMW OEM-osanumeroiden vahvistaminen
 - `downloaded-images-only.md` — **AI-kuvagenerointi on kielletty ehdottomasti**
 - `finnish-content.md` — suomenkielinen sisältö ja termistö
+- `design-and-accessibility.md` — saavutettavuus ja suunnittelu (suunnittelutaso, kontrastit, näppäimistönavigointi)
+- `no-hotlinking-and-attribution.md` — kuvien ja linkkien käyttöoikeus (täydentää `copyright-and-licensing.md`)
+- `release-checklist.md` — julkaisun hyväksyntävaatimukset (fact-checker, safety-reviewer, finnish-editor, JSON-validointi)
 
 ## 5. Hook-konfiguraatio (.claude/settings.json)
 
@@ -81,7 +95,7 @@ Käynnistystapoja: `PreToolUse`, `PostToolUse`. `.claude/settings.local.json` on
 
 ## 6. Agentit (.claude/agents/)
 
-Kahdeksan agenttimäärittelyä (osio 5.4):
+Seitsemäntoista agenttimäärittelyä:
 
 | Agentti | Vastuu |
 |---|---|
@@ -93,31 +107,77 @@ Kahdeksan agenttimäärittelyä (osio 5.4):
 | `technical-writer-fi.md` | Suomenkielinen teksti, termistö, käännökset |
 | `web-architect.md` | Staattisen sivuston arkkitehtuuri, komponentit, JSON-mallit |
 | `quality-assurance.md` | Testit, JSON-validointi, linkit, kuvien tarkistus, ei AI-ominaisuuksia |
+| `site-architect.md` | Sivuston rakenne, tietomalli, teknologiavalinta, reititys, haku, i18n |
+| `ux-designer.md` | Käyttäjäpolut (vikakoodi → korjausohje → osat), sivupohjat, mobiili ensin |
+| `frontend-developer.md` | Komponentit ja sivut, JSON-datan renderöinti, kielivalinta ja i18n-reititys |
+| `content-data-agent.md` | JSON-sisällön ylläpito (ID:t, viittaukset, kuvapolkut, changelog) |
+| `fact-checker.md` | Osanumerot, vikakoodit, momentit, nesteet, lähteet ja soveltuvuus (vain lukuoikeus) |
+| `safety-reviewer.md` | Turvallisuusvaroitukset, momentit ja korjausohjeet (vain lukuoikeus, kielikohtaisesti jokaisella kielellä erikseen) |
+| `finnish-editor.md` | Kieli ja tekninen termistö (käännöstarkistus kohdekielelle) |
+| `qa-accessibility.md` | Testit, WCAG, suorituskyky, JSON-validointi, linkkitarkistus, puuttuvien käännösten ja fallbackien tarkistus |
+| `seo-agent.md` | Metatiedot, schema.org, sitemap, hreflang, kielikohtaiset metatiedot ja polut |
 
 Vastuun rajaaminen (KE-04): sama tuotos ei kuulu kahdelle määrittelylle. Esimerkiksi OEM-numeron tutkimus toteutetaan `parts-researcher`-agentilla, kun taas skill `bmw-oem-parts-search` sisältää vain menettelyohjeen.
 
 ## 7. Skillit (.claude/skills/)
 
-Yhdeksän toistettavaa työohjetta (osio 5.5):
+Kahdeksantoista toistettavaa työohjetta:
 
 `bmw-ista-guide`, `bmw-fault-code-research`, `bmw-oem-parts-search`,
 `bmw-vehicle-fitment-check`, `bmw-f11-535i`, `repair-guide-authoring`,
-`source-verification`, `json-content-maintenance`, `finnish-technical-writing`.
+`source-verification`, `json-content-maintenance`, `finnish-technical-writing`,
+`website-architecture`, `json-schema-design`, `ui-components`,
+`design-system`, `search-and-filtering`, `image-handling`, `seo`,
+`accessibility-performance`, `deploy-and-ci`, `bmw-diagnostic-workflow`,
+`torque-and-fluids-reference`, `finnish-automotive-terminology`, `repair-difficulty-and-tools`.
 
 Jokaisella skillillä on oma kansionsa ja tiedosto `SKILL.md`.
 
-## 8. Muistipankki (.claude/memory/)
+## 8. Työnkulku web-työlle
+
+### Sisällön lisääminen tai muuttaminen
+
+Kun korjausohje, osanumero, vikakoodi tai momentti lisätään tai muutetaan:
+
+1. Aja **fact-checker**-agentti (osat, vikakoodit, momentit, Nesteet, lähteet ja soveltuvuus).
+2. Aja **safety-reviewer**-agentti (turvallisuusvaroitukset, momentit, korjausohjeet, kielikohtaisesti jokaisella kielellä erikseen).
+3. Aja **finnish-editor**-agentti (suomenkielinen teksti ja termistö).
+4. Vahvista, että JSON-tietue on läpäissyt `.claude/hooks/validate-json.sh`.
+
+Ennen julkaisua suoritettava **release-checklist.md** -checklist:
+- fact-checker-hyväksyntä
+- safety-reviewer-hyväksyntä
+- finnish-editor-hyväksyntä
+- läpäisty JSON-validointi
+- monikielisessä sisällössä hyväksyttävä erikseen jokaiselle julkaistavalle kielelle
+
+### Tehtävätyyppi → käytettävä agentti ja skill
+
+| Tehtävätyyppi | Käytettävä agentti | Käytettävä skill |
+|---|---|---|
+| Uusi OEM-osa | `parts-researcher` | `bmw-oem-parts-search` |
+| Vikanumero | `fact-checker` | `bmw-fault-code-research` |
+| Korjausohje | `safety-reviewer` | `repair-guide-authoring` |
+| Finnish kieli | `finnish-editor` | `finnish-technical-writing` |
+| Monikielisyys | `site-architect` | `website-architecture`, `seo` |
+| Saavutettavuus | `qa-accessibility` | `accessibility-performance` |
+
+### Julkaisu
+
+Jokainen julkaisu edellyttää release-checklistin suorittamista ja kaikkien agenttien (fact-checker, safety-reviewer, finnish-editor) ekspliittistä nimellä kutsumista ja tulosten kirjaamista.
+
+## 9. Muistipankki (.claude/memory/)
 
 Projektin oma kuratoitu muistipankki, joka ladataan `CLAUDE.md`:n tai skillien kautta. Se ei ole Claude Coden automaattista agent-muistia (agent-memory sijaitsee käyttäjäkohtaisissa kansioissa, ei projektikansiossa).
 
 Tiedostot: `MEMORY.md` (hakemisto), `project-context.md`, `architecture-decisions.md`, `vehicle-facts.md`, `ista-coverage.md`, `verified-fault-codes.md`, `verified-part-numbers.md`, `source-register.md`, `open-questions.md`.
 
-## 9. Kehitystyön kulku
+## 10. Kehitystyön kulku
 
 Seuraa `planning/TODO.md`-tehtävälistaa (LC-001 → LC-024). Tilanmuutokset:
 `not_started` → `in_progress` → `review` → completed. `blocked` käytetään esteen aikana. LC-023 on poistettu käytöstä (ks. Korjausraportti MA-02).
 
-## 10. Git ja julkaisu
+## 11. Git ja julkaisu
 
 - Tee työ omalla haarallasi ja avaa pull request päähaaraan `main`.
 - GitHub Pages julkaisee julkiset tiedostot `public/`-kansiosta.
