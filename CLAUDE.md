@@ -11,10 +11,14 @@ Ohje koskee vain rakennusaikaa (kehitys ja sisällöntuotanto). Se ei sisällä 
 ## 2. Projekti ja repositorio
 
 - Nimi: Late's Garage
-- Repositorio: https://github.com/MipoRepo/Late-s-carage.git (nimi `lates-carage`, ilman heittomerkkiä)
+- Dokumentseloste (Claude Codehallinta): https://github.com/MipoRepo/lates-garage-docs.git (nimi `lates-garage-docs`, ilman heittomerkkiä)
+- Implementointirepositorio: git@github.com:MipoRepo/lates-garage.git (nimi `Lates-garage`, isolla alkukirjaimella, ilman heittomerkkiä)
+- Paikallinen kansio: F:\github-repositories\Lates-garage
 - Päähaara: `main`
 - Tyyppi: staattinen tieto- ja ohjaussivusto (HTML + JSON), ei palvelinpuolta ja ei tekoälyominaisuuksia
 - Ainoa tuettu diagnostiikkaversioni: BMW ISTA+ 4.57.30
+
+Huomio: Dokumentselosteessa (late's garage -docs) hallitaan Claude Code -toimintaa, kansiorakennetta, agenteja, skilllejä ja muistipankkia. Implementointirepositori on tarkoitettu varsinaiselle projektille ja toteutustiedostoille. Käytä `@agent`-määrityksiä ja -ohjeita dokumentoseselosteessa.
 
 ## 3. Kansiorakenne (claude-code.html, osio 5.3)
 
