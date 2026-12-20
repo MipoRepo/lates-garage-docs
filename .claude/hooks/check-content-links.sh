@@ -5,7 +5,7 @@
 # Käyttö:
 #   bash .claude/hooks/check-content-links.sh
 #
-# Skripti palauttaa lopetuskoodin 1, jos jokin suhteellinen paikallinen linkki
+# Skripti palauttaa lopetuskoodin 2, jos jokin suhteellinen paikallinen linkki
 # osoittaa puuttuvaan tiedostoon.
 
 set -u
@@ -29,7 +29,7 @@ for f in *.html; do
 
     if [ ! -e "$target" ]; then
       echo "HUOM: $f viittaa puuttuvaan tiedostoon: $target" >&2
-      EXIT=1
+      EXIT=2
     fi
   done < <(grep -oE '(href|src)="[^"]+"' "$f" 2>/dev/null | cut -d'"' -f2)
 done

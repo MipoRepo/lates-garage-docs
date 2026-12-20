@@ -56,7 +56,7 @@ Deterministiset säännöt, joita kaikki sisällöntuotanto noudattaa:
 
 Hookit on määritelty `.claude/settings.json`-tiedoston `hooks`-avaimella, ja ne viittaavat skripteihin `.claude/hooks/`:
 
-- `validate-json.sh` — validoi JSON-tiedostot kirjoituksen/muokkauksen yhteydessä (PreToolUse)
+- `validate-json.sh` — validoi JSON-tiedostot kirjoituksen/muokkauksen yhteydessä (PreToolUse ja PostToolUse)
 - `check-content-links.sh` — tarkistaa sisäiset linkit HTML-dokumenteissa tallennuksen jälkeen (PostToolUse)
 
 Käynnistystapoja: `PreToolUse`, `PostToolUse`. `.claude/settings.local.json` on paikallinen tiedosto ja se on gitignoroitu.

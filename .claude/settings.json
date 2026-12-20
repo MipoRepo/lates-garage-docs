@@ -9,15 +9,35 @@
     "PreToolUse": [
       {
         "matcher": "Write|Edit|NotebookEdit",
-        "description": "Validoi JSON-tiedostot kirjoituksen tai muokkauksen yhteydessä",
-        "command": "bash .claude/hooks/validate-json.sh"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/validate-json.sh",
+            "timeout": 60
+          }
+        ]
       }
     ],
     "PostToolUse": [
       {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/validate-json.sh",
+            "timeout": 60
+          }
+        ]
+      },
+      {
         "matcher": "Write|Edit",
-        "description": "Tarkista sisäiset linkit HTML-dokumenteissa tallennuksen jälkeen",
-        "command": "bash .claude/hooks/check-content-links.sh"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/check-content-links.sh",
+            "timeout": 60
+          }
+        ]
       }
     ]
   },

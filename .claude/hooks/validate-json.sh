@@ -6,7 +6,7 @@
 #   bash .claude/hooks/validate-json.sh [tiedosto1 tiedosto2 ...]
 #
 # Ilman argumenteja validoidaan kaikki data/-kansion JSON-tiedostot.
-# Skripti palauttaa lopetuskoodin 1, jos jokin tiedosto ei ole validi JSON.
+# Skripti palauttaa lopetuskoodin 2, jos jokin tiedosto ei ole validi JSON.
 
 set -u
 
@@ -36,7 +36,7 @@ for f in "${FILES[@]}"; do
       if [ -n "$PY" ]; then
         if ! "$PY" -c "import json, sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$f" 2>/dev/null; then
           echo "VIRHE: $f ei ole validi JSON-tiedosto" >&2
-          EXIT=1
+          EXIT=2
         fi
       else
         echo "VAROITUS: pythonia ei löydy, JSON-validointi ohitetaan tiedostolle $f" >&2
