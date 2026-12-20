@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Late's Garage – Projektiohje</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<!-- Kirjautumisvalikko MVP-tasoa varten -->
+<div id="login-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); color:var(--text); z-index:100; padding:20px; flex-direction:column; align-items:center; justify-content:center;">
+  <div style="background:var(--panel); padding:28px 32px; border-radius:12px; max-width:400px; width:90%; box-shadow:0 10px 30px #0003;">
+    <h3 style="margin-top:0; color:var(--blue); font-size:20px;">Tervetuloa Late's Garageen</h3>
+    <p style="color:var(--muted); margin:12px 0; font-size:14px;">Kirjaudu sisään jatkaaksesi.</p>
+    <input type="text" id="login-user" placeholder="Käyttäjätunnus" style="width:100%; padding:12px; margin:8px 0; border:1px solid var(--line); border-radius:6; box-sizing:border-box; font:14px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;">
+    <input type="password" id="login-pass" placeholder="Salasana" style="width:100%; padding:12px; margin:8px 0; border:1px solid var(--line); border-radius:6; box-sizing:border-box; font:14px/1.65 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;">
+    <div style="display:flex; gap:12px; width:100%; margin-top:16px;">
+      <button onclick="tryLogin()" style="flex:1; padding:12px; background:var(--deepblue); color:var(--text); border:none; border-radius:6; font-weight:600; cursor:pointer;">Kirjaudu sisään</button>
+      <button onclick="hideLogin()" style="flex:1; padding:12px; background:var(--raised); color:var(--text); border:1px solid var(--line); border-radius:6; cursor:pointer;">Peruuta</button>
+    </div>
+    <p style="margin-top:16; color:var(--muted); font-size:12;">Tunnukset: <strong>bmw</strong> / <strong>demo</strong></p>
+  </div>
+</div>
+
+<script>
+function tryLogin() {
+  const user = document.getElementById('login-user').value;
+  const pass = document.getElementById('login-pass').value;
+  if (user === 'bmw' && pass === 'demo') {
+    localStorage.setItem('loggedIn', 'true');
+    hideLogin();
+    showMainContent();
+  } else {
+    alert('Väärät tunnukset. Käytä: käyttäjä: <b>bmw</b>, salasana: <b>demo</b>');
+  }
+}
+function hideLogin() { document.getElementById('login-overlay').style.display='none'; }
+function showMainContent() { document.querySelector('main').style.display='block'; }
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>Late's Garage</h1>
+<p>Staattinen suomenkielinen BMW ISTA+ 4.57.30 -diagnostiikka-, varaosa- ja korjaustietopalvelu. Yleisopas kaikille dokumentoidusti tuetuille ajoneuvoille sekä erillinen BMW F11 535i Touring -käsikirja.</p>
+<span class="badge">ISTA+ 4.57.30 -opas</span> <span class="badge">Varaosahaku &amp; purkukuvat (F11 - N55)</span> <span class="badge">Laajennettu F11 535i touring N55 -opas</span> 
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet">
+<a href="index.html" class="active">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a>
+</nav>
+<main>
+<figure class="hero" aria-hidden="true"><img src="images/hero.jpg" alt="Late's Garage -etusivun hero-kuva"/></figure>
+<section>
+<h2>Tervetuloa projektiohjeeseen</h2>
+<p>Tämä on Late's Garage -projektin paikallinen projektiohje, joka on jaettu aiheittaisiin päävälilehtiin. Ohje on tarkoitettu vain paikalliseen käyttöön: sen kaikki osat kuuluvat <code>.gitignore</code>-tiedostoon, eikä sitä julkaista GitHubiin tai julkaistavan sivuston pakettiin.</p>
+<div class="m-stripe" aria-hidden="true"></div>
+<ul>
+<li><strong>Julkaisualusta:</strong> GitHub Pages (staattinen frontend).</li>
+<li><strong>Repositorio:</strong> <a href="https://github.com/MipoRepo/Late-s-carage.git" rel="noopener" target="_blank">github.com/MipoRepo/Late-s-carage.git</a></li>
+<li><strong>Ohjelmistorajaus:</strong> kaikki diagnostiikkaohjeet koskevat yksinomaan BMW ISTA+ -versiota 4.57.30. ISTA/P ei kuulu projektiin.</li>
+<li><strong>Tekoälyrajaus:</strong> julkaistulla sivustolla ei ole tekoälytoimintoja; varaosien kuvia ei generoida tekoälyllä.</li>
+<li><strong>Käyttäjähallinta:</strong> Firebase Authentication + Cloud Firestore, maksuttomat palvelutasot.</li>
+</ul>
+<p>Ohjeen rakenne pohjautuu projektisuunnitelmaan (versio 3.0). Avaa aihe valitsemalla välilehti yläreunasta.</p>
+</section>
+<section>
+<h2>Päävälilehdet</h2>
+<div class="cards">
+<a class="card" href="tavoite.html"><h3>Tavoite ja rajaus</h3><p>Projektin tavoite, ohjelmistorajaus, varaosahaku ja sivuston rakenne.</p></a>
+<a class="card" href="arkkitehtuuri.html"><h3>Arkkitehtuuri</h3><p>Staattinen GitHub Pages -arkkitehtuuri, julkaisuputki ja base path.</p></a>
+<a class="card" href="claude-code.html"><h3>Claude Code</h3><p>Kansiorakenne, tiedostojen sisällöt, agentit, skillit ja muistipankki.</p></a>
+<a class="card" href="data.html"><h3>Data</h3><p>JSON-tietomallit, varaosanumeron keräysprosessi ja ID-säännöt.</p></a>
+<a class="card" href="todo.html"><h3>TODO</h3><p>Tehtävien rakenne ja tehtävälista LC-001–LC-024 tiloineen.</p></a>
+<a class="card" href="turvallisuus.html"><h3>Turvallisuus ja vaiheet</h3><p>Tietoturva, laaturajaukset ja toteutusvaiheet riippuvuusjärjestyksessä.</p></a>
+<a class="card" href="teema.html"><h3>Teema</h3><p>BMW M Motorsport Dark 2.0 -visuaalinen teema.</p></a>
+<a class="card" href="firebase.html"><h3>Firebase</h3><p>GitHub Pages -julkaisu, Authentication, Firestore ja Security Rules.</p></a>
+<a class="card" href="sisalto-lahteet.html"><h3>Sisältölähteet</h3><p>ISTA+ 4.57.30-, varaosa- ja F11-oppaiden lähdeaineistot: PDF:t, tekstit, kuvat ja linkit.</p></a>
+</div>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · Projektiohje · Paikallinen käyttö · ISTA+ 4.57.30 only</footer>
+</body>
+</html>

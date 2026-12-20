@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – GitHub Pages ja Firebase</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>16. GitHub Pages ja Firebase Authentication + Cloud Firestore</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html" class="active">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<main>
+<section>
+<h2><strong>16.1 Päätös</strong></h2>
+<p><strong>Päätös:</strong> Late’s Carage julkaistaan GitHub Pagesissa. Julkiset BMW-ohjeet, vikakoodit, varaosahaku, kuvat ja JSON-hakuindeksi pysyvät staattisina ja avoimesti saatavilla. Vapaaehtoinen käyttäjätili tarjoaa henkilökohtaisia lisäominaisuuksia Firebase Authenticationin ja Cloud Firestoren avulla. Julkaistulla sivustolla ei ole tekoälyä eikä omaa backend-palvelunta.</p>
+</section>
+<section>
+<h2><strong>16.2 Käyttäjäroolit ja toiminnallisuus</strong></h2>
+<ul>
+<li><strong>Vierailija:</strong> voi käyttää kaikkia julkisia korjaus- ja diagnostiikkasisältöjä ilman kirjautumista.</li>
+<li><strong>Kirjautunut käyttäjä:</strong> voi hallita omia ajoneuvojaan, tallentaa suosikkeja ja kirjoittaa yksityisiä muistiinpanoja.</li>
+<li><strong>Ylläpitäjä:</strong> hallitsee julkista sisältöä GitHub-repositorion kautta sekä käyttäjähallintaa Firebase Konsolessa; mahdolliset sovelluksen sisäiset ylläpitäjäoikeudet toteutetaan erikseen luotettavasti, ei selainkoodiin kovakoodatulla roolilla.</li>
+</ul>
+<h2><strong>16.3 Authentication</strong></h2>
+<ul>
+<li>Alkuvaiheessa sähköpostiosoite ja salasana, sähköpostiosoitteen vahvistus, salasanan palautus, uloskirjautuminen ja kirjautumistilan seuranta.</li>
+<li>Alkuvaiheessa sallitaan sähköpostiosoite ja salasana (createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged). Rekisteröinti ja kirjautuminen ovat valinnaisia; kirjautumisvirhe ei estä julkisen sivuston käyttöä.</li>
+<li>Rekisteröinti ja kirjautuminen ovat valinnaisia; kirjautumisvirhe ei estä julkisen sivuston käyttöä.</li>
+<li>Lisää GitHub Pages -verkkotunnus Firebase Authenticationin hyväksyttyihin verkkotunnuksiin. Mahdollinen oma verkkotunnus lisätään erikseen.</li>
+<li>Muista lisätä GitHub Pages -base path (M. KO-01) Firebase Authenticationin authorized domain -asetuksissa, jotta kirjautuminen toimii projektisivustossa.</li>
+</ul>
+</section>
+<section>
+<h2><strong>16.4 Firestore-tietomalli (suunnitelma)</strong></h2>
+<ul>
+<li><code>users/{uid}</code>: käyttäjän asetukset ja profiilin vähimmäistiedot.</li>
+<li><code>users/{uid}/vehicles/{vehicleId}</code>: käyttäjän omat ajoneuvot.</li>
+<li><code>users/{uid}/favorites/{favoriteId}</code>: viittaukset julkisiin osiin, ohjeisiin ja vikakoodeihin.</li>
+<li><code>users/{uid}/notes/{noteId}</code>: käyttäjän omat muistiinpanot ja niihin liittyvät sisältöviittaukset.</li>
+</ul>
+<div class="info"><strong>Tietosujo (KO-03):</strong> Koska käyttäjäkohtaiset tiedot (sähköpostiosoite, henkilökohtaiset muistiinpanot, VIN-tunnisteet) tallennetaan Firestoreen, sivustolle on laadittava tietosuojaseloste ja rekisteriseloste.</div>
+<div class="info"><strong>Tietoturva (16.5)</strong> Tarkista Security Rules: sallii käyttäjän lukea ja muokata vain omassa <code>users/{uid}</code>-polussaan olevia tietoja, kun <code>request.auth.uid</code> vastaa polun uid:tä. Estä muut luku- ja kirjoitusoperaatiot oletusarvoisesti. Validoi dokumenttien kentät ja tyypit sekä rajaa sallittuja tietomääriä. Testaa, että kirjautumaton käyttäjä ja toinen kirjautunut käyttäjä eivät voi lukea tai muuttaa toisen tietoja.</div>
+<h2><strong>16.6 Käyttäjien tietojen eristäminen ja tietosuoja</strong></h2>
+<ul>
+<li>Julkiset BMW-tietueet säilyvät projektin <code>data/</code>-kansiossa. Firestoreen ei kopioida koko julkista tietokantaa. Tallenna käyttäjätietoihin vain tarpeelliset kentät, rajoita dokumenttikokoja ja käsittele VIN-tunnisteita henkilötietojen minimoinnin periaatteella.</li>
+<li>Julkaistulla sivustolla ei ole tekoälytoimintoja, salasanoja, palvelutilien yksityisiä avaimia tai muita salaisuuksia.</li>
+<li>Älä tallenna palvelutilin JSON-avaimia, salasanoja tai ylläpitäjätunnuksia repositorioon tai selaimeen.</li>
+<li>GitHub Pagesin julkisiin tiedostoihin ei voi suojata pelkällä kirjautumisnäkymällä. Yksityiset käyttäjätiedot säilytetään Firestoressa.</li>
+</ul>
+<h2><strong>16.7 Käyttäjän tunnistaminen</strong></h2>
+<ul>
+<li>Ekuvaihe: rekisteröinti, kirjautuminen, uloskirjautuminen, salasanan palautus, kirjautumistilan seuranta. Reitit: <code>signInWithEmailAndPassword</code>, <code>createUserWithEmailAndPassword</code>, <code>sendPasswordResetEmail</code>, <code>signOut</code>, <code>onAuthStateChanged</code>.</li>
+<li>Rekisteröinti ja kirjautuminen ovat valinnaisia; kirjautumisvirhe ei estä julkisen sivuston käyttöä.</li>
+<li>Alkuvaiheessa sallitaan sähköpostiosoite ja salasana.</li>
+</ul>
+<h2><strong>16.8 Maksuttoman käytön tavoite ja rajaukset</strong></h2>
+<div class="info"><strong>Suunnitellaan Firebase Spark -maksuttoman palvelutason käyttöön (tarkistettu Firebase-hinnastolta 19.12.2026):</strong> 50 000 MAua, 1 GiB tallennustila, 50 000 lukua / 20 000 kirjoitusta / 20 000 poistoa päivässä. Tarkista kulloinkin voimassa olevat Authentication- ja Firestore-kiintiöt, sähköpostiviestien rajoitukset sekä palveluiden saatavuus ennen käyttöönottoa. Maksuttomuus riippuu kiintiöistä eikä ole rajaton takuu.</div>
+<div class="info"><strong>App Check -suositus (KE-05):</strong> Lisätään suositus Firebase App Checkin käyttöönottoa väärinkäytönsuojaksi; App Check kirjataan planning/FIREBASE_AUTH_AND_DATA.md -dokumentaatioon ja Security Rules -testeihin.</div>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · GitHub Pages ja Firebase · Versio 3.0 · paikallinen ohje</footer>
+</body>
+</html>

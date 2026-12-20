@@ -3,20 +3,8 @@
 # Repositorio: https://github.com/MipoRepo/Late-s-carage.git
 # ============================================================
 
-# --- Paikallinen projektiohje (web-opas) – VAIN paikalliseen käyttöön ---
-# Ohje ei julkaista GitHubiin eikä kuulu julkaistavan sivuston pakettiin.
-/index.html
-/styles.css
-/korjaa.html
-/tavoite.html
-/arkkitehtuuri.html
-/claude-code.html
-/data.html
-/todo.html
-/turvallisuus.html
-/teema.html
-/firebase.html
-/sisalto-lahteet.html
+# --- Paikallinen projektiohje (web-opas) – tarkoitus on julkaista GitHub Pages -
+
 
 # --- Suunnittelutiedostot (ei versionhallintaan) ---
 /planning/

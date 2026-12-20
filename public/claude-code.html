@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Claude Code -rakenne</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>5. Claude Code -projektin kansiorakenne</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html" class="active">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<main>
+<section>
+<h2>5.1 Projekti ja repositorion nimi</h2>
+<p>Projektin repositorion nimi on <code>lates-carage</code> (ilman heittomerkkiä), mutta brändi ja dokumentaatiotekstit käyttävät nimeä <strong>Late's Garage</strong> (vaatimus 1). Repositorio on luotu <a href="https://github.com/MipoRepo/Late-s-carage.git">github.com/MipoRepo/Late-s-carage.git</a>. GitHub Pages -julkaisun base path muodostuu repositorion nimestä.</p>
+<div class="info"><strong>Huom:</strong> Heittomerkki ei ole sallittu GitHub-repositoryn nimessä (MA-03). Käytä repoa <code>lates-carage</code> ja brändiä <code>Late's Garage</code> sisäisessä dokumentaatiotilassa.</div>
+</section>
+
+<section>
+<h2>5.2 Nykyinen projektin tila (olemassa olevat tiedostot)</h2>
+<p>Seuraavat tiedostot ovat tällä hetkellä projektin juuressa. Kaikki HTML-tiedostot ja <code>styles.css</code> on suljettu pois versionhallinnasta <code>.gitignore</code>-tiedostossa — ne ovat paikallista dokumentaatiota, eivät julkaistavaa sivustoa.</p>
+<pre>lates-carage/                      # Projekti, lokaleilla tiedostoilla
+├── .gitignore                     # Sulkee pois HTML-tiedostot, planning/, sources/ ja .claude/settings.local.json
+├── index.html                     # Etusivu ja yleishaku (paikallinen dokumentaatio)
+├── styles.css                     # Jaettu tyylitiedosto (BMW M Motorsport Dark 2.0)
+├── tavoite.html                   # Tavoite ja rajaus (paikallinen dokumentaatio)
+├── arkkitehtuuri.html             # Tekninen arkkitehtuuri (paikallinen dokumentaatio)
+├── claude-code.html               # Tämä tiedosto (paikallinen dokumentaatio)
+├── data.html                      # JSON-tietomallit (paikallinen dokumentaatio)
+├── todo.html                      # TODO-järjestelmä (paikallinen dokumentaatio)
+├── turvallisuus.html              # Turvallisuus ja vaiheet (paikallinen dokumentaatio)
+├── teema.html                     # Visuaalinen teema (paikallinen dokumentaatio)
+├── firebase.html                  # Firebase-konfiguraatio (paikallinen dokumentaatio)
+├── logo.jpeg                      # Projektin logo (oletuskuva)
+└── logo2.jpg                     # Projektin logo (vaihtoehtoinen kuva)
+</pre>
+<div class="callout"><strong>Ei vielä olemassa:</strong> <code>CLAUDE.md</code>, <code>.claude/</code>-, <code>planning/</code>-, <code>data/</code>-, <code>src/</code>-, <code>scripts/</code>-, <code>tests/</code>- ja <code>public/</code>-kansiot puuttuvat. Ne tulee luoda toteutusvaiheessa (ks. osio 5.3).</div>
+</section>
+
+<section>
+<h2>5.3 Suunniteltu kansiorakenne (toteutusvaiheessa luotava)</h2>
+<p>Seuraava rakenne luodaan projektin edetessä. Kansiot <code>planning/</code>, <code>sources/</code> ja <code>.claude/settings.local.json</code> on merkitty <code>.gitignore</code>-tiedostoon.</p>
+<pre>lates-carage/
+├── CLAUDE.md                      # Claude Coden rakennusaikaiset toimintaohjeet (LUOTAVA)
+├── README.md                      # Repositorion kuvaus (LUOTAVA)
+├── .gitignore                     # Sulkee pois planning/-, sources- ja local-tiedostot
+├── .mcp.json                      # Vain jos hyväksyttyjä MCP-palvelimia tarvitaan rakennusaikana
+├── planning/                      # [GITIGNORED] Kaikki suunnittelutiedostot (LUOTAVA)
+│   ├── PROJECT_PLAN.md
+│   ├── ARCHITECTURE.md
+│   ├── DATA_SCHEMA.md
+│   ├── SOURCES.md
+│   ├── TODO.md
+│   ├── todo.json
+│   └── CHANGELOG.md
+├── sources/                       # [GITIGNORED] Kaikki netistä ladatut lähdemateriaalit (LUOTAVA)
+│   ├── raw-html/                  # Ladatut lähdesivut ja dokumentit
+│   ├── manuals/                   # Tekninen lähdeaineisto
+│   ├── part-images-raw/           # Alkuperäiset ladatut osakuvat ja luonnokset
+│   └── source-manifest.json       # Latauslokit, URL-osoitteet ja päivämäärät
+├── .claude/                       # Claude Coden projektikohtainen konfiguraatio (LUOTAVA)
+│   ├── settings.json              # Jaetut projektiasetukset (hooks määritellään tässä)
+│   ├── settings.local.json        # [GITIGNORED] Paikalliset asetukset
+│   ├── rules/                     # Deterministiset säännöt
+│   │   ├── technical-safety.md
+│   │   ├── source-validation.md
+│   │   ├── copyright-and-licensing.md
+│   │   ├── json-data-quality.md
+│   │   ├── part-number-verification.md
+│   │   ├── downloaded-images-only.md  # Kielto AI-kuvageneroinnille
+│   │   └── finnish-content.md
+│   ├── agents/                    # Claude Coden agenttimäärittelyt
+│   │   ├── bmw-ista-specialist.md
+│   │   ├── bmw-diagnostics-specialist.md
+│   │   ├── bmw-mechanic.md
+│   │   ├── parts-researcher.md
+│   │   ├── technical-researcher.md
+│   │   ├── technical-writer-fi.md
+│   │   ├── web-architect.md
+│   │   └── quality-assurance.md
+│   ├── skills/                    # Toistettavat työohjeet
+│   │   ├── bmw-ista-guide/SKILL.md
+│   │   ├── bmw-fault-code-research/SKILL.md
+│   │   ├── bmw-oem-parts-search/SKILL.md
+│   │   ├── bmw-vehicle-fitment-check/SKILL.md
+│   │   ├── bmw-f11-535i/SKILL.md
+│   │   ├── repair-guide-authoring/SKILL.md
+│   │   ├── source-verification/SKILL.md
+│   │   ├── json-content-maintenance/SKILL.md
+│   │   └── finnish-technical-writing/SKILL.md
+│   ├── hooks/                     # Tarkistusskriptit (viittaus scripts/-kansioon)
+│   │   ├── validate-json.sh
+│   │   └── check-content-links.sh
+│   └── memory/                    # Projektiin kuratoitu muistipankki
+│       ├── MEMORY.md
+│       ├── project-context.md
+│       ├── architecture-decisions.md
+│       ├── vehicle-facts.md
+│       ├── ista-coverage.md
+│       ├── verified-fault-codes.md
+│       ├── verified-part-numbers.md
+│       ├── source-register.md
+│       └── open-questions.md
+├── data/                          # Staattisen sivuston julkinen JSON-data (LUOTAVA)
+│   ├── vehicles/
+│   ├── ista/
+│   ├── fault-codes/
+│   ├── parts/
+│   ├── f11-535i/
+│   └── content-index/
+├── src/                           # Staattisen verkkosivun lähdekoodi (LUOTAVA)
+│   ├── components/
+│   ├── pages/
+│   ├── layouts/
+│   ├── features/
+│   │   ├── parts-search/
+│   │   ├── fault-code-search/
+│   │   └── vehicle-selector/
+│   ├── services/
+│   └── styles/
+├── scripts/                       # Rakennusaikaiset skriptit (LUOTAVA)
+│   ├── validate-data/
+│   ├── build-search-index/
+│   └── source-checks/
+├── tests/                         # Testit (LUOTAVA)
+│   ├── unit/
+│   ├── integration/
+│   └── fixtures/
+└── public/                        # Sivuston julkiset staattiset tiedostot (LUOTAVA)
+    ├── images/
+    │   └── parts/                 # Optimoidut, netistä ladatut osakuvat ja luonnokset
+    ├── diagrams/
+    └── assets/
+</pre>
+<div class="callout"><strong>Hooks-konfiguraatio (KE-03 korjattu):</strong> Hookit määritellään <code>.claude/settings.json</code>-tiedoston <code>hooks</code>-avaimella viittaamalla skripteihin <code>scripts/</code>-kansiossa. Käynnistystapa: esim. <code>PreToolUse/PostToolUse</code>. <code>.claude/memory/</code> on projektin oma kuratoitu muistipankki, joka ladataan <code>CLAUDE.md</code>:n tai skillien kautta — ei automaattinen Claude Code -muisti (agent-memory sijaitsee muualla).</div>
+</section>
+
+<section>
+<h2>5.4 Agents – roolit rakennusaikana</h2>
+<p>Seuraavat agenttimäärittelyt luodaan <code>.claude/agents/</code>-kansioon toteutusvaiheessa. Ne eivät ole vielä olemassa tiedostoina.</p>
+<table>
+<tr><th>Agentti</th><th>Vastuu ja odotettu tuotos rakennusaikana</th></tr>
+<tr><td><code>bmw-ista-specialist.md</code></td><td>Vain ISTA+ 4.57.30: käyttö, todettu ajoneuvotuki, testisuunnitelmat ja toimintojen lähdevarmistus. Ei muiden ISTA-versioiden tai ISTA/P:n ohjeita.</td></tr>
+<tr><td><code>bmw-diagnostics-specialist.md</code></td><td>Vikakoodien tulkinta, ohjainlaitteet, oireiden ja mittausarvojen yhteys sekä diagnostiikkapolut.</td></tr>
+<tr><td><code>bmw-mechanic.md</code></td><td>Korjausvaiheet, työkalut, turvallisuus, osien sijainti ja korjauksen jälkeiset tarkistukset.</td></tr>
+<tr><td><code>parts-researcher.md</code></td><td>Verkkohaku osan nimellä/aihealueella, BMW OEM -numeron etsiminen, soveltuvuuden tarkistus, aidon valokuvan tai piirretyn luonnoksen etsintä ja lataus internetistä (ei AI-kuvia). Ei koskaan arvaa numeroa.</td></tr>
+<tr><td><code>technical-researcher.md</code></td><td>Lähteiden etsiminen ja lataus <code>sources/</code>-kansioon, ristiriitojen selvitys ja väitteiden lähdeviitteet.</td></tr>
+<tr><td><code>technical-writer-fi.md</code></td><td>Selkeä suomenkielinen teksti, termistö, käännökset ja teknisten ohjeiden rakenne.</td></tr>
+<tr><td><code>web-architect.md</code></td><td>Staattisen sivuston arkkitehtuuri, komponentit, selainhaku, JSON-mallit ja saavutettavuus.</td></tr>
+<tr><td><code>quality-assurance.md</code></td><td>Testit, JSON-validointi, linkit, ladattujen osakuvien tarkistus ja varmistus siitä, ettei sivustolla ole tekoälyominaisuuksia.</td></tr>
+</table>
+<div class="info"><strong>Vastuun rajaaminen (KE-04):</strong> Agentit vastaavat sisällöntuotannosta ja tarkistuksesta; skillit sisältävät toistettavat menettelyohjeet ja tarkistuslistat. Vastuut rajataan niin, ettei sama tuotos kuulu kahdelle määrittelylle (esim. OEM-numeron tutkimus: <code>parts-researcher</code>-agentti toteuttaa, <code>bmw-oem-parts-search</code>-skill sisältää menettelyn, ei päällekkäistä tuotosta).</div>
+</section>
+
+<section>
+<h2>5.5 Skills – Claude Coden toistettavat työohjeet</h2>
+<p>Seuraavat skill-määrittelyt luodaan <code>.claude/skills/</code>-kansioon toteutusvaiheessa. Ne eivät ole vielä olemassa tiedostoina.</p>
+<table>
+<tr><th>Skill</th><th>Kuvaus</th></tr>
+<tr><td><code>bmw-ista-guide</code></td><td>ISTA+ 4.57.30 -toiminnon tutkiminen, version ja mallituen tarkistus, ohjeen kirjoittaminen ja lähteiden tallennus.</td></tr>
+<tr><td><code>bmw-fault-code-research</code></td><td>Koodin tyypin tunnistus, ohjainlaite, mallikohtaisuus, kuvausten vertailu ja diagnoosipolku.</td></tr>
+<tr><td><code>bmw-oem-parts-search</code></td><td>Osanimen normalisointi, aihealueen valinta, lähteiden haku, OEM-numeron erottaminen ristiviitteestä, osan valokuvan/luonnoksen lataus internetistä ja tuloksen tallennus.</td></tr>
+<tr><td><code>bmw-vehicle-fitment-check</code></td><td>VIN-/tuotantoajankohta-/moottori-/varustelurajoitteiden tarkistus ja soveltuvuuden luokittelu.</td></tr>
+<tr><td><code>bmw-f11-535i</code></td><td>F11 535i:n teknisten tietojen ja varianttien varmistus sekä mallikohtaisten ohjeiden tuottaminen.</td></tr>
+<tr><td><code>repair-guide-authoring</code></td><td>Korjausohjeen vakiorakenne, turvallisuus, työkalut, osat, työvaiheet, momenttilähteet ja lopputarkastus.</td></tr>
+<tr><td><code>source-verification</code></td><td>Lähteen alkuperän, päivämäärän, soveltuvuuden, käyttöehtojen ja ristiriitojen tarkistus sekä lataus <code>sources/</code>-kansioon.</td></tr>
+<tr><td><code>json-content-maintenance</code></td><td>Tietueiden luonti, ID:t, viittaukset, kuvapolkujen tarkistus, validointi ja changelog.</td></tr>
+<tr><td><code>finnish-technical-writing</code></td><td>Termien yhdenmukaisuus, selkokielinen tekninen ilmaisu ja englanninkielisten termien esitystapa.</td></tr>
+</table>
+<div class="info"><strong>Agenttien ja skillien päällekkäisyyden vähentäminen (KE-04):</strong> Esimerkkejä päällekkäisistä vastuista: <code>parts-researcher</code>-agentti ja skill <code>bmw-oem-parts-search</code> kuvaavat osin samaa työtä. Vastuut on määritelty niin, että agentti toteuttaa tuotoksen, skillissä on menettelyohje — ei molempia erillistä tuotosta.</div>
+</section>
+
+<section>
+<h2>5.6 Memory – mitä muistissa säilytetään?</h2>
+<div class="info"><strong>Muistirakenteen erottelu (KE-03):</strong> <code>CLAUDE.md</code> sisältää pysyvät rakennusaikaiset toimintaohjeet. Claude Coden oma auto memory (jos käytössä) on Claude Code -ominaisuus. Tämän projektin <code>.claude/memory/</code> on kuratoitu projektin tietopankki, joka ladataan <code>CLAUDE.md</code>:n tai skillien kautta. Auto memory ja agent-memory sijaitsevat käyttäjäkohtaisissa kansioissa eivätkä projektikansiossa.</div>
+<p>Seuraavat muistipankin tiedostot luodaan <code>.claude/memory/</code>-kansioon toteutusvaiheessa:</p>
+<table>
+<tr><th>Tiedosto</th><th>Sisältö</th><th>Päivityssääntö</th></tr>
+<tr><td><code>MEMORY.md</code></td><td>Lyhyt hakemisto muistipankin tärkeimmistä tiedoista.</td><td>Pidä tiiviinä; linkitä yksityiskohtaisiin tiedostoihin.</td></tr>
+<tr><td><code>project-context.md</code></td><td>Projektin tarkoitus, staattisuuden rajaus, nykyinen vaihe ja päätökset.</td><td>Päivitä vaiheen päättyessä.</td></tr>
+<tr><td><code>architecture-decisions.md</code></td><td>Tekniset päätökset, perustelut, päivämäärä ja vaihtoehdot.</td><td>Lisää uusi päätös, älä hävitä historiaa.</td></tr>
+<tr><td><code>vehicle-facts.md</code></td><td>Vahvistetut ajoneuvotiedot ja varianttierot, lähdeviitteineen.</td><td>Vain lähteellä vahvistetut tiedot.</td></tr>
+<tr><td><code>ista-coverage.md</code></td><td>ISTA+ 4.57.30 -version ja ajoneuvojen dokumentoitu tuki.</td><td>Merkitse version ja tarkistuspäivän mukaan.</td></tr>
+<tr><td><code>verified-fault-codes.md</code></td><td>Vahvistetut vikakoodit ja tietokannan kattavuus.</td><td>Viittaa varsinaisiin JSON-tietueisiin.</td></tr>
+<tr><td><code>verified-part-numbers.md</code></td><td>Vahvistetut OEM-numerot, soveltuvuudet, korvaavat numerot ja ladattujen kuvien tila.</td><td>Jokaisella tiedolla oltava lähde ja tarkistuspäivä.</td></tr>
+<tr><td><code>source-register.md</code></td><td>Lähteiden luotettavuus, käyttöehdot ja viittaukset <code>sources/</code>-kansioon.</td><td>Pidä lähteiden tila ajan tasalla.</td></tr>
+<tr><td><code>open-questions.md</code></td><td>Avoimet kysymykset, epävarmat tiedot ja puuttuvat osakuvat.</td><td>Poista kysymys vasta kun se on ratkaistu ja dokumentoitu.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>5.7 Toimintatoimet toteutusvaiheessa</h2>
+<p>Ennen varsinaista sisällöntuotantoa on luotava seuraavat tiedostot ja kansiot:</p>
+<ol>
+<li><strong>CLAUDE.md</strong> — rakennusaikaiset toimintaohjeet, jotka viittaavat osioihin 5.3–5.6.</li>
+<li><strong>.claude/settings.json</strong> — hook-konfiguraatio (<code>validate-json.sh</code>, <code>check-content-links.sh</code>) ja projektiasetukset.</li>
+<li><strong>.claude/rules/</strong> — deterministiset säännöt, mukaan lukien <code>downloaded-images-only.md</code> (AI-kuvakielto).</li>
+<li><strong>.claude/agents/</strong> ja <strong>.claude/skills/</strong> — määrittelyt osioissa 5.4 ja 5.5.</li>
+<li><strong>.claude/memory/</strong> — muistipankki osion 5.6 mukaisesti.</li>
+<li><strong>planning/</strong> — suunnittelutiedostot (<code>TODO.md</code>, <code>DATA_SCHEMA.md</code>, <code>PROJECT_PLAN.md</code>).</li>
+<li><strong>data/</strong>, <strong>public/</strong>, <strong>src/</strong>, <strong>scripts/</strong>, <strong>tests/</strong> — staattisen sivuston toteutus.</li>
+</ol>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · Claude Code -rakenne · Versio 3.0 · paikallinen ohje</footer>
+</body>
+</html>

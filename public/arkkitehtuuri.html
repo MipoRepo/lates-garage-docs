@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Tekninen arkkitehtuuri</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>4. Tekninen arkkitehtuuri</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html" class="active">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<main>
+<section>
+<h2>4.1 Arkkitehtuurin yleiskuvaus</h2>
+<p>Late's Garage on <strong>staattinen GitHub Pages -frontend</strong>, jossa julkinen sisältö tuotetaan JSON-tietomalleista ja selaimessa toimivasta hakukäyttöliittymästä. Sovelluksella ei ole omaa palvelinta, palvelinpuolen tekoälyä eikä suoria kutsuja Claude Codeen julkaistussa versiossa. Käyttäjien tunnistautuminen ja yksityiset tiedot hoidetaan Firebase Authenticationilla ja Cloud Firestorella.</p>
+<div class="callout"><strong>Ehdoton ohjelmistorajaus:</strong> kaikki diagnostiikkaohjeet koskevat yksinomaan BMW ISTA+ -ohjelmiston versiota <strong>4.57.30</strong>. ISTA/P ei kuulu projektiin. AI-kuvagenerointi on kielletty (ks. <code>downloaded-images-only.md</code>).</div>
+<h3>4.1.1 Rakennusvaihe vs. ajoitusaika</h3>
+<table>
+<tr><th>Ominaisuus</th><th>Rakennusaika (build)</th><th>Ajoitusaika (runtime)</th></tr>
+<tr><td>Varaosatiedot, vikakoodit, ohjeet</td><td>JSON-tiedostot tuotetaan ja validoidaan</td><td>Ladataan staattisina JSON-tiedostoina selaimeen</td></tr>
+<tr><td>Osakuvat</td><td>Ladataan internetistä, optimoidaan, kopioidaan <code>public/images/parts/</code></td><td>Toimitaan suhteellisilla poluilla GitHub Pagesin base pathin mukaan</td></tr>
+<tr><td>Haku</td><td>Hakutileiste rakennetaan valmiiksi JSON-indeksiksi</td><td>Suodatus ja hakutulokset lasketaan selaimessa JSON-datasta</td></tr>
+<tr><td>Kirjautuminen ja käyttäjätiedot</td><td>—</td><td>Firebase Authentication + Firestore reaaliaikaisesti</td></tr>
+</table>
+</section>
+
+<section>
+<h2>4.2 Teknologiavalinta</h2>
+<ul>
+<li><strong>Julkaisualusta:</strong> GitHub Pages (staattinen sivusto, osoitteessa <code>https://<käyttäjä>.github.io/<repo>/</code>)</li>
+<li><strong>Eturakenne:</strong> HTML5, CSS3, moderni JavaScript (ES6+), responsiivinen toteutus</li>
+<li><strong>Tietomuoto:</strong> JSON (julkinen sisältö), JSON Schema -validointi rakennusaikana</li>
+<li><strong>Hakukone:</strong> staattinen JSON-indeksi, selaimessa toimiva suodatus ja haku</li>
+<li><strong>Käyttäjähallinta:</strong> Firebase Authentication (sähköposti/salasana) + Cloud Firestore (käyttäjäkohtaiset tiedot)</li>
+<li><strong>Ulkoasuteema:</strong> BMW M Motorsport Dark 2.0 (ks. teema.html, osio 15)</li>
+<li><strong>Työkalut:</strong> Claude Code -agentit ja -skillit sisällöntuotantoon, JSON-validaattori, linkkitarkistin, testit</li>
+</ul>
+</section>
+
+<section>
+<h2>4.3 Komponenttien ja kerrosten jako</h2>
+<h3>4.3.1 Julkinen kerros (static frontend)</h3>
+<ul>
+<li><strong>Sivupohjat:</strong> index.html, tavoite.html, arkkitehtuuri.html, claude-code.html, data.html, todo.html, turvallisuus.html, teema.html, firebase.html</li>
+<li><strong>Tyylit:</strong> styles.css (jaettu, BMW M Motorsport Dark 2.0 -mukainen)</li>
+<li><strong>Komponentit:</strong> hakukenttä, aihekortit, osakortit, vikakooditaulukot, navigaatiot, kortit ja paneelit</li>
+<li><strong>Sovelluslogiikka:</strong> JavaScript-modulit selaimessa (haku, suodatus, paikallinen tallennus <code>localStorage</code>)</li>
+</ul>
+<h3>4.3.2 Data- ja indeksikerros (julkinen)</h3>
+<ul>
+<li><code>data/</code> -kansio: JSON-tietueet kokoelmittain (<code>vehicles/</code>, <code>ista/</code>, <code>fault-codes/</code>, <code>parts/</code>, <code>f11-535i/</code>, <code>systems/</code>, <code>diagrams/</code>, <code>repair-guides/</code>, <code>content-index/</code>)</li>
+<li><code>content-index/</code>: valmis hakutileiste JSON-muodossa, jota selain lataa ja suodattaa</li>
+<li><code>public/images/parts/</code>: optimoidut osakuvat ja luonnokset suhteellisilla poluilla</li>
+</ul>
+<h3>4.3.3 Käyttäjäkerros (Firebase)</h3>
+<ul>
+<li><code>users/{uid}</code>: käyttäjän profiili ja asetukset</li>
+<li><code>users/{uid}/vehicles/{vehicleId}</code>: käyttäjän omat ajoneuvot</li>
+<li><code>users/{uid}/favorites/{favoriteId}</code>: viittaukset julkisiin osiin, ohjeisiin ja vikakoodeihin</li>
+<li><code>users/{uid}/notes/{noteId}</code>: käyttäjän omat muistiinpanot</li>
+</ul>
+<div class="callout"><strong>Tietojen erottelu:</strong> julkiset BMW-tietueet pysyvät projektin <code>data/</code>-kansiossa. Firestoreen ei kopioida koko julkista tietokantaa. Käyttäjien yksityiset tiedot säilytetään erillään julkisesta JSON-datasta.</div>
+</section>
+
+<section>
+<h2>4.4 Datavirrat ja liikenne</h2>
+<h3>4.4.1 Julkinen sisältölataus (READ-only, staattinen)</h3>
+<ol>
+<li>Käyttäjä avaa sivun GitHub Pagesista.</li>
+<li>Selain lataa HTML-, CSS- ja JavaScript-tiedostot sekä valmiin JSON-hakuindeksin.</li>
+<li>Käyttäjä tekee haun tai selaa aihealuetta → suodatus tapahtuu selaimessa paikallisesti JSON-datasta.</li>
+<li>Osakuva pyydetään suhteellisella polulla <code>images/parts/&lt;id&gt;.jpg</code> (base path -tietoinen).</li>
+</ol>
+<h3>4.4.2 Käyttäjäkohtainen data (Firebase, luku/kirjoitus)</h3>
+<ol>
+<li>Käyttäjä kirjautuu sisään Firebase Authenticationin kautta (sähköposti/salasana).</li>
+<li>Firestore-yhteys luodaan vain kirjautumisen jälkeen; kirjautumaton käyttäjä ei pääse käyttäjäkohtaisiin tietoihin.</li>
+<li>Käyttäjä tallentaa ajoneuvoja, suosikkeja ja muistiinpanoja omaan <code>users/{uid}</code> -polkuunsa.</li>
+<li>Firestore Security Rules rajoittavat luku- ja kirjoitusoikeudet siten, että käyttäjä pääsee käsiksi vain omaan <code>users/{uid}</code> -polkuunsa.</li>
+</ol>
+<h3>4.4.3 Rakennusaikainen verkkotutkimus (ei julkaistussa sivustossa)</h3>
+<ul>
+<li>Claude Code käyttää sallittuja hakutyökaluja ja latauskomentoja <strong>vain rakennusaikana</strong>.</li>
+<li>Ladattu lähdemateriaali ja raakakuvat tallennetaan <code>sources/</code>-kansioon (.gitignored).</li>
+<li>Osakuvat optimoidaan ja kopioidaan <code>public/images/parts/</code>-kansioon.</li>
+<li>Julkaistu sivusto ei hae julkista BMW-sisältöä tai kuvia ulkoisista lähteistä ajoitusaikana.</li>
+</ul>
+</section>
+
+<section>
+<h2>4.5 Polut ja base path</h2>
+<p>GitHub Pages -projektisivusto palvelee osoitteesta <code>https://<käyttäjä>.github.io/<repo>/</code>. Kaikki julkaistavat polut on tulkittava tästä base path -asetuksesta riippuen:</p>
+<ul>
+<li><strong>HTML-sivut:</strong> <code>/arkkitehtuuri.html</code> → palveluna <code>https://&lt;käyttäjä&gt;.github.io/&lt;repo&gt;/arkkitehtuuri.html</code></li>
+<li><strong>Kuvat:</strong> <code>images/parts/BMW-PART-000001.jpg</code> (suhteellinen polku, ei juuri-absoluuttinen)</li>
+<li><strong>JSON-data:</strong> <code>data/parts/BMW-PART-000001.json</code> tai valmis indeksi <code>data/content-index/index.json</code></li>
+<li><strong>CSS:</strong> <code>styles.css</code> samassa hakemistossa HTML-tiedostojen kanssa</li>
+</ul>
+<div class="callout"><strong>Korjattu (KO-01):</strong> Juuri-absoluuttiset polut (esim. <code>/images/parts/...</code>) rikkoutuvat projektisivuston alipolussa. Kaikki resurssipolut on määriteltävä suhteellisiksi tai base-tietoisiksi.</div>
+</section>
+
+<section>
+<h2>4.6 Julkaisuputki ja build-prosessi</h2>
+<h3>4.6.1 Vaiheet (LC-019, korjattu KO-02)</h3>
+<ol>
+<li><strong>Sisällöntuotanto:</strong> JSON-tietueet tuotetaan Claude Coden agenttien ja skillien avulla.</li>
+<li><strong>JSON-validointi:</strong> JSON Schema -tarkistus, OEM-numeron lähdevarmistus, kuvapolkujen tarkistus (hook-tarkistukset).</li>
+<li><strong>Kuvien optimointi:</strong> ladatut kuvat kopioidaan <code>sources/</code>sta <code>public/images/parts/</code> ja optimoidaan.</li>
+<li><strong>Hakuindeksin rakentaminen:</strong> valmis JSON-indeksi tuotetaan <code>data/content-index/</code>-kansioon.</li>
+<li><strong>Testaus:</strong> yksikkötestit, integraatiotestit, linkkitarkistus, kuvien saatavuustarkistus.</li>
+<li><strong>Julkaisu:</strong> staattiset tiedostot julkaistaan GitHub Pagesiin (GitHub Actions -työnkulku: build → testit → julkaisu).</li>
+</ol>
+<h3>4.6.2 Hookit ja automaattiset tarkistukset</h3>
+<ul>
+<li><strong>validate-json.sh:</strong> JSON Schema -validointi, OEM-numeron muoto, <code>ai_generated: false</code>, <code>image_status</code>-kentän oikeellisuus.</li>
+<li><strong>check-content-links.sh:</strong> sisäisten linkkien ja kuvapolkujen toimivuus.</li>
+<li><strong>Konfiguraatio:</strong> hookit määritellään <code>.claude/settings.json</code>-tiedoston <code>hooks</code>-avaimella viittaamalla skripteihin <code>scripts/</code>-kansiossa (PreToolUse/PostToolUse -triggerit).</li>
+</ul>
+<div class="callout"><strong>Ei julkaisua, jos:</strong> <code>ai_generated: true</code>, <code>image_status: missing</code>-tietueella on virheellinen kuvapolku, OEM-numero on <code>verified</code>-tilassa ilman lähdettä, tai <code>sources/</code>/<code>planning/</code>-kansioiden tiedostoja vuotaa git-seurantaan.</div>
+</section>
+
+<section>
+<h2>4.7 Turvallisuusarkkitehtuuri</h2>
+<h3>4.7.1 Julkinen sivusto</h3>
+<ul>
+<li>Ei tekoälytoimintoja, salasanoja, palvelutilien yksityisiä avaimia tai muita salaisuuksia julkaistussa sivustossa.</li>
+<li>Firebase-verkkosovelluksen julkinen konfiguraatio voidaan sisällyttää frontend-koodiin (API-avaimet eivät ole salaisia).</li>
+<li><code>sources/</code> ja <code>planning/</code> -kansiot pidetään aina <code>.gitignore</code>-tiedostossa.</li>
+<li>Älä kierrä verkkopalveluiden käyttöehtoja tai pääsynhallintaa.</li>
+</ul>
+<h3>4.7.2 Käyttäjähallinta ja Firestore</h3>
+<ul>
+<li>Firebase Authentication: sähköposti/salasana, sähköpostin vahvistus, salasanan palautus, kirjautumistilan seuranta.</li>
+<li>GitHub Pages -verkkotunnus lisätään Firebase Authenticationin hyväksyttyihin verkkotunnuksiin (Authorized domains).</li>
+<li>Firestore Security Rules: käyttäjä pääsee lukemaan ja muokkaamaan vain omaa <code>users/{uid}</code> -polkuaan, kun <code>request.auth.uid</code> vastaa polun uid:tä.</li>
+<li>Kirjautumaton käyttäjä ja toinen kirjautunut käyttäjä eivät voi lukea tai muuttaa toisen tietoja.</li>
+<li>VIN-tunnisteita käsitellään henkilötietoina (tietosuojaseloste ja rekisteriseloste tarvitaan, KS. KO-03).</li>
+</ul>
+<div class="callout"><strong>Suositus (KE-05):</strong> Firebase App Check -suositus väärinkäytönsuojaksi; kirjataan planning/FIREBASE_AUTH_AND_DATA.md -dokumentaatioon ja huomioidaan Security Rules -testeissä.</div>
+</section>
+
+<section>
+<h2>4.8 Suorituskyky ja välimuistitus</h2>
+<ul>
+<li><strong>Staattinen lataus:</strong> JSON-tiedostot ja kuvat ladataan suoraan GitHub Pagesista; ei palvelinpäällisiä kyselyjä julkiselle sisällölle.</li>
+<li><strong>Paikallinen suodatus:</strong> haku ja suodatus tapahtuvat selaimessa valmiista JSON-indeksistä, mikä vähentää palvelinkutsuja.</li>
+<li><strong>Kuvien optimointi:</strong> osakuvat optimoidaan rakennusaikaisesti ennen julkaisua.</li>
+<li><strong>localStorage:</strong> käyttäjän aktiivinen ajoneuvo, viimeisimmät haut ja vertailulista tallennetaan staattisesti selaimeen ilman palvelin- tai AI-riippuvuuksia.</li>
+</ul>
+</section>
+
+<section>
+<h2>4.9 Virheenkäsittely ja kestävyys</h2>
+<ul>
+<li><strong>Kuva puuttuu:</strong> <code>image_status: missing</code> -tila; hakutulos pysyy käyttökelpoisena kaavionumeron ja osan sijainnin varassa.</li>
+<li><strong>Vahvistamaton tieto:</strong> <code>verification_status: unverified</code> -merkintä; tieto näytetään varoituksella, ei tosiasiana.</li>
+<li><strong>Verkkovirhe Firebaseen:</strong> kirjautumisvirhe ei estä julkisen sivuston käyttöä; virheilmoitus näytetään vain kirjautumistoiminnossa.</li>
+<li><strong>JSON-virhe:</strong> rakennusaikainen validointi estää virheellisten tietueiden julkaisun.</li>
+</ul>
+</section>
+
+<section>
+<h2>4.10 Kansiorakenne (tekninen toteutus)</h2>
+<pre>lates-carage/
+├── index.html                      # Etusivu ja yleishaku
+├── styles.css                      # Jaettu tyylitiedosto (BMW M Motorsport Dark 2.0)
+├── tavoite.html                    # Tavoite ja rajaus
+├── arkkitehtuuri.html              # Tämä tiedosto
+├── claude-code.html                # Claude Code -rakenne
+├── data.html                       # JSON-tietomallit
+├── todo.html                       # TODO-järjestelmä
+├── turvallisuus.html               # Turvallisuus ja vaiheet
+├── teema.html                      # Visuaalinen teema
+├── firebase.html                   # Firebase-konfiguraatio
+├── data/
+│   ├── vehicles/                   # Ajoneuvotietueet
+│   ├── ista/                       # ISTA+ 4.57.30 -oppaat ja toiminnot
+│   ├── fault-codes/                # Vikakoodit ja selitykset
+│   ├── parts/                      # Varaosatiedot (JSON)
+│   ├── f11-535i/                   # F11-mallikohtaiset tiedot
+│   ├── systems/                    # Järjestelmät ja ohjainlaitteet
+│   ├── diagrams/                   # Kaaviot ja räjäytyskuvat
+│   ├── repair-guides/              # Korjausohjeet
+│   └── content-index/              # Valmis hakutileiste JSON-muodossa
+├── public/
+│   └── images/
+│       └── parts/                  # Optimoidut osakuvat ja luonnokset
+├── scripts/
+│   ├── validate-data/              # JSON-validointi
+│   ├── build-search-index/         # Hakutileisteen rakentaminen
+│   └── source-checks/              # Lähdetarkistukset
+├── tests/
+│   ├── unit/                       # Yksikkötestit
+│   ├── integration/                # Integraatiotestit
+│   └── fixtures/                   # Testidata
+├── .claude/
+│   ├── settings.json               # Hook-konfiguraatio ja projektiasetukset
+│   ├── settings.local.json         # Paikalliset asetukset (.gitignored)
+│   ├── rules/                      # Deterministiset säännöt (ml. AI-kuvakielto)
+│   ├── agents/                     # Claude Coden agenttimäärittelyt
+│   ├── skills/                     # Toistettavat työohjeet
+│   ├── hooks/                      # Tarkistusskriptit (viittaus scripts/-kansioon)
+│   └── memory/                     # Projektiin kuratoitu muistipankki
+└── .gitignore                      # Sulkee pois planning/, sources/, .claude/settings.local.json
+</pre>
+</section>
+
+<section>
+<h2>4.11 Rajaukset ja oletukset</h2>
+<ul>
+<li><strong>Ei omaa backendiä:</strong> kaikki julkinen sisältö on staattista; Firebase vastaa vain käyttäjätiedoista.</li>
+<li><strong>Ei palvelinpuolen tekoälyä:</strong> julkaistussa sivustolla ei ole tekoälytoimintoja.</li>
+<li><strong>Ei suoria Claude Code -kutsujia:</strong> Claude Codea käytetään vain rakennusaikana sisällöntuotannossa.</li>
+<li><strong>Ei hintoja eikä saatavuutta:</strong> tämä on tietoopas, ei myyntijärjestelmä; hintoja, varastotilanteita eikä toimitusaikoja näytetä.</li>
+<li><strong>ISTA+ 4.57.30 -vain:</strong> kaikki diagnostiikkaohjeet koskevat yksinomaan tätä versiota.</li>
+<li><strong>AI-kuvakielto:</strong> kuvia ei generoida tekoälyllä; ainoastaan internetistä ladatut valokuvat tai piirretyt luonnokset, joilla on vahvistettu käyttöoikeus.</li>
+</ul>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · Tekninen arkkitehtuuri · Versio 3.0 · paikallinen ohje · ISTA+ 4.57.30 only</footer>
+</body>
+</html>

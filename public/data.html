@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Data ja työnkulku</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>10. JSON-tietomallit</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html" class="active">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<main>
+<section>
+<h2>10.1 Varaosatietueen rakenne (korjattu)</h2>
+<div class="info"><strong>ID-sääntö (MA-05):</strong> id muodostuu etuliitteestä <code>BMW-PART-</code> ja kuusinumeroisesta juoksevasta numerosta (BMW-PART-000001…); uudet tietueet saavat seuraavan vapaan numeron. Kuvatiedoston nimi: <code>&lt;id&gt;.jpg</code> lähdekansion mukaan.</div>
+<div class="info"><strong>Kuvapolku (KO-01):</strong> <code>local_path</code> osoittaa julkaistun sivuston sisäiseen suhteelliseen polkuun (esim. <code>images/parts/BMW-PART-000001.jpg</code>) siten, että polku toimii GitHub Pages -base path -asetuksella.</div>
+<pre>{
+  "id": "BMW-PART-000001",
+  "part_name_fi": "Esimerkkiosan nimi",
+  "part_name_original": "Original part name",
+  "category": "engine.cooling",
+  "oem_part_number": null,
+  "previous_part_numbers": [],
+  "superseded_by": [],
+  "image_status": "missing",
+  "vehicle_fitment": [
+    {
+      "make": "BMW",
+      "series": "F11",
+      "model": "535i Touring",
+      "engine": null,
+      "production_from": null,
+      "production_to": null,
+      "market": null,
+      "options": [],
+      "vin_constraints": [],
+      "fitment_status": "unverified"
+    }
+  ],
+  "location_description_fi": "",
+  "related_fault_codes": [],
+  "related_repair_guides": [],
+  "image": {
+    "local_path": "images/parts/BMW-PART-000001.jpg",
+    "image_type": "photo",
+    "source_url": "",
+    "downloaded_at": null,
+    "ai_generated": false
+  },
+  "sources": [
+    {
+      "name": "",
+      "url": "",
+      "source_type": "official",
+      "supports": ["part_number", "fitment", "image"],
+      "checked_at": null
+    }
+  ],
+  "verification_status": "unverified",
+  "review_required": true,
+  "last_verified": null
+}</pre>
+<p>Kentän <code>ai_generated</code> on oltava aina <code>false</code>, ja <code>local_path</code> osoittaa rakennusaikana internetistä ladattuun kuvaan (<code>photo</code> tai <code>drawing</code>). Tyhjä tai <code>null</code> OEM-numero on parempi kuin arvattu numero. Skeemaan DATA_SCHEMA.md: image_type ∈ {photo, drawing}, source_type ∈ {official, catalog, retailer, technical}, image_status ∈ {has_image, missing}.</p>
+<h2>10.2 Tietokokonaisuudet (korjattu KE-02)</h2>
+<ul>
+<li><code>vehicles/</code>: merkit, mallisarjat, mallit, variantit, valmistusajankohdat ja VIN-rajoitukset.</li>
+<li><code>ista/</code>: oppaat, toiminnot, diagnostiikkaproseduurit, ohjainlaitteet ja version mukainen ajoneuvotuki.</li>
+<li><code>fault-codes/</code>: vikakoodit, koodityypit, järjestelmät, ohjainlaitteet ja lähteet.</li>
+<li><code>parts/</code>: osat, kategoriat, OEM-numerot, korvaavat numerot, soveltuvuudet, ladatut kuvat ja lähteet.</li>
+<li><code>f11-535i/</code>: ajoneuvon tiedot, järjestelmät, yleiset viat, korjausohjeet ja osalinkitykset.</li>
+<li><code>systems/</code>: järjestelmät ja ohjainlaitteet sivuston osioon "Järjestelmät ja ohjainlaitteet".</li>
+<li><code>diagrams/</code>: kaaviot sivuston osioon "Kaaviot ja osat".</li>
+<li><code>repair-guides/</code>: korjausohjeet, joihin <code>related_repair_guides</code> viittaa.</li>
+<li><code>content-index/</code>: hakuindeksi.</li>
+</ul>
+<h2>10.3 Varaosanumeron ja kuvan keräysprosessi</h2>
+<ol>
+<li>Parts Researcher etsii verkosta osan tiedot, ehdokasnumeron, lähteet sekä aidon valokuvan tai piirretyn luonnoksen.</li>
+<li>Kuvat ja raakalähdemateriaalit ladataan paikallisesti sources/-kansioon (gitignored). AI-kuvia ei saa tuottaa.</li>
+<li>Vehicle Fitment -tarkistus selvittää soveltuvuuden.</li>
+<li>Technical Researcher arvioi lähteiden luotettavuuden ja ristiriidat.</li>
+<li>Kuva kopioidaan ja optimoidaan julkiseen public/images/parts/-kansioon.</li>
+<li>QA tarkistaa, ettei numeroa tai sopivuutta ole päätelty ilman näyttöä ja että kuva on ladattu verkosta (tai image_status on missing).</li>
+<li>Hyväksytty tietue tallennetaan JSONiin ja staattinen hakuindeksi rakennetaan uudelleen.</li>
+</ol>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · Data ja työnkulku · Versio 3.0 · paikallinen ohje</footer>
+</body>
+</html>

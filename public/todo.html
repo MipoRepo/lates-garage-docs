@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – TODO-järjestelmä</title><link rel="stylesheet" href="styles.css"/>
+<style>
+.lc-item { margin-bottom: 4px; }
+.lc-item summary { cursor: pointer; font-weight: bold; padding: 6px 0; }
+.lc-detail { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.lc-detail ul { margin: 4px 0; }
+.status.completed { color: #4ade80; }
+.status.not_started { color: #9ca3af; }
+.status.blocked { color: #f87171; }
+</style>
+</head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>11. Työnkulku ja TODO-järjestelmä</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html" class="active">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<main>
+<section>
+<h2>11.1 Varaosanumeron ja kuvan keräysprosessi</h2>
+<ol>
+<li>Parts Researcher etsii verkosta osan tiedot, ehdokasnumeron, lähteet sekä aidon valokuvan tai piirretyn luonnoksen.</li>
+<li>Kuvat ja raakalähdemateriaalit ladataan paikallisesti sources/-kansioon (gitignored). AI-kuvia ei saa tuottaa.</li>
+<li>Vehicle Fitment -tarkistus selvittää soveltuvuuden.</li>
+<li>Technical Researcher arvioi lähteiden luotettavuuden ja ristiriidat.</li>
+<li>Kuva kopioidaan ja optimoidaan julkiseen public/images/parts/-kansioon.</li>
+<li>QA tarkistaa, ettei numeroa tai sopivuutta ole päätelty ilman näyttöä ja että kuva on ladattu verkosta (tai image_status on missing).</li>
+<li>Hyväksytty tietue tallennetaan JSONiin ja staattinen hakuindeksi rakennetaan uudelleen.</li>
+</ol>
+<div class="info"><strong>Toteutuksen vaiheet:</strong> arkkitehtuuri → tietomallit → sivuston runko → ISTA+ 4.57.30 -opas → vikakoodit → varaosat → F11 535i → käyttäjähallinta (Firebase) → julkaisu. Näkyy yksityiskohtaisesti välilehdellä "Turvallisuus ja vaiheet".</div>
+<h2>11.2 TODO-tehtävän rakenne (planning/todo.json)</h2>
+<pre>{
+  "id": "LC-099",
+  "title": "BMW OEM -varaosahaku ja kuvien lataus",
+  "description": "Staattinen nimihaku, aihealueittainen selaus, OEM-numeron lähdevarmistus ja aitojen osakuvien/luonnosten lataus internetistä.",
+  "priority": "high",
+  "status": "not_started",
+  "dependencies": ["LC-007", "LC-011"],
+  "owner_agent": "parts-researcher",
+  "acceptance_criteria": [
+    "Haku toimii selaimessa staattisella indeksillä osan nimellä",
+    "Käyttäjä voi selata aihealueita",
+    "Jokaisella osalla on kuvakenttä: joko internetistä ladattu valokuva tai piirretty luonnos, tai selkeä tila image_status: missing",
+    "Kuvia ei ole tehty tekoälyllä",
+    "OEM-numeroa ei näytetä vahvistettuna ilman lähdettä"
+  ],
+  "next_prompt": "Toteuta varaosahaun tietomalli, kuvien latauskäytäntö ja testit..."
+}</pre>
+<div class="info"><strong>Tunnisteiden huomautus (MA-02):</strong> Esimerkki on numeroitu LC-099, jotta se ei törmää oikeisiin tehtäviin LC-001–LC-024. Tunnisteita käytetään aukotonta numerointia noudattaen.</div>
+<h3>Tilat</h3>
+<p>Jokaisella tehtävällä on tila: <code>not_started</code>, <code>in_progress</code>, <code>review</code>, <code>completed</code> tai <code>blocked</code>. Claude päivittää planning/TODO.md:n ja planning/todo.json:n rakennustyön edetessä.</p>
+<h2>11.3 Alustava teht&auml;v&auml;lista</h2>
+<p><strong>Huom:</strong> Klikkaa teht&auml;v&auml;n ID:t&auml; (esim. <code>LC-001</code>) tai sen kuvausta avataksesi tarkemman erittelyn tehdyst&auml; toimenpiteest&auml;.</p>
+<div class="todo-list">
+<details class="lc-item">
+<summary>LC-001 &mdash; Arkkitehtuuri, .gitignore ja teknologiavalinta</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> &mdash;</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Luotu CLAUDE.md — Claude Coden rakennusaikaiset toimintaohjeet (tarkoitus, projekti ja repositorio, kansiorakenne, säännöt, hook-konfiguraatio, agentit, skillit, muistipankki, kehityskulku, git ja julkaisu)</li>
+<li>Luotu .claude/settings.json — hook-konfiguraatio (PreToolUse → validate-json.sh, PostToolUse → check-content-links.sh)</li>
+<li>Luotu .claude/rules/ — 7 determinististä sääntöä: technical-safety, source-validation, copyright-and-licensing, json-data-quality, part-number-verification, downloaded-images-only, finnish-content</li>
+<li>Luotu .claude/agents/ — 8 agenttimäärittelyä: bmw-ista-specialist, bmw-diagnostics-specialist, bmw-mechanic, parts-researcher, technical-researcher, technical-writer-fi, web-architect, quality-assurance</li>
+<li>Luotu .claude/skills/ — 9 skill-tiedostoa: bmw-ista-guide, bmw-fault-code-research, bmw-oem-parts-search, bmw-vehicle-fitment-check, bmw-f11-535i, repair-guide-authoring, source-verification, json-content-maintenance, finnish-technical-writing</li>
+<li>Luotu .claude/memory/ — MEMORY.md ja 8 muistipankkitiedostoa (project-context, architecture-decisions, vehicle-facts, ista-coverage, verified-fault-codes, verified-part-numbers, source-register, open-questions)</li>
+<li>Luotu planning/ tiedostot: PROJECT_PLAN.md, ARCHITECTURE.md, DATA_SCHEMA.md, SOURCES.md, todo.json, CHANGELOG.md</li>
+<li>Päivitetty planning/TODO.md — LC-001–LC-006 merkitty completed</li>
+<li>Päivitetty planning/todo.json — tilat ja tiedot päivitetty</li>
+<li>Päivitetty todo.html — task-taulukko vastaa TODO.md:n tilaa</li>
+<li>Luotu kansiorakenne .gitkeep-pinoilla: data/, src/, scripts/, tests/, public/</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-002 &mdash; CLAUDE.md ja rakennusaikaiset ohjeet</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> LC-001</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Luotu CLAUDE.md root-tasolle</li>
+<li>Kirjoitettu osiot: 1 Tarkoitus, 2 Projekti ja repositorio, 3 Kansiorakenne, 4 Säännöt, 5 Hook-konfiguraatio, 6 Agentit, 7 Skillit, 8 Muistipankki, 9 Kehitystyön kulku, 10 Git ja julkaisu</li>
+<li>Viitteet claude-code.html osioihin 5.3–5.6 lisätty</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-003 &mdash; Agenttien määrittelyt</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> LC-002</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Luotu 8 agenttimäärittelyä kansioon .claude/agents/</li>
+<li>bmw-ista-specialist.md — ISTA+ 4.57.30 -asiantuntija (vain versio 4.57.30, ei ISTA/P)</li>
+<li>bmw-diagnostics-specialist.md — vikakoodien tulkinta, ohjainlaitteet, diagnostiikkapolut</li>
+<li>bmw-mechanic.md — korjausvaiheet, työkalut, turvallisuus, lopputarkistukset</li>
+<li>parts-researcher.md — varaosahaku, OEM-numerot, soveltuvuus, kuvien lataus</li>
+<li>technical-researcher.md — lähteiden etsintä ja lataus, ristiriitojen selvitys</li>
+<li>technical-writer-fi.md — suomenkielinen teksti, termistö, käännökset</li>
+<li>web-architect.md — staattisen sivuston arkkitehtuuri, komponentit, JSON-mallit</li>
+<li>quality-assurance.md — testit, JSON-validointi, linkit, kuvien tarkistus, ei AI-ominaisuuksia</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-004 &mdash; Skillien määrittelyt</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> LC-002</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Luotu 9 skill-tiedostoa kansioon .claude/skills/, kummallakin omalla SKILL.md-tiedostolla (Kuvaus, Vaatimukset, Menettely):</li>
+<li>bmw-ista-guide/SKILL.md — ISTA+ 4.57.30 -toiminnon tutkiminen ja lähteiden tallennus</li>
+<li>bmw-fault-code-research/SKILL.md — vikakoodien tyypin tunnistus ja diagnoosipolku</li>
+<li>bmw-oem-parts-search/SKILL.md — osanimen normalisointi, OEM-numeron etsiminen, kuvien lataus</li>
+<li>bmw-vehicle-fitment-check/SKILL.md — VIN-, tuotantoajankohta-, moottori- ja varustelurajoitteiden tarkistus</li>
+<li>bmw-f11-535i/SKILL.md — F11 535i:n teknisten tietojen ja varianttien varmistus</li>
+<li>repair-guide-authoring/SKILL.md — korjausohjeen vakiorakenne, turvallisuus, työkalut, työvaiheet</li>
+<li>source-verification/SKILL.md — lähteen alkuperän, päivämäärän ja soveltuvuuden tarkistus</li>
+<li>json-content-maintenance/SKILL.md — tietueiden luonti, ID:t, viittaukset, validointi, changelog</li>
+<li>finnish-technical-writing/SKILL.md — termien yhdenmukaisuus, selkokielinen tekninen ilmaisu</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-005 &mdash; Rules- ja settings-rakenne</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Keskitaso</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> LC-003</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Luotu .claude/settings.json — hook-konfiguraatio ja projektiasetukset</li>
+<li>Luotu .claude/hooks/validate-json.sh — JSON-tiedostojen validointi (PreToolUse)</li>
+<li>Luotu .claude/hooks/check-content-links.sh — HTML-linkkien tarkistus (PostToolUse)</li>
+<li>Luotu .claude/rules/ — 7 determinististä sääntöä: technical-safety, source-validation, copyright-and-licensing, json-data-quality, part-number-verification, downloaded-images-only, finnish-content</li>
+<li>Vahvistettu että .gitignore kattaa planning/, sources/, HTML-tiedostot ja .claude/settings.local.json</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-006 &mdash; Projektin muistipankki</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> LC-005</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Luotu .claude/memory/MEMORY.md — muistipankin hakemisto</li>
+<li>Luotu project-context.md — projektin tarkoitus, staattisuuden rajaus, nykyinen vaihe ja päätökset</li>
+<li>Luotu architecture-decisions.md — tekniset päätökset, perustelut, päivämäärät ja vaihtoehdot</li>
+<li>Luotu vehicle-facts.md — vahvistetut ajoneuvotiedot ja varianttierot</li>
+<li>Luotu ista-coverage.md — ISTA+ 4.57.30 -version ja ajoneuvojen dokumentoitu tuki</li>
+<li>Luotu verified-fault-codes.md — vahvistetut vikakoodit ja tietokannan kattavuus</li>
+<li>Luotu verified-part-numbers.md — vahvistetut OEM-numerot, soveltuvuudet, korvaavat numerot ja kuvien tila</li>
+<li>Luotu source-register.md — lähteiden luotettavuus, käyttöehdot ja viittaukset sources/-kansioon</li>
+<li>Luotu open-questions.md — avoimet kysymykset, epävarmat tiedot ja puuttuvat osakuvat</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-007 &mdash; JSON-skeemat ja validointi</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-008 &mdash; Etusivu ja navigaatio (staattinen sivusto)</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-007</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-009 &mdash; ISTA+ 4.57.30 -yleisopas</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-008</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-010 &mdash; BMW-vikakooditietokanta ja staattinen haku</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-007</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-011 &mdash; Lähderekisteri ja lähteiden lataus sources/-kansioon</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-012 &mdash; Varaosien JSON-tietomalli kuvakenttineen</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-007</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-013 &mdash; Varaosahaku nimellä ja aihealueilla</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-012</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-014 &mdash; OEM-numeroiden verkkotutkimuksen työnkulku</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-012</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-015 &mdash; Ajoneuvosopivuuden tarkistus</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-014</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-016 &mdash; F11 535i -mallikohtainen tietokanta</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-015</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-017 &mdash; F11:n viat ja korjausohjeet</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-016</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-018 &mdash; Osakaavioiden, valokuvien ja luonnosten lataus internetistä</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-012</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-019 &mdash; Testaus, tietoturva ja staattisen sivuston julkaisu</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-018</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-020 &mdash; Firebase-projekti, GitHub Pages -julkaisu ja verkkosovelluksen konfigurointi</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-019</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-021 &mdash; Firebase Authentication: rekisteröinti, kirjautuminen ja salasanan palautus</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-020</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-022 &mdash; Firestore: käyttäjän ajoneuvot, suosikit ja muistiinpanot</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-021</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-023 &mdash; (poistettu käytöstä – ks. Korjausraportti MA-02)</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> -</p>
+<p><strong>Tila:</strong> <span class="status removed">removed</span></p>
+<p><strong>Riippuvuudet:</strong> &mdash;</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Poistettu käytöstä (Korjausraportti MA-02). Vapaa tunniste, esimerkiksi LC-999 esimerkkitarkoituksiin.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-024 &mdash; Firestore Security Rules, emulaattoritestit ja käyttöoikeustestaus</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-022</p>
+<p><strong>Toimenpiteet:</strong></p>
+<ul>
+<li>Ei vielä aloitettu.</li>
+</ul>
+</div>
+</details>
+</div>
+<p class="small">Alkuper&auml;isess&auml; suunnitelmassa teht&auml;v&auml;lista hypp&auml;si LC-022:sta LC-024:&auml;&auml;n (aukko LC-023). Aukko on merkitty taulukkoon ja esimerkiss&auml; k&auml;ytet&auml;&auml;n vapaata tunnistetta LC-099.</p>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · TODO-järjestelmä · Versio 3.0 · paikallinen ohje</footer>
+</body>
+</html>

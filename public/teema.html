@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – BMW M Motorsport Dark 2.0 -teema</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>15. BMW M Motorsport – Web Theme Guidelines</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html" class="active">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<main>
+<section>
+<h3>15.1 Visuaalinen identiteetti</h3>
+<ul>
+<li>Tumma, tekninen, urheilullinen mutta hillitty.</li>
+<li>Moderni ja laadukas, yhtenäinen kaikissa näkymissä.</li>
+<li>Motorsport-värit ja geometriset yksityiskohdot korostavat otsakkeita, eivät kilpaile sisällön kanssa.</li>
+</ul>
+<h3>15.2 Väripaletti</h3>
+<div class="swatches"><div class="swatch"><i style="background:#0B0D10"></i>Deep Black <code>#0B0D10</code></div><div class="swatch"><i style="background:#14171C"></i>Carbon Black <code>#14171C</code></div><div class="swatch"><i style="background:#1C2128"></i>Graphite <code>#1C2128</code></div><div class="swatch"><i style="background:#262D36"></i>Steel Gray <code>#262D36</code></div><div class="swatch"><i style="background:#6CC4E8"></i>M Light Blue <code>#6CC4E8</code></div><div class="swatch"><i style="background:#165AA7"></i>M Dark Blue <code>#165AA7</code></div><div class="swatch"><i style="background:#E32636"></i>M Red <code>#E32636</code></div></div>
+<p><strong>Lisävärit:</strong> reunaviiva <code>#343C46</code>, pääteksti <code>#F5F7FA</code>, toissijainen teksti <code>#A9B3BF</code>, himmeä teksti <code>#788390</code>. Tilavärit: onnistuminen <code>#31B77A</code>, varoitus <code>#F3B544</code>, virhe <code>#EF5350</code>, informaatio <code>#6CC4E8</code>.</p>
+<h3>15.3 Sivuston tunnus ja otsake</h3>
+<p><strong>Late's Garage</strong> esitetään vahvalla, hieman tiivistetyllä vaalealla typografialla. Yläpalkki on Carbon Black, 64–72 px korkea työpöydällä, ja sen alareunassa on hienovarainen erotinviiva.</p>
+<h3>15.4 Motorsport-grafiikka</h3>
+<ul>
+<li>Väriraitojen järjestys: vaaleansininen, tummansininen, punainen. Raidat voivat olla vinot.</li>
+<li>Ohuet diagonaalit ja kulmikkaat yksityiskohdat sopivat otsakealueille.</li>
+<li>Hiilikuitutekstuuria käytetään vain hillitysti koristeellisissa pinnoissa.</li>
+<li>Tekniset sisältöpaneelit pysyvät tasavärisinä. Metallinen vaikutelma tehdään hienovaraisilla rajoilla ja sävyeroilla.</li>
+</ul>
+<h3>15.5 Typografia</h3>
+<p>Ensisijainen fontti <strong>Inter</strong>, tekniselle datalle <strong>JetBrains Mono</strong>. Fonttikoot: H1 30 px / 700, H2 24 px / 600, H3 19 px / 600, H4 16 px / 600, leipäteksti 16 px / 400, navigaatio 14 px / 500, tekninen tieto 14 px / 400, kuvateksti 13 px / 400. Otsikot ovat selkeitä ja voimakkaita ilman koristeellisia tekstiefektejä.</p>
+<h3>15.6 Sommittelu ja navigaatio</h3>
+<ul>
+<li>Kolme pääaluetta: yläpalkki, navigaatio ja sisältö.</li>
+<li>Työpöydän sivunavigaatio 240–260 px; Carbon Black -tausta, outline-kuvakkeet ja vaaleansininen aktiivinen korostus.</li>
+<li>Sisältöalueen marginaalit: desktop 24–32 px, tablet 20–24 px, mobile 16 px.</li>
+<li>Tekstipainotteinen sisältö noin 800–900 px; taulukot ja kuvat voivat käyttää leveämpää tilaa.</li>
+</ul>
+<h3>15.7 Kortit ja paneelit</h3>
+<p>Graphite-tausta <code>#1C2128</code>, reunaviiva <code>#343C46</code>, 6 px kulmapyöristys, 20–24 px sisämarginaali ja maltillinen varjo. Hover kirkastaa rajaa tai pintaa kevyesti. Motorsport-raita lisätään vain valittuihin kortteihin. Suori suoria, teknisiä linjoja.</p>
+<h3>15.8 Painikkeet</h3>
+<ul>
+<li><strong>Primary:</strong> vaaleansininen <code>#6CC4E8</code>, tumma teksti <code>#0B0D10</code>.</li>
+<li><strong>Secondary:</strong> <code>#262D36</code>, valkoinen teksti ja <code>#343C46</code>-reuna.</li>
+<li><strong>Danger:</strong> tumma pohja ja punainen korostus.</li>
+<li>Kaikissa 6 px kulmapyöristys, selkeä hover- ja focus-tila, ei hehkuefektejä.</li>
+</ul>
+<h3>15.9 Hakukentät ja lomakkeet</h3>
+<p>Tausta <code>#14171C</code>, reuna <code>#343C46</code>, teksti <code>#F5F7FA</code>, placeholder <code>#A9B3BF</code>, kulmat 6 px. Focus vaaleansininen. Suuri hakukenttä 48–56 px korkea.</p>
+<h3>15.10 Taulukot</h3>
+<p>Tumma tausta, hieman vaaleampi otsakerivi, hienovaraiset rivierottimet, riittävä rivikorkeus ja maltillinen hover. Otsikot Interillä, tekniset tunnisteet JetBrains Monolla. Vältä voimakkaita ruudukkoviivoja.</p>
+<h3>15.11 Teknisten kuvien esitystapa</h3>
+<p>Tumma ulkokehys, hillitty reunaviiva ja selkeä kuvateksti. Käytä tarvittaessa vaaleaa sisäpintaa tummien piirrosten luettavuuden parantamiseksi. Säilytä mittasuhteet, älä leikkaa olennaisia yksityiskohtia, ja esitä suurennettu kuva selkeästi.</p>
+<h3>15.12 Ikonografia</h3>
+<p>Yhtenäinen outline-tyyli, esimerkiksi Lucide Icons. Navigaatio 18–20 px, painikkeet 16–18 px, kortit 24–28 px. Normaali ikoni Silver Gray, aktiivinen M Light Blue, varoitus Amber ja virhe Red.</p>
+<h3>15.13 Ilmoitukset</h3>
+<p>Information sininen, Success vihreä, Warning keltainen ja Error punainen. Tumma tausta, 6 px kulmat, vasemman reunan värikorostus, otsikko ja kuvake. Merkitys ei perustu vain väriin.</p>
+<h3>15.14 Animaatiot</h3>
+<p>Hover 150 ms, painikkeet 150–200 ms ja paneelit 200–250 ms. Vältä vilkkuvia raitoja, jatkuvasti liikkuvia taustoja, voimakkaita zoomauksia ja parallaksia. Huomioi reduced-motion-asetus.</p>
+<h3>15.15 Responsiivisuus</h3>
+<p>Desktop: sivunavigaatio ja monisarakkeiset kortit. Tablet: mukautuva korttiruudukko ja pienennettävä navigaatio. Mobile: kompakti otsake, avattava navigaatio, yksi sisältösarake ja hallittu taulukoiden vaakavieritys.</p>
+<h3>15.16 Saavutettavuus</h3>
+<p>Tavoite WCAG 2.2 AA: riittävä kontrasti, selkeät focus-tilat, luettavat fonttikoot, riittävät kosketuskohteet ja tekstillä tai kuvakkeilla täydennetyt tilavärit.</p>
+<h3>15.17 Design tokens ja yhtenäisyys</h3>
+<p>Keskitä värit, typografia, välit, reunat, varjot, animaatiot ja breakpointit. Kaikki sivut käyttävät samaa painike-, kortti- ja navigaatiotyyliä. Sivukohtaisia poikkeuksia vältetään.</p>
+<h3>15.18 Visuaaliset rajoitukset</h3>
+<p>Älä käytä neonvärejä, voimakkaita hehkuja, suuria punaisia pintoja, raskaita hiilikuitutekstuureja, metalligradientteja, erittäin pyöreitä kortteja, koristefontteja tai turhia animaatioita. Suosi grafiittipintoja, tarkkoja geometrisia linjoja ja hillittyjä Motorsport-korostuksia.</p>
+<h3>15.19 Lopullinen tavoite</h3>
+<p><strong>Motorsport näkyy identiteetissä. Tekninen tarkkuus hallitsee käyttöliittymää.</strong> Lopputulos on tumma, selkeä ja moderni tekninen työympäristö, jossa urheilulliset yksityiskohdat eivät häiritse varsinaista käyttöä.</p>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · BMW M Motorsport Dark 2.0 -teema · Versio 3.0 · paikallinen ohje</footer>
+</body>
+</html>

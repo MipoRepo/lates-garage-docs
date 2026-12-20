@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Sisältölähteet</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>Sisältölähteet</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html" class="active">Sisältölähteet</a></nav>
+<main>
+<section>
+<h2>1. ISTA+ 4.57.30 -opas</h2>
+<p>ISTA+ 4.57.30 -oppaan ja ajoneuvotuen lähdeaineistot:</p>
+<ul>
+<li><code>pdf/ista-4.57.30-opas.pdf</code> — ISTA+ 4.57.30 -oppaan paikallinen kopio, versiotarkistus ja kuvakaappaukset.</li>
+<li><code>linkit/ista-versiotarkistus.json</code> — ISTA+ 4.57.30 -versiotarkistuslinkit.</li>
+<li><code>tekstit/vesipumppu-kuvaus.txt</code> — Varaosan kuvaus ja korjausohjeet.</li>
+</ul>
+<div class="info"><strong>Huom:</strong> Kuvakaappaukset ja ohjeet koskevat vain versiota 4.57.30. Jos versiotarkkaa tietoa ei löydy, merkitään: <strong>Ei vahvistettu ISTA+ 4.57.30 -versiossa</strong>.</div>
+</section>
+<section>
+<h2>2. BMW-vikakoodit</h2>
+<p>BMW-vikakooditietokannan ja diagnoosien lähdeaineistot:</p>
+<ul>
+<li><code>linkit/vikakoodit.json</code> — Vikakoodit (DTC), koodityypit, ohjainlaitteet, selitykset ja korjauslinkit.</li>
+<li><code>tekstit/vesipumppu-kuvaus.txt</code> — Yleinen esimerkki vikakoodin diagnoosista (vesipumppu).</li>
+</ul>
+<div class="info"><strong>Huom:</strong> Kaikki diagnostiikkaohjeet koskevat yksinomaan BMW ISTA+ -ohjelmiston versiota <strong>4.57.30</strong>. ISTA/P ei kuulu projektiin.</div>
+</section>
+<section>
+<h3>3. Varaosahaku</h3>
+<p>Varaosahakua ja varaosien lähdeaineistot:</p>
+<ul>
+<li><code>kuvat/pumpun-rakenne.jpg</code> — Varaosan valokuva tai piirros (vesipumppu).</li>
+<li><code>tekstit/vesipumppu-kuvaus.txt</code> — Vesipumpon kuvaus ja korjausohjeet.</li>
+<li><code>linkit/bmw-varosaluettelo.json</code> — Varaosaluettelon linkit (ETK-tyylinen rakenne, normitus, supersession-ketjut).</li>
+</ul>
+<div class="info"><strong>Huom:</strong> Varaosahaku koskee vain version 4.57.30 -tietoja. Kuvatilat merkitään <code>image_status: missing</code>, jos laillista kuvaa ei löydy.</div>
+</section>
+<section>
+<h3>4. Järjestelmät ja ohjainlaitteet</h3>
+<p>Järjestelmien rakenne, ohjainlaitteet ja anturit -kokoelma:</p>
+<ul>
+<li><code>tekstit/jarjestelmien-kuvaukset.txt</code> — Järjestelmien rakennekuvaukset, ohjainlaitteet ja anturikuvaukset.</li>
+<li><code>linkit/jarjestelmien-rakenne.json</code> — Järjestelmien rakenne- ja toimintakuvaukset.</li>
+</ul>
+<div class="info"><strong>Huom:</strong> Kuvaukset perustuvat ISTA+ 4.57.30 -järjestelmäkuvaukseen.</div>
+</section>
+<section>
+<h2>5. BMW F11 535i N55 -opas</h2>
+<p>Laajennettu F11 535i -oppaan ja auton ongelmaiden lähdeaineistot:</p>
+<ul>
+<li><code>pdf/f11-535i-opas.pdf</code> — BMW F11 535i Touring -opas.</li>
+<li><code>tekstit/f11-viat-kuvaus.txt</code> — Yleiset viat ja diagnoosit BMW F11:ssä.</li>
+<li><code>linkit/youTube-ohjeet.json</code> — YouTube-korjausohjevideot (esim. vesipumppu, VANOS, CCV).</li>
+</ul>
+<div class="info"><strong>Huom:</strong> Suunnitelmassa on maininta: <strong>N55 jos vahvistuu</strong>. Moottoritietoa vahvistetaan erillisin lähteinä ennen sisällöntuotantoa.</div>
+</section>
+<section>
+<h2>6. Kaaviot ja osat</h2>
+<p>Osien sijainnit ja purkukuvat (ETK-tyyliset kaavat, esim. "Pos. 01"):</p>
+<ul>
+<li><code>kuvat/n55-moottorirakenne.jpg</code> — Moottorin rakennekaavio (N55).</li>
+<li><code>linkit/purku-kuvaukset.json</code> — Purkukuvauksen linkit ja sijainnit.</li>
+</ul>
+</section>
+<section>
+<h2>7. Korjausohjeet</h2>
+<p>Korjaus- ja testisuunnitelmien lähdeaineistot:</p>
+<ul>
+<li><code>tekstit/testit-kuvaus.txt</code> — Vaihe-ohjeet, kaaviot ja mittausarvot.</li>
+<li><code>linkit/testit.json</code> — Testi- ja korjausohjeiden tietosisältö.</li>
+</ul>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · Sisältölähteet · Versio 3.0 · paikallinen ohje · ISTA+ 4.57.30 only</footer>
+</body>
+</html>

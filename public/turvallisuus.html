@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Late's Garage – Turvallisuus ja vaiheet</title><link rel="stylesheet" href="styles.css"/></head>
+<body>
+<!-- Kirjautumistarkistus MVP-taso -->
+<script>
+if (!localStorage.getItem('loggedIn')) {
+  document.body.innerHTML = '<div style="padding:20px; text-align:center; color:var(--muted);"><h3>Kirjaudu sisään jatkaaksesi</h3><p>Käytä tunnukset: <strong>bmw</strong> / <strong>demo</strong>. <a href="index.html">Kirjaudu sisään index-sivulta</a></p></div>';
+} else {
+  document.querySelector('.tabs').style.display='block';
+}
+</script>
+<header style="display:flex;align-items:flex-start;gap:24px;position:fixed;left:0;right:0;top:0;z-index:45;background:linear-gradient(125deg,#14171C,#0B0D10);border-bottom:1px solid var(--line);padding:44px clamp(20px,5vw,72px) 28px;">
+<img src="images/logo3.png" alt="Late's Garage -logo" style="max-width:200px;width:auto;object-fit:cover;flex-shrink:0;padding:0;border-radius:12px;"/>
+<div>
+<div class="tag">Projektin määrittely · versio 3.0 · paikallinen ohje</div>
+<h1>12. Turvallisuus, laatu ja rajaukset</h1>
+</div>
+</header>
+<nav class="tabs" aria-label="Päävälilehdet"><a href="index.html">Etusivu</a><a href="tavoite.html">Tavoite ja rajaus</a><a href="arkkitehtuuri.html">Arkkitehtuuri</a><a href="claude-code.html">Claude Code</a><a href="data.html">Data</a><a href="todo.html">TODO</a><a href="turvallisuus.html" class="active">Turvallisuus ja vaiheet</a><a href="teema.html">Teema</a><a href="firebase.html">Firebase</a><a href="sisalto-lahteet.html">Sisältölähteet</a></nav>
+<main>
+<section>
+<h2>12.1 Julkiset ja yksityiset tiedot</h2>
+<ul>
+<li>Julkaistulla sivustolla ei saa olla tekoälytoimintoja, salasanoja, palvelutilien yksityisiä avaimia tai muita salaisuuksia. Firebase-verkkosovelluksen julkinen konfiguraatio voidaan sisällyttää frontend-koodiin.</li>
+<li><code>sources/</code> ja <code>planning/</code> -kansiot pidetään aina <code>.gitignore</code>-tiedostossa.</li>
+<li>Varaosien kuvat haetaan ja ladataan internetistä (valokuva tai piirretty luonnos) – tekoälyllä generoituja kuvia ei sallita (aiheittaista, vain lähdevarmistettu).</li>
+<li>Älä kierrä verkkopalveluiden käyttöehtoja tai pääsynhallintaa.</li>
+<li>Älä keksi vikakoodeja, osanumeroita, momentteja, nesteitä tai mittausarvoja.</li>
+<li>Korjausohjeissa huomioidaan sähkö-, polttoaine-, nosto-, paine- ja jarrujärjestelmien turvallisuus.</li>
+</ul>
+<div class="info"><strong>Tietosuojaseloste (KO-03):</strong> Koska käyttäjätilat (sähköposti+salasana), henkilökohtaiset muistiinpanot ja VIN-tunnisteet tallennetaan Firebaseon (tarkista Firebase-sivulta), sivustolle on laadittava tietosuojaseloste ja rekisteriseloste (mitä tallennetaan, mihin tarkoitukseen, säilytysaika, käyttäjän oikeudet ja poistaminen). Yhdistä seloste linkitetään sivuston alatunnisteeseen.</div>
+</section>
+<section>
+<h2>13. Toteutusvaiheet (korjattu KO-02)</h2>
+<ol>
+<li><strong>Suunnittelu:</strong> vahvista staattisen sivuston teknologiat, <code>.gitignore</code>-säännöt, tietomallit ja Claude Code -rakenne.</li>
+<li><strong>Projektiperusta:</strong> luo CLAUDE.md, rules (ml. AI-kuvakielto), agents, skills, settings, <code>sources/</code>, <code>planning/</code> ja testit.</li>
+<li><strong>Sivuston runko:</strong> etusivu, navigaatio, sivupohjat ja responsiivinen ulkoasu.</li>
+<li><strong>ISTA+ 4.57.30 -opas:</strong> yleisopas ja versionmukainen ajoneuvotuki.</li>
+<li><strong>Vikakoodit:</strong> tietomalli, lähteet, staattinen haku ja korjauslinkit.</li>
+<li><strong>Varaosat:</strong> nimihaku, aihealueet, OEM-numeroiden tutkimus sekä valokuvien/luonnosten lataus internetistä.</li>
+<li><strong>F11 535i:</strong> varianttien varmistus, järjestelmät, viat ja korjausohjeet.</li>
+<li><strong>Käyttäjähallinta:</strong> Firebase-projekti (Authentication + Firestore + Security Rules + Emulator-testit).</li>
+<li><strong>Laadunvarmistus:</strong> testit, lähteiden ja kuvien tarkistus sekä julkaisuputki (build → testit → GitHub Pages -julkaisu).</li>
+</ol>
+<div class="info"><strong>Vaiheiden suunnitus (KO-02):</strong> Firebase-työ (LC-020–024) ja julkaisuputki on osio <code>firebase.html</code>- ja <code>turvallisuus.html</code>-välilehtien sisällä.</div>
+</section>
+<section>
+<h2>14. Claude Code -dokumentaatio viitepisteet</h2>
+<p><strong>Viralliset lähteet:</strong> <a href="https://code.claude.com/docs/en/memory" rel="noopener" target="_blank">Claude Code: CLAUDE.md ja muistinhallinta</a>, <a href="https://code.claude.com/docs/en/features-overview" rel="noopener" target="_blank">Claude Code: ominaisuuksien yleiskuvaus</a>, <a href="https://code.claude.com/docs/en/sub-agents" rel="noopener" target="_blank">Claude Code: subagentit</a>, <a href="https://code.claude.com/docs/en/skills" rel="noopener" target="_blank">Claude Code: skills</a> ja <a href="https://code.claude.com/docs/en/settings" rel="noopener" target="_blank">Claude Code: asetukset</a>.</p>
+<p class="small">Lähteiden tarkistuspäivä: 19.12.2026. Tämä ohje on versio 3.0; kaikki viitepisteet tarkistettu toimivina.</p>
+</section>
+</main>
+<div class="scroll-buttons">
+  <button title="Ylös" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Ylös</button>
+  <button title="Alas" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">↓ Alas</button>
+</div>
+<footer>Late's Garage · Turvallisuus ja vaiheet · Versio 3.0 · paikallinen ohje</footer>
+</body>
+</html>

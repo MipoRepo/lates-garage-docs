@@ -102,7 +102,7 @@ Seuraa `planning/TODO.md`-tehtävälistaa (LC-001 → LC-024). Tilanmuutokset:
 ## 10. Git ja julkaisu
 
 - Tee työ omalla haarallasi ja avaa pull request päähaaraan `main`.
-- HTML-dokumentaatio, `styles.css`, `planning/`, `sources/`, `sisalto-lahteet/` ja `.claude/settings.local.json` on suljettu pois versionhallinnasta `.gitignore`-tiedostossa.
+- GitHub Pages julkaisee julkiset tiedostot `public/`-kansiosta.
 - Lopeta commitviesti rivillä:
   `Co-Authored-By: Claude Code <noreply@anthropic.com>`
 - Lopeta pull request -kuvaus rivillä:
