@@ -1,9 +1,9 @@
-# Late's Carage
+# Late's Garage
 
-Late's Carage on staattinen tieto- ja ohjaussivusto BMW-ajoneuvojen varaosille, vikakooduille ja teknisille ohjeille.
+Late's Garage on staattinen tieto- ja ohjaussivusto BMW-ajoneuvojen varaosille, vikakooduille ja teknisille ohjeille.
 
 - Repositorio: https://github.com/MipoRepo/Late-s-carage.git (repositorion nimi `lates-carage`, ilman heittomerkkiä)
-- Brändi: Late's Carage
+- Brändi: Late's Garage
 - Ainoa tuettu diagnostiikkaversioni: BMW ISTA+ 4.57.30
 - Kieli: suomi
 

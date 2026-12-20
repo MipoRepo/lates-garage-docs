@@ -1,16 +1,16 @@
-# Claude Code -toimintaohjeet — Late's Carage
+# Claude Code -toimintaohjeet — Late's Garage
 
 Versio 3.0 · paikallinen ohje · ISTA+ 4.57.30
 
 ## 1. Tarkoitus
 
-Tämä tiedosto on Claude Coden rakennusaikainen toimintaohje projektille Late's Carage. Se kokoaa yhteen projektin kansiorakenteen, säännöt, hook-konfiguraation, agentit, skillit ja muistipankin siten kuin ne on määritelty paikallisessa ohjeessa `claude-code.html` (osiot 5.3–5.6).
+Tämä tiedosto on Claude Coden rakennusaikainen toimintaohje projektille Late's Garage. Se kokoaa yhteen projektin kansiorakenteen, säännöt, hook-konfiguraation, agentit, skillit ja muistipankin siten kuin ne on määritelty paikallisessa ohjeessa `claude-code.html` (osiot 5.3–5.6).
 
 Ohje koskee vain rakennusaikaa (kehitys ja sisällöntuotanto). Se ei sisällä loppukäyttäjäohjeita julkaistavasta sivustosta.
 
 ## 2. Projekti ja repositorio
 
-- Nimi: Late's Carage
+- Nimi: Late's Garage
 - Repositorio: https://github.com/MipoRepo/Late-s-carage.git (nimi `lates-carage`, ilman heittomerkkiä)
 - Päähaara: `main`
 - Tyyppi: staattinen tieto- ja ohjaussivusto (HTML + JSON), ei palvelinpuolta ja ei tekoälyominaisuuksia

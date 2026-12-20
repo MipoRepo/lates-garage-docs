@@ -2,7 +2,7 @@
 
 ## Projektin tarkoitus
 
-Late's Carage on staattinen tieto- ja ohjaussivusto BMW-ajoneuvojen varaosille, vikakooduille ja teknisille ohjeille. Ainoa tuettu diagnostiikkaversioni on ISTA+ 4.57.30.
+Late's Garage on staattinen tieto- ja ohjaussivusto BMW-ajoneuvojen varaosille, vikakooduille ja teknisille ohjeille. Ainoa tuettu diagnostiikkaversioni on ISTA+ 4.57.30.
 
 ## Staattisuuden rajaus
 

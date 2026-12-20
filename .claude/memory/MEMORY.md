@@ -1,4 +1,4 @@
-# Muistipankin hakemisto — Late's Carage
+# Muistipankin hakemisto — Late's Garage
 
 Lyhyt hakemisto .claude/memory/-kansion tärkeimmistä tiedostoista. Yksityiskohtaiset tiedot löytyvät linkatuista tiedostoista.
 

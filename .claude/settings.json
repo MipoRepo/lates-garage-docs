@@ -1,5 +1,5 @@
 {
-  "project": "Late's Carage",
+  "project": "Late's Garage",
   "version": "3.0",
   "description": "Claude Coden projektikohtainen konfiguraatio. Hookit viittaavat skripteihin .claude/hooks/.",
   "language": "fi",
