@@ -20,6 +20,7 @@ Late's Garage on staattinen tieto- ja ohjaussivusto BMW-ajoneuvojen varaosille, 
 | `tests/` | Testit |
 | `public/` | Julkiset staattiset tiedostot (kuvat, kaaviot, materiaalit) |
 | `sources/` | Ladatut lähdemateriaalit (gitignoroitu, paikallinen) |
+| `pyproject.toml` | TOML-konfiguraatio (PEP 518) |
 
 Kaikki HTML-dokumentaatio (index.html, claude-code.html ym.) ja styles.css on paikallista projektiohjetta. Ne on suljettu pois versionhallinnasta `.gitignore`-tiedostossa, eivätkä ne kuulu julkaistavaan sivustoon.
 

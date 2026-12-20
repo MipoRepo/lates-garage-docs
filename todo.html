@@ -6,9 +6,11 @@
 .lc-item summary { cursor: pointer; font-weight: bold; padding: 6px 0; }
 .lc-detail { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .lc-detail ul { margin: 4px 0; }
-.status.completed { color: #4ade80; }
-.status.not_started { color: #9ca3af; }
-.status.blocked { color: #f87171; }
+.status.completed { color: #16a34a; font-weight: bold; }
+.status.not_started { color: #dc2626; font-weight: bold; }
+.status.in_progress { color: #ca8a04; font-weight: bold; }
+.status.blocked { color: #dc2626; font-weight: bold; }
+.status.removed { color: #9ca3af; font-weight: bold; }
 </style>
 </head>
 <body>
@@ -393,6 +395,138 @@ if (!localStorage.getItem('loggedIn')) {
 <li>Ei vielä aloitettu.</li>
 </ul>
 </div>
+<details class="lc-item">
+<summary>LC-025 &mdash; Sisältölähteet: ISTA+ 4.57.30 -opas</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status completed">completed</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>pdf/ista-4.57.30-opas.pdf</code> — ISTA+ 4.57.30 -oppaan paikallinen kopio, versiotarkistus ja kuvakaappaukset</li>
+<li><code>linkit/ista-versiotarkistus.json</code> — ISTA+ 4.57.30 -versiotarkistuslinkit</li>
+<li><code>tekstit/vesipumppu-kuvaus.txt</code> — Varaosan kuvaus ja korjausohjeet</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta ISTA+ 4.57.30 -oppaan ja versiotarkistuksen lähteet ilman versiorajoitusta.</li>
+<li>Tallenna laillisesti ladattava oppaaksi sisalto-lahteet/pdf/ista-4.57.30-opas.pdf (nimessä versiorakenne).</li>
+<li>Tallenna versiotarkistuslinkit sisalto-lahteet/linkit/ista-versiotarkistus.json.</li>
+<li>Tallenna vesipumpun kuvaus sisalto-lahteet/tekstit/vesipumppu-kuvaus.txt.</li>
+<li>Ilman kirjautumista tai maksumuuria ei ole saatavilla virallista ISTA+-materiaalia; estetään kiertämättömiin eikä lähteitä julkista julkaistua.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-026 &mdash; Sisältölähteet: BMW-vikakoodit</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>linkit/vikakoodit.json</code> — Vikakoodit (DTC), koodityypit, ohjainlaitteet, selitykset ja korjauslinkit</li>
+<li><code>tekstit/vesipumppu-kuvaus.txt</code> — Yleinen esimerkki vikakoodin diagnoosista (vesipumppu)</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta BMW-vikakooditietokannan (DTC) ja diagnoosien lähteet.</li>
+<li>Tallenna linkit/vikakoodit.json ja tekstit/vesipumppu-kuvaus.txt sisalto-lahteet/-kansioon.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-027 &mdash; Sisältölähteet: Varaosahaku</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>kuvat/pumpun-rakenne.jpg</code> — Varaosan valokuva tai piirros (vesipumppu; EI tekoälykuvaa, käyttöoikeus vahvistettava)</li>
+<li><code>tekstit/vesipumppu-kuvaus.txt</code> — Vesipumppun kuvaus ja korjausohjeet</li>
+<li><code>linkit/bmw-varosaluettelo.json</code> — Varaosaluettelon linkit (ETK-tyylinen rakenne, normitus, supersession-ketjut)</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta vesipumpun aito valokuva tai piirros (EI tekoälygeneroitu).</li>
+<li>Tallenna kuvat/pumpun-rakenne.jpg, tekstit/vesipumppu-kuvaus.txt ja linkit/bmw-varosaluettelo.json sisalto-lahteet/-kansioon.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-028 &mdash; Sisältölähteet: Järjestelmät ja ohjainlaitteet</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>tekstit/jarjestelmien-kuvaukset.txt</code> — Järjestelmien rakennekuvaukset, ohjainlaitteet ja anturikuvaukset</li>
+<li><code>linkit/jarjestelmien-rakenne.json</code> — Järjestelmien rakenne- ja toimintakuvaukset</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta järjestelmien rakenne-, ohjainlaite- ja anturikuvauksia (ISTA+ 4.57.30 -pohjaiset).</li>
+<li>Tallenna tekstit/jarjestelmien-kuvaukset.txt ja linkit/jarjestelmien-rakenne.json sisalto-lahteet/-kansioon.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-029 &mdash; Sisältölähteet: BMW F11 535i N55 -opas</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>pdf/f11-535i-opas.pdf</code> — BMW F11 535i Touring -opas</li>
+<li><code>tekstit/f11-viat-kuvaus.txt</code> — Yleiset viat ja diagnoosit BMW F11:ssä</li>
+<li><code>linkit/youTube-ohjeet.json</code> — YouTube-korjausohjevideot (esim. vesipumppu, VANOS, CCV)</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta F11 535i Touring -opasta ja N55-moottoritietoa (moottoritiedot vahvistetaan erillisin lähteinä ennen sisällöntuotantoa).</li>
+<li>Tallenna pdf/f11-535i-opas.pdf, tekstit/f11-viat-kuvaus.txt ja linkit/youTube-ohjeet.json sisalto-lahteet/-kansioon.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-030 &mdash; Sisältölähteet: Kaaviot ja osat</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>kuvat/n55-moottorirakenne.jpg</code> — Moottorin rakennekaavio (N55; aito kuvakaavio, lupa vahvistettava)</li>
+<li><code>linkit/purku-kuvaukset.json</code> — Purkukuvauksen linkit ja sijainnit</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta N55-moottorin rakennekaavioita ja purkukuvauksia (sijainnit, esim. "Pos. 01").</li>
+<li>Tallenna kuvat/n55-moottorirakenne.jpg ja linkit/purku-kuvaukset.json sisalto-lahteet/-kansioon.</li>
+</ul>
+</div>
+</details>
+<details class="lc-item">
+<summary>LC-031 &mdash; Sisältölähteet: Korjausohjeet</summary>
+<div class="lc-detail">
+<p><strong>Prioriteetti:</strong> Korkea</p>
+<p><strong>Tila:</strong> <span class="status not_started">not_started</span></p>
+<p><strong>Riippuvuudet:</strong> LC-006</p>
+<p><strong>Sisalto-lahteet:</strong></p>
+<ul>
+<li><code>tekstit/testit-kuvaus.txt</code> — Vaihe-ohjeet, kaaviot ja mittausarvot</li>
+<li><code>linkit/testit.json</code> — Testi- ja korjausohjeiden tietosisältö</li>
+</ul>
+<p><strong>Tehtävät:</strong></p>
+<ul>
+<li>Etsi verkosta korjaus- ja testisuunnitelmien lähteitä (vaihe-ohjeet, kaaviot, mittausarvot).</li>
+<li>Tallenna tekstit/testit-kuvaus.txt ja linkit/testit.json sisalto-lahteet/-kansioon.</li>
+</ul>
+</div>
+</details>
 </details>
 </div>
 <p class="small">Alkuper&auml;isess&auml; suunnitelmassa teht&auml;v&auml;lista hypp&auml;si LC-022:sta LC-024:&auml;&auml;n (aukko LC-023). Aukko on merkitty taulukkoon ja esimerkiss&auml; k&auml;ytet&auml;&auml;n vapaata tunnistetta LC-099.</p>

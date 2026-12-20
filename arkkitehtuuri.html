@@ -43,6 +43,7 @@ if (!localStorage.getItem('loggedIn')) {
 <li><strong>Käyttäjähallinta:</strong> Firebase Authentication (sähköposti/salasana) + Cloud Firestore (käyttäjäkohtaiset tiedot)</li>
 <li><strong>Ulkoasuteema:</strong> BMW M Motorsport Dark 2.0 (ks. teema.html, osio 15)</li>
 <li><strong>Työkalut:</strong> Claude Code -agentit ja -skillit sisällöntuotantoon, JSON-validaattori, linkkitarkistin, testit</li>
+<li><strong>Rakennusaikaiset konfiguraatiotiedostot:</strong> pyproject.toml (TOML-muoto, PEP 518) molemmissa repositorioissa (docs + toteutus)</li>
 </ul>
 </section>
 
@@ -170,7 +171,7 @@ if (!localStorage.getItem('loggedIn')) {
 
 <section>
 <h2>4.10 Kansiorakenne (tekninen toteutus)</h2>
-<pre>lates-carage/
+<pre>lates-garage-docs/
 ├── index.html                      # Etusivu ja yleishaku
 ├── styles.css                      # Jaettu tyylitiedosto (BMW M Motorsport Dark 2.0)
 ├── tavoite.html                    # Tavoite ja rajaus
@@ -212,6 +213,28 @@ if (!localStorage.getItem('loggedIn')) {
 │   └── memory/                     # Projektiin kuratoitu muistipankki
 └── .gitignore                      # Sulkee pois planning/, sources/, .claude/settings.local.json
 </pre>
+</section>
+
+<section>
+<h2>4.12 pyproject.toml -konfiguraatiotiedosto</h2>
+<p>pyproject.toml on TOML-muotoinen (PEP 518) konfiguraatiotiedosto, jota käytetään projektin rakennusaikaisiin asetuksiin. Se kertoo projektin nimen, version, kuvauksen ja teknologia-pinon.</p>
+<h3>Mikä on pyproject.toml?</h3>
+<p>pyproject-tiedosto on Python-projektin konfiguraatiotiedosto, joka korvaa vanhat <code>setup.py</code> ja <code>setup.cfg</code> -tiedostot. Se on TOML-muotoinen ja voidaan käyttää esimerkiksi riippuvuuksien hallintaan (Poetry, Pipenv) ja rakennusjärjestelmän konfigurointiin (setuptools).</p>
+<h3>Tässä projektissa</h3>
+<ul>
+<li>pyproject.toml on luotu molempiin repositorioihin: docs-repositorio (<code>Late's-garage-docs/pyproject.toml</code>) ja toteutusrepositorio (<code>Lates-garage/pyproject.toml</code>).</li>
+<li>Se kuvailee projektin teknologia-pinnan (HTML, JSON, JSON Schema, staattinen sivusto).</li>
+<li>Tiedosto ei aiheuta Python-riippuvuuksia, koska projekti ei ole Python-paketti.</li>
+</ul>
+<h3>TOML-muodon perussäännöt</h3>
+<ul>
+<li><strong>Avain-arvoparit:</strong> <code>avain = "arvo"</code> tai <code>avain = 123</code> (numeroita ei lainausmerkeillä)</li>
+<li><strong>Listat:</strong> <code>avain = ["a", "b", "c"]</code></li>
+<li><strong>Taulukot (osiot):</strong> <code>[osio]</code> -merkillä merkitty lohko, jonka sisällä on avaimia</li>
+<li><strong>Kommentit:</strong> alkavat <code>#</code>-merkistä ja jatkuvat rivin loppuun</li>
+<li><strong>Merkkijonot:</strong> merkitään lainausmerkeillä <code>"..."</code> tai monirivisillä <code>"""..."""</code></li>
+</ul>
+<p><strong>Huomautus:</strong> TOML on suunniteltu luettavaksi ja helpoksi kirjoittaa. Se ei tue yläpäällä olevaa kaavaa kuten JSON, vaan on tarkoitettu konfiguraatiotiedostoihin.</p>
 </section>
 
 <section>

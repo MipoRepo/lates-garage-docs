@@ -14,7 +14,7 @@ Toteutusvaihe: Claude Coden rakennusympäristö luotu (CLAUDE.md, .claude/, plan
 
 ## Päätökset
 
-- Repositorio: lates-carage (ilman heittomerkkiä), päähaara main
+- Repositorio: lates-garage-docs (ilman heittomerkkiä), päähaara main
 - GitHub Pages -julkaisun base path: repositorion nimen mukainen
 - HTML-dokumentaatio (index.html, claude-code.html ym.) on paikallista, gitignoroitu ja ei julkaista
 - AI-kuvagenerointi kielletty (sääntö `downloaded-images-only`)

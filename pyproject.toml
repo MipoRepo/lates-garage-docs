@@ -1,0 +1,22 @@
+# Pyproject-tiedosto — Late's Garage
+# TOML-muoto: https://peps.python.org/pep-0518/
+# Tämä tiedosto kuvailee projektin teknologia-pinan ja on osa rakennusaikaisia tiedostoja.
+
+[project]
+name = "late-s-garage-docs"
+version = "3.0.0"
+description = "Late's Garage -projekti (staattinen tieto- ja ohjaussivusto: HTML + JSON)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "All rights reserved" }
+authors = [
+  { name = "Late's Garage" },
+]
+classifiers = [
+  "Programming Language :: HTML",
+  "Programming Language :: JSON",
+]
+
+[tool.setuptools]
+# Ei vakioita Python-riippuvuuksia; projekti ei ole Python-paketti
+# pyproject.toml ei aiheuta riippuvuuksia, kun .gitignore ei sisällä pyproject.toml-tiedostoa

@@ -13,7 +13,8 @@ Ohje koskee vain rakennusaikaa (kehitys ja sisällöntuotanto). Se ei sisällä 
 - Nimi: Late's Garage
 - Dokumentseloste (Claude Codehallinta): https://github.com/MipoRepo/lates-garage-docs.git (nimi `lates-garage-docs`, ilman heittomerkkiä)
 - Implementointirepositorio: git@github.com:MipoRepo/lates-garage.git (nimi `Lates-garage`, isolla alkukirjaimella, ilman heittomerkkiä)
-- Paikallinen kansio: F:\github-repositories\Lates-garage
+- Paikallinen kansio: F:\github-repositories\Late's-garage-docs
+- Paikallinen projekti-kansio: pyproject.toml (TOML-konfiguraatio, PEP 518)
 - Päähaara: `main`
 - Tyyppi: staattinen tieto- ja ohjaussivusto (HTML + JSON), ei palvelinpuolta ja ei tekoälyominaisuuksia
 - Ainoa tuettu diagnostiikkaversioni: BMW ISTA+ 4.57.30
@@ -23,7 +24,7 @@ Huomio: Dokumentselosteessa (late's garage -docs) hallitaan Claude Code -toimint
 ## 3. Kansiorakenne (claude-code.html, osio 5.3)
 
 ```
-lates-carage/
+lates-garage-docs/
 ├── CLAUDE.md              # Tämä tiedosto
 ├── README.md              # Repositorion kuvaus
 ├── .gitignore             # Sulkee pois planning/, sources/ ja local-tiedostot
