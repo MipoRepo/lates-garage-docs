@@ -2,7 +2,8 @@
 
 Late's Garage on staattinen tieto- ja ohjaussivusto BMW-ajoneuvojen varaosille, vikakooduille ja teknisille ohjeille.
 
-- Repositorio: https://github.com/MipoRepo/lates-garage-docs.git
+- Repositorio (dokumentaatio ja ohjaus): https://github.com/MipoRepo/lates-garage-docs.git
+- Toteutusrepositorio (websivusto): https://github.com/MipoRepo/lates-garage.git
 - Brändi: Late's Garage
 - Ainoa tuettu diagnostiikkaversioni: BMW ISTA+ 4.57.30
 - Kieli: suomi
@@ -22,7 +23,7 @@ Late's Garage on staattinen tieto- ja ohjaussivusto BMW-ajoneuvojen varaosille, 
 | `sources/` | Ladatut lähdemateriaalit (gitignoroitu, paikallinen) |
 | `pyproject.toml` | TOML-konfiguraatio (PEP 518) |
 
-Kaikki HTML-dokumentaatio (index.html, claude-code.html ym.) ja styles.css on paikallista projektiohjetta. Ne on suljettu pois versionhallinnasta `.gitignore`-tiedostossa, eivätkä ne kuulu julkaistavaan sivustoon.
+Kaikki tämän repositorion HTML-dokumentaatio (index.html, claude-code.html ym.), styles.css ja menu.js ovat paikallista projektiohjetta. Ne kuuluvat tämän dokumentaatiorepositorion versionhallintaan, eivätkä ne ole julkaistava websivusto. Varsinainen websivun toteutus tehdään erillisessä lates-garage-repositoriossa.
 
 ## Claude Code -ympäristö
 

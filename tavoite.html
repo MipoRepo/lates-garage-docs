@@ -44,7 +44,7 @@
 <div class="module-box">
 <h3>2.2 Varaosan kuva</h3>
 <table><tr><th>Asia</th><th>Sisältö</th></tr>
-<tr><td>Kuvasäännöt</td><td>varaosahakutulos sisältää kuvan (alkuperäinen valokuva tai piirretty luonnos) silloin, kun laillisesti käytettävä kuva on löydettävissä ja ladattavissa internetistä rakennusaikana. Jokaisella julkaistulla kuvalla on oltava vahvistettu käyttöoikeus ja lähde. Jos kuvaa ei voida ladata käyttöoikeuksin, tulos julkaistaan ilman kuvaa ja merkitään kuvatilaan <code>image_status: missing</code>. Kuvia ei saa koskaan luoda tai generoida millään tekoälyominaisuudella (AI image generation).</td></tr>
+<tr><td>Kuvasäännöt</td><td>varaosahakutulos sisältää kuvan (alkuperäinen valokuva tai piirretty luonnos). Materiaalin keräämistä ei rajata vahvistamattoman käyttöoikeuden perusteella: internetistä löytyvä kuva haetaan ja tallennetaan rakennusaikana sekä sen käyttöoikeuden tila ja lähde merkitään tietueeseen. Sivustolla julkaistaan vain kuva, jonka käyttöoikeus ja lähde on vahvistettu. Jos käyttöoikeus puuttuu tai on vahvistamaton, kuvaa ei julkaista ilman lupaa ja se merkitään puuttuvaksi (<code>image_status: missing</code>). Kuvia ei saa koskaan luoda tai generoida millään tekoälyominaisuudella (AI image generation).</td></tr>
 </table>
 </div>
 <div class="module-box">
@@ -54,16 +54,16 @@
 <tr><td>2</td><td>Se tunnistaa mahdollisen BMW OEM -osanumeron ja tarkistaa, että numero liittyy juuri kyseiseen osaan.</td></tr>
 <tr><td>3</td><td>Se tarkistaa soveltuvuuden kyseiseen malliin, moottoriin, tuotantoajankohtaan ja varusteluun.</td></tr>
 <tr><td>4</td><td>Se etsii mahdolliset korvaavat osanumerot ja dokumentoi numeron vaihtumisen vain lähteen niin osoittaessa.</td></tr>
-<tr><td>5</td><td>Se hakee ja lataa internetistä osaan kuuluvan alkuperäisen valokuvan tai piirretyn luonnoksen (ilman tekoäilygenerointia).</td></tr>
-<tr><td>6</td><td>Se tallentaa alkuperäisen lähdemateriaalin ja kuvan lähdetiedot <code>.gitignore</code>-tiedostossa olevaan <code>sources/</code>-kansioon sekä julkisen optimoidun kopion sivuston <code>public/images/</code>-kansioon.</td></tr>
-<tr><td>7</td><td>Se kirjaa JSON-tietueeseen lähteen, URL-osoitteen, haun päivämäärän ja varmistustilan.</td></tr>
+<tr><td>5</td><td>Se hakee ja lataa internetistä osaan kuuluvan alkuperäisen valokuvan tai piirretyn luonnoksen (ilman tekoälygenerointia) sekä merkitsee kuvan käyttöoikeuden tilan.</td></tr>
+<tr><td>6</td><td>Se tallentaa alkuperäisen lähdemateriaalin ja kuvan lähdetiedot <code>.gitignore</code>-tiedostossa olevaan <code>sources/</code>-kansioon. Julkisen optimoidun kopion sivuston <code>public/images/</code>-kansioon se tallentaa vain, jos käyttöoikeus on vahvistettu.</td></tr>
+<tr><td>7</td><td>Se kirjaa JSON-tietueeseen lähteen, URL-osoitteen, haun päivämäärän, käyttöoikeuden tilan ja varmistustilan.</td></tr>
 </table>
 <div class="info"><strong>Älä keksi osanumeroita äläkä generoi kuvia tekoälyllä.</strong> Jos luotettavaa vahvistusta ei löydy, merkitse "osanumeroa ei voitu vahvistaa" ja kerro, mitä lisätietoa tarvitaan.</div>
 </div>
 <div class="module-box">
 <h3>2.4 Lähteiden ja käyttöoikeuksien periaate</h3>
 <table><tr><th>Asia</th><th>Sisältö</th></tr>
-<tr><td>Lähteet ja käyttöoikeudet</td><td>Suosi BMW:n virallisia varaosaluetteloita ja muita laillisesti käytettäviä, luotettavia lähteitä. Kolmannen osapuolen varaosakaupan numero voi olla ristiviite, ei automaattisesti alkuperäinen BMW-numero. Älä kierrä kirjautumista, maksumuureja, käyttörajoituksia tai automaattisen haun estoja. Tallenna lähdemateriaalit paikallisesti erilliseen <code>.gitignore</code>-kansioon ja julkaise sivustolla vain käyttöehtojen sallimat tiedot ja kuvat.</td></tr>
+<tr><td>Lähteet ja käyttöoikeudet</td><td>Suosi BMW:n virallisia varaosaluetteloita ja muita luotettavia lähteitä. Materiaalin keräämistä ei rajata vahvistamattoman käyttöoikeuden perusteella: internetistä löytyvä lähdemateriaali (tekstit, kuvat ja luonnokset) kerätään ja tallennetaan paikallisesti erilliseen <code>.gitignore</code>-kansioon. Jokaisen materiaalin käyttöoikeuden tila merkitään: puuttuva tai vahvistamaton oikeus estää julkaisun sivustolla, kunnes lupa on vahvistettu. Sivustolla julkaistaan vain käyttöehtojen sallimat tiedot ja kuvat. Kolmannen osapuolen varaosakaupan numero voi olla ristiviite, ei automaattisesti alkuperäinen BMW-numero. Älä kierrä kirjautumista, maksumuureja, käyttörajoituksia tai automaattisen haun estoja.</td></tr>
 </table>
 </div>
 <div class="module-box">
@@ -110,8 +110,8 @@
 <div class="module-box">
 <h3>2.9 Datamalli, laatu ja rakennusaikainen validointi</h3>
 <table><tr><th>Ominaisuus</th><th>Kuvaus</th></tr>
-<tr><td>Tiedon tila- ja luotettavuusmetatiedot</td><td><code>verification_status</code>, <code>source_tier</code>, <code>checked_at</code>, <code>conflicts_detected</code> (jos lähteet ovat ristiriidassa) sekä <code>image_license</code> / <code>attribution_required</code>.</td></tr>
-<tr><td>Rakennusaikaiset CI/hook-tarkistukset</td><td>automaattiset säännöt, jotka estävät julkaisun, jos <code>ai_generated: true</code>, jos <code>image_status: missing</code> -tietueella on virheellinen kuvapolku, jos OEM-numero on <code>verified</code>-tilassa ilman lähdettä tai jos <code>sources/</code>/<code>planning/</code>-kansioiden tiedostoja vuotaa git-seurantaan.</td></tr>
+<tr><td>Tiedon tila- ja luotettavuusmetatiedot</td><td><code>verification_status</code>, <code>source_tier</code>, <code>checked_at</code>, <code>conflicts_detected</code> (jos lähteet ovat ristiriidassa) sekä <code>image_license</code> / <code>attribution_required</code> (käyttöoikeuden ja luvan tila).</td></tr>
+<tr><td>Rakennusaikaiset CI/hook-tarkistukset</td><td>automaattiset säännöt, jotka estävät julkaisun, jos <code>ai_generated: true</code>, jos <code>image_status: missing</code> -tietueella on virheellinen kuvapolku, jos julkaistavalla kuvalla tai lainatulla materiaalilla ei ole vahvistettua käyttöoikeutta, jos OEM-numero on <code>verified</code>-tilassa ilman lähdettä tai jos <code>sources/</code>/<code>planning/</code>-kansioiden tiedostoja vuotaa git-seurantaan.</td></tr>
 <tr><td>Muutoshistoria ja diff-näkymä</td><td>tietuekohtainen loki siitä, milloin OEM-numero, korvaava numero tai kuva on päivittynyt.</td></tr>
 </table>
 </div>
